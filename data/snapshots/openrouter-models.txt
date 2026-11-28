@@ -33,15 +33,15 @@ anthropic/claude-sonnet-5:batch | prompt 0.000001 | completion 0.000005 | image 
 deepseek/deepseek-chat | prompt 0.0000002574 | completion 0.0000010287 | image None
 deepseek/deepseek-chat-v3-0324 | prompt 0.00000025 | completion 0.000001 | image None
 deepseek/deepseek-chat-v3.1 | prompt 0.00000025 | completion 0.00000095 | image None
-deepseek/deepseek-r1-0528 | prompt 0.000000571 | completion 0.000002286 | image None
+deepseek/deepseek-r1-0528 | prompt 0.0000005 | completion 0.00000218 | image None
 deepseek/deepseek-v3.1-terminus | prompt 0.00000027 | completion 0.000001 | image None
 deepseek/deepseek-v3.2 | prompt 0.00000026 | completion 0.00000038 | image None
 deepseek/deepseek-v3.2-exp | prompt 0.00000027 | completion 0.00000041 | image None
 deepseek/deepseek-v4-flash | prompt 0.00000009 | completion 0.00000018 | image None
-deepseek/deepseek-v4-flash-0731 | prompt 0.0000000456 | completion 0.0000003 | image None
+deepseek/deepseek-v4-flash-0731 | prompt 0.0000000456 | completion 0.00000027 | image None
 deepseek/deepseek-v4-flash-0731:batch | prompt 0.000000048 | completion 0.000000144 | image None
 deepseek/deepseek-v4-flash-vision-exp | prompt 0.0000002156 | completion 0.0000006468 | image None
-deepseek/deepseek-v4-pro | prompt 0.00000065417 | completion 0.0000015651 | image None
+deepseek/deepseek-v4-pro | prompt 0.00000089 | completion 0.0000015069 | image None
 deepseek/deepseek-v4-pro-0813 | prompt 0.0000000999 | completion 0.000005 | image None
 deepseek/deepseek-v4.1-flash | prompt 0.000000051 | completion 0.000000567 | image None
 deepseek/deepseek-v4.1-flash-1017 | prompt 0.00000015 | completion 0.0000006 | image None
@@ -89,7 +89,7 @@ google/gemini-omni-1.2-flash | prompt 0.0000015 | completion 0.000009 | image No
 google/gemma-2-27b-it | prompt 0.00000065 | completion 0.00000065 | image None
 google/gemma-3-12b-it | prompt 0.00000005 | completion 0.00000015 | image None
 google/gemma-3-27b-it | prompt 0.00000008 | completion 0.00000016 | image None
-google/gemma-3-4b-it | prompt 0.00000005 | completion 0.0000001 | image None
+google/gemma-3-4b-it | prompt 0.00000004 | completion 0.00000005 | image None
 google/gemma-4-26b-a4b-it | prompt 0.0000000675 | completion 0.000000225 | image None
 google/gemma-4-26b-a4b-it:free | prompt 0 | completion 0 | image None
 google/gemma-4-31b-it | prompt 0.0000002 | completion 0.0000004 | image None
@@ -222,7 +222,6 @@ qwen/qwen-plus | prompt 0.00000026 | completion 0.00000078 | image None
 qwen/qwen2.5-vl-72b-instruct | prompt 0.0000008 | completion 0.000001 | image None
 qwen/qwen3-14b | prompt 0.00000012 | completion 0.00000024 | image None
 qwen/qwen3-235b-a22b-2507 | prompt 0.00000014 | completion 0.0000008 | image None
-qwen/qwen3-235b-a22b-thinking-2507 | prompt 0.00000045 | completion 0.0000035 | image None
 qwen/qwen3-30b-a3b | prompt 0.00000012 | completion 0.0000005 | image None
 qwen/qwen3-30b-a3b-instruct-2507 | prompt 0.0000001 | completion 0.0000003 | image None
 qwen/qwen3-32b | prompt 0.00000008 | completion 0.00000028 | image None
@@ -238,7 +237,7 @@ qwen/qwen3.5-122b-a10b | prompt 0.00000026 | completion 0.00000208 | image None
 qwen/qwen3.5-27b | prompt 0.00000026 | completion 0.0000026 | image None
 qwen/qwen3.5-35b-a3b | prompt 0.00000014 | completion 0.000001 | image None
 qwen/qwen3.5-397b-a17b | prompt 0.0000005 | completion 0.0000036 | image None
-qwen/qwen3.5-9b | prompt 0.0000001 | completion 0.00000025 | image None
+qwen/qwen3.5-9b | prompt 0.000000077 | completion 0.000000113 | image None
 qwen/qwen3.5-flash-02-23 | prompt 0.000000065 | completion 0.00000026 | image None
 qwen/qwen3.5-plus-02-15 | prompt 0.00000026 | completion 0.00000156 | image None
 qwen/qwen3.5-plus-20260420 | prompt 0.0000003 | completion 0.0000018 | image None
