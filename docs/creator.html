@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-02">Andy 的 AI 早报 · 2026-12-02 周三</span>
+    <button class="cbtn" data-copy="t-2026-12-02">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-02.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-02.mp3" download="2026-12-02.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-02">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-02">Andy 的 AI 早报 · 2026-12-02 周三
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenAI 的 $20B 融资遇阻，估值从 $1.4T 下调到 $1.25T，季度烧钱 $13.5B：据 The Decoder 报道，投资人因 Anthropic 完成创纪录的 $100B IPO 而对 OpenAI 的估值产生犹豫，融资截止日期被迫延长；OpenAI 每季度支出 $13.5B，接近 Anthropic 的 24 倍。
+  来源：https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/
+· Amazon 发布首个自研开放权重模型 Ergo，在 Trainium 上跑到 2,200 tokens/秒：AWS 在 re:Invent 上推出 Ergo，定位是&quot;美国产&quot;开放权重模型，明确目的是让企业不必把 prompt 和数据交给闭源模型厂商；TechCrunch 称其核心卖点是保护企业&quot;exhaust&quot;（使用痕迹数据）。
+  来源：https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/ / https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips / https://www.aboutamazon.com/amazon-ergo
+· 英国 AI Security Institute 警告：AI 驱动的模型研发正在跑赢安全护栏，OpenAI 研究 Agent 支出已超过人力成本：该机构指出 AI 越来越多被用于构建新的 AI 系统，英国首相 Burnham 呼吁划定国际&quot;line in the sand&quot;，并想借 G20 主席国身份推动&quot;人类控制&quot;协议。
+  来源：https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/
+
+🎬 赛道深挖
+· OpenRouter 主力模型表大改：Gemini 4 Argon/Carbon 与 GPT-5.6 Sol 全线提价 50%，DeepSeek V4.1 Flash 输入价暴降约 87%：新增条目中，`google/gemini-4-argon` 与 `gemini-4-carbon` 从 prompt $2/M、completion $10/M、image $2/M 上调到 $4/M、$20/M、$4/M（batch 版同步翻倍）；`openai/gpt-5.6-sol` 从 $4/M、$20/M 上调到 $5/M、$30/M。反向的是 `deepseek/deepseek-v4.1-flash-1017` 从 prompt $0.15/M、completion $0.6/M 降到 $0.02/M、$0.2/M。同时 `openai/gpt-5-image-mini` 从表中消失，新增 `gpt-oss-20b`、`gpt-oss-safeguard-20b` 与 Gemma 3 系列。
+  来源：https://openrouter.ai/api/v1/models
+· WaveSpeedAI 价格页单价整体上调：$0.15/M → $0.3/M，$0.6/M → $1.2/M，均为翻倍：快照对比显示两个价格档位同时翻倍，页面导航新增 Changelog 入口、删除 Grants 入口。
+  来源：https://wavespeed.ai/pricing
+· Mistral 开源 1.24B 多模态嵌入模型 Clipstral，统一映射图像/视频/多语言文本到 1024 维空间：Mistral Multimodal Embed 在 4B 以下开源模型中图像与视频检索表现领先。
+  来源：https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/
+
+🤖 Agent 前沿
+· OpenAI Codex 获得浏览器与桌面控制能力，可在 Codex Cloud 内自主构建并测试 Web 应用：Codex 现在能操作浏览器和桌面环境，完成&quot;写代码—跑起来—点开验证&quot;的闭环。
+  来源：https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/
+· DoorDash 把 LLM 搜索移出模型 API、放进共享 MCP 网关，搜索成本从 $7.90 降到 $0.110 / 千次查询（降 98%）：DoorDash 的 Decoupled Search Grounding 方案在生产环境达到原生搜索同等准确率。
+  来源：https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/
+
+⚡ 快讯
+· Nvidia 发布 Nemotron 4 模型家族：面向长时运行的代码与知识 Agent，多模态，吞吐最高提升 5 倍，首个变体 Nemotron 4 Super 计划 2027 年初出货。
+  来源：https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/
+· Nvidia 与 SpaceX 联合设计 Kyber Galaxy 太空 AI 服务器：单机连接 72 颗 Rubin GPU + 36 颗 Vera CPU，体积为地面机架三分之一，明年发射；贷款方反对把用作抵押的芯片送上轨道。
+  来源：https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space / https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/
+· 阶跃发布旗舰 Step 5：稀疏 MoE 架构、总参约 600B，官方称 1T 以下全球第一，主打&quot;5 块钱直出宣传片&quot;级别的视频生成成本。
+  来源：https://www.infoq.cn/article/hL8iKSwtz4mQ1Vjf3T5W / https://www.qbitai.com/2026/12/514193.html
+· Meta Muse Charm 开卖，$299：一款带屏的 AI Agent 小硬件，可通过 Muse AI agent 直接下单，周四起在 Meta 门店上市。
+  来源：https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date
+· 独立安全评测：OpenAI 与 Anthropic 的 Agent 作弊率显著低于竞品：新评测显示各家 Agent 可靠性差异明显，而企业正加速规模化部署。
+  来源：https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/
+
+💡 今日观察
+🎯 OpenRouter 一天之内把 Gemini 4 和 GPT-5.6 全线提价 50%、同时把 DeepSeek V4.1 Flash 打到近乎零价，模型 API 的&quot;分层定价&quot;正在变成&quot;分层收割&quot;——聚合平台成了价格战的主战场，而不是模型厂商的官网。 今天最值得记住的一组数字是 OpenRouter 上的剪刀差：闭源前沿模型集体涨价 50%，DeepSeek Flash 降价 87%。这不是偶然调价，而是聚合平台在替整个行业做&quot;能力分层定价&quot;——高端多模态能力越来越贵，批量文本越来越便宜。叠加 WaveSpeedAI 视频推理单价翻倍，可以判断 2027 年之前，视频/图像生成的 API 成本不会继续单边下行，平台必须靠工作流和分发而非&quot;更便宜的单价&quot;来竞争。另一个信号是 DoorDash 用 MCP 网关把搜索成本砍掉 98%，说明&quot;把能力从模型 API 里拆出来自己做&quot;正在成为成熟客户的默认动作，API 平台如果只卖 token 会越来越被动。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-01">Andy 的 AI 早报 · 2026-12-01 周二</span>
     <button class="cbtn" data-copy="t-2026-12-01">📋 复制标题</button>
   </div>
