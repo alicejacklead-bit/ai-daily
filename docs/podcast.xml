@@ -15,6 +15,37 @@
     <image><url>https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png</url><title>Andy 的 AI 早报</title><link>https://alicejacklead-bit.github.io/ai-daily/</link></image>
     <itunes:owner><itunes:name>Andy</itunes:name></itunes:owner>
     <item>
+      <title>Andy 的 AI 早报 · 2026-12-04 周五</title>
+      <description>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 4 日，星期五。
+先给你今天的一句话：DeepSeek 在 OpenRouter 上把 V4 系列的价格拆成了 flash、pro、日期快照四层，模型 API 的竞争已经从“谁的模型强”转向“谁的价格结构更细”，聚合平台正在变成价格发现的主战场。
+今天重点讲三块。一是八家巨头联署后量子加密迁移声明，这条分量最重，直接关系到企业采购的门槛；二是 OpenRouter 和 WaveSpeedAI 的价格表大改，跟你们怎么做报价关系很大；三是 Ai2 开源了一个 27B 的视觉 Web Agent，网页操作型 Agent 的成本门槛被打下来了。快讯部分我快速带过欧洲开放模型、Gemini API 更新、Anthropic 封号、特斯拉芯片和 NVIDIA 的图引擎。
+先看市场局势。
+第一条，也是今天分量最重的一条。12 月 2 日，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 这八家联合发了一份声明，推动向 post-quantum cryptography，也就是后量子加密迁移。Cloudflare 的 CEO Matthew Prince 公开表态说，“我们被简报过，这是大事，但不能给出全部细节”，他还说这个标准也许该改名叫 post-AI 标准。同期 NSA 就 AI 发现对密码学的威胁发出了警告，比特币跌到两年低点，Tailscale v1.106 已经上线了 post-quantum key exchange。
+这件事说明什么？这是前沿实验室和云厂商第一次把“AI 能力突破”直接映射成“加密基础设施必须换血”。换句话说，未来两到三年，企业侧会出现一轮强制性的加密迁移预算，安全合规会变成模型 API 采购的硬门槛。如果你和做视频平台的朋友聊到这件事，可以问问他：如果 post-AI cryptography 真的成立，你们的基础设施迁移时间表是按季度排还是按年排？这个问题一问，基本就知道对方的安全团队有没有在动。
+紧接着第二条，是个细节但很说明问题。Anthropic 的官方 news 页面新增了 12 月 3 日的条目，标题就是 Joint statement on transition to post-quantum cryptography，条目编号从 286 增到 287，同时删掉了 9 月 22 日的旧条目。注意，这是放在官方 news 主位，不是博客角落。说明 Anthropic 把加密迁移当成对外叙事的核心议题之一。对 API 平台来说，供应商的合规叙事会慢慢变成选型评分项。你可以想一下，你们评估供应商的时候，安全合规现在占几分？Anthropic 把一条联合声明放上 news 头条，你觉得这是安全姿态还是商业姿态？
+第三条，Goldman Sachs 说看到了 AI 取代美国岗位的“最初迹象”。这是投行侧第一次用 first signs 这个措辞来定性就业影响，HN 上讨论热度 77 分、58 条评论。这条的意义在于，它会强化企业采购 AI 时“替代人力”的 ROI 叙事，也会加速监管对 AI 就业影响的关注。如果 AI 的 ROI 开始用“省掉几个 headcount”来算，你们的定价模型会跟着变吗？这个问题值得提前想，因为一旦客户开始用人力成本来锚定你的价格，你的报价逻辑就得跟着调整。
+好，接下来是今天的重头戏，赛道深挖。
+第一条，MiniMax-M4 上线，定价 0.80 美元和 3.10 美元，分别对应输入和输出档位。同一个模型已经同步出现在 OpenRouter 的模型表里，在那边单 token 报价是输入 0.0000008 美元、输出 0.0000031 美元，换算下来就是每百万 token 输入 0.80、输出 3.10，两处数字完全对得上。
+这个定价卡位很讲究，它正好卡在 DeepSeek V4 Pro 的 0.69 对 1.54 和 Kimi K2.5 的 0.5 对 2.5 之间。说明什么？中国厂商在海外 API 市场正在用“中档定价加快速上架聚合平台”的方式抢份额。对你们做视频生成 API 的平台来说，这意味着文本侧的成本基线还在继续下</description>
+      <itunes:summary>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 4 日，星期五。
+先给你今天的一句话：DeepSeek 在 OpenRouter 上把 V4 系列的价格拆成了 flash、pro、日期快照四层，模型 API 的竞争已经从“谁的模型强”转向“谁的价格结构更细”，聚合平台正在变成价格发现的主战场。
+今天重点讲三块。一是八家巨头联署后量子加密迁移声明，这条分量最重，直接关系到企业采购的门槛；二是 OpenRouter 和 WaveSpeedAI 的价格表大改，跟你们怎么做报价关系很大；三是 Ai2 开源了一个 27B 的视觉 Web Agent，网页操作型 Agent 的成本门槛被打下来了。快讯部分我快速带过欧洲开放模型、Gemini API 更新、Anthropic 封号、特斯拉芯片和 NVIDIA 的图引擎。
+先看市场局势。
+第一条，也是今天分量最重的一条。12 月 2 日，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 这八家联合发了一份声明，推动向 post-quantum cryptography，也就是后量子加密迁移。Cloudflare 的 CEO Matthew Prince 公开表态说，“我们被简报过，这是大事，但不能给出全部细节”，他还说这个标准也许该改名叫 post-AI 标准。同期 NSA 就 AI 发现对密码学的威胁发出了警告，比特币跌到两年低点，Tailscale v1.106 已经上线了 post-quantum key exchange。
+这件事说明什么？这是前沿实验室和云厂商第一次把“AI 能力突破”直接映射成“加密基础设施必须换血”。换句话说，未来两到三年，企业侧会出现一轮强制性的加密迁移预算，安全合规会变成模型 API 采购的硬门槛。如果你和做视频平台的朋友聊到这件事，可以问问他：如果 post-AI cryptography 真的成立，你们的基础设施迁移时间表是按季度排还是按年排？这个问题一问，基本就知道对方的安全团队有没有在动。
+紧接着第二条，是个细节但很说明问题。Anthropic 的官方 news 页面新增了 12 月 3 日的条目，标题就是 Joint statement on transition to post-quantum cryptography，条目编号从 286 增到 287，同时删掉了 9 月 22 日的旧条目。注意，这是放在官方 news 主位，不是博客角落。说明 Anthropic 把加密迁移当成对外叙事的核心议题之一。对 API 平台来说，供应商的合规叙事会慢慢变成选型评分项。你可以想一下，你们评估供应商的时候，安全合规现在占几分？Anthropic 把一条联合声明放上 news 头条，你觉得这是安全姿态还是商业姿态？
+第三条，Goldman Sachs 说看到了 AI 取代美国岗位的“最初迹象”。这是投行侧第一次用 first signs 这个措辞来定性就业影响，HN 上讨论热度 77 分、58 条评论。这条的意义在于，它会强化企业采购 AI 时“替代人力”的 ROI 叙事，也会加速监管对 AI 就业影响的关注。如果 AI 的 ROI 开始用“省掉几个 headcount”来算，你们的定价模型会跟着变吗？这个问题值得提前想，因为一旦客户开始用人力成本来锚定你的价格，你的报价逻辑就得跟着调整。
+好，接下来是今天的重头戏，赛道深挖。
+第一条，MiniMax-M4 上线，定价 0.80 美元和 3.10 美元，分别对应输入和输出档位。同一个模型已经同步出现在 OpenRouter 的模型表里，在那边单 token 报价是输入 0.0000008 美元、输出 0.0000031 美元，换算下来就是每百万 token 输入 0.80、输出 3.10，两处数字完全对得上。
+这个定价卡位很讲究，它正好卡在 DeepSeek V4 Pro 的 0.69 对 1.54 和 Kimi K2.5 的 0.5 对 2.5 之间。说明什么？中国厂商在海外 API 市场正在用“中档定价加快速上架聚合平台”的方式抢份额。对你们做视频生成 API 的平台来说，这意味着文本侧的成本基线还在继续下</itunes:summary>
+      <enclosure url="https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-04.mp3" length="4898592" type="audio/mpeg"/>
+      <guid isPermaLink="true">https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-04.mp3</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <itunes:duration>13:36</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:image href="https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png"/>
+    </item>
+    <item>
       <title>Andy 的 AI 早报 · 2026-12-03 周四</title>
       <description>早上好，欢迎收听《Andy 的 AI 早报》，今天是 2026 年 12 月 3 日，星期四。先给你今天的一句话：Google 用 Gemini 4 Live 把实时语音的价格打到对手的三分之一，同时把“主动视频”开放给开发者——模型 API 的竞争，正在从“谁的模型更强”，转向“谁能把多模态实时能力做成便宜的基础设施”。
 今天这期信息量不小。市场层面，AWS 把 Claude 第一次送进了客户自己的机房，Jio 联手 Accenture 砸 4.8 亿美元进美国企业 AI 市场，Instagram 开始用推荐流惩罚未标注的 AI 内容。赛道深挖部分有三件大事：WaveSpeed 把 3D 生成摆上了货架，OpenRouter 主力模型表大换血、清掉一批 batch 低价 SKU，还有 Gemini 4 Live 的降价和主动视频。Agent 前沿聊两个：OpenAI 把 Dots 从一百美元档拉到二十美元档，以及 LangChain 用生产 trace 微调开源模型、成本降了 83%。最后是快讯和今天的观察。我们开始。

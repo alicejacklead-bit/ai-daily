@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-04">Andy 的 AI 早报 · 2026-12-04 周五</span>
+    <button class="cbtn" data-copy="t-2026-12-04">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-04.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-04.mp3" download="2026-12-04.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-04">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-04">Andy 的 AI 早报 · 2026-12-04 周五
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· 八家巨头联署后量子加密迁移声明，Cloudflare CEO 称“比想象中更紧急”：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 于 12 月 2 日发布联合声明，推动向 post-quantum cryptography 迁移。Cloudflare CEO Matthew Prince 公开表态“我们被简报过，这是大事，但不能给出全部细节”，并称应改叫“post-AI”标准。同期 NSA 就 AI 发现对密码学的威胁发出警告，比特币跌至两年低点，Tailscale v1.106 已上线 post-quantum key exchange。
+  来源：https://simonwillison.net/2026/Dec/3/matthew-prince/ / https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/ / https://tailscale.com/blog/pqc-key-exchange / https://www.euronews.com/2026/12/03/bitcoin-plunges-to-two-year-low-after-nsa-warns-ai-discoveries-threaten-cryptography
+· Anthropic news 页新增 12 月 3 日条目，与后量子声明同日：Anthropic 官方 news 页面快照新增 “December 3, 2026” 与 “Joint statement on transition to post-quantum cryptography”，条目编号从 286 增至 287，同时删除 9 月 22 日的旧条目。
+  来源：https://www.anthropic.com/news
+· Goldman Sachs 称看到 AI 取代美国岗位的“最初迹象”：高盛报告指出已出现 AI 对就业影响的早期信号，HN 讨论热度 77 分、58 条评论。
+  来源：https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html
+
+🎬 赛道深挖
+· MiniMax-M4 上线，定价 $0.80 / $3.10：MiniMax 官方定价页新增 MiniMax-M4，标价 $0.80 与 $3.10（分别对应输入/输出档位），同一模型已同步出现在 OpenRouter 模型表中，prompt 0.0000008、completion 0.0000031（即 $0.80/M 输入、$3.10/M 输出），两处数字一致。
+  来源：https://platform.minimax.io/docs/guides/pricing / https://openrouter.ai/api/v1/models
+· OpenRouter 主力模型表再换血：DeepSeek V4 系列拆成四档、价格双向调整：新增条目包括 deepseek-v4-flash（$0.09/M 输入、$0.18/M 输出）、deepseek-v4-flash-0731（$0.13/$0.23）、deepseek-v4-pro（$0.695/$1.544）、deepseek-v4-pro-0813（$0.119/$4.4）、deepseek-v4.1-flash（$0.0505/$0.48）、deepseek-v4.1-flash-1017:tee（$0.3/$1.2），以及 minimax-m4、kimi-k2.5（$0.5/$2.5）、qwen3.6-27b（$0.25/$2）、qwen3.6-35b-a3b（$0.114/$0.856）。同时删除对应旧条目，其中 v4-pro-0813 输入价从 $0.275 降到 $0.119、qwen3.6-27b 输入价从 $0.32 降到 $0.25，而 v4-flash-0731 输入价从 $0.0456 涨到 $0.13。
+  来源：https://openrouter.ai/api/v1/models
+· WaveSpeedAI 上架 Tripo3D H3.5，单价从 $0.24 涨到 $0.36：WaveSpeedAI 定价页新增 Tripo3D H3.5，标价 $0.36 / model，替换掉 Tripo3D H3.1 的 $0.24 / model；同时模型计数从 4 models 变为 2 models。
+  来源：https://wavespeed.ai/pricing
+
+🤖 Agent 前沿
+· Ai2 开源 MolmoWeb 2：4B/9B/27B 三档视觉 Web Agent，27B 在 WebVoyager 拿到 94.2%：MolmoWeb 2 基于 Qwen3.5 构建，用强化学习训练，27B 版本在 Ai2 自测中 WebVoyager 得分 94.2%、Online-Mind2Web 得分 75.3%，并以开放权重形式发布。
+  来源：https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/
+· LangChain 在 LangSmith Engine 里引入 Goals：用自然语言描述目标，由 Engine 决定查哪里、改什么：用户用自然语言写下想达成的目标，Engine 以此为依据决定调查方向和优先推进的改进项，把 Agent 优化从“看 trace 找 bug”转向“对着目标找差距”。
+  来源：https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine
+
+⚡ 快讯
+· Prelude 9B 欧洲开放模型发布：欧洲开放模型项目 Prelude 发布 9B 模型，HN 热度 382 分、67 条评论，是当日开放权重讨论的最热条目之一。
+  来源：https://openeurollm.eu/blog/prelude-announcement
+· Gemini API 支持对话中途修改指令与工具：Google 为 Gemini API 推出 mid-conversation instructions 与 tool changes 预览，开发者可在对话进行中调整指令和工具集。
+  来源：https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/
+· 每天花 $1,300 调用 Claude 的团队被 Anthropic 突然封禁：某 AI 公司称跑自动化测试时被封号，疑似被判定为“模型蒸馏”，表示代码和日志都可提供，但一周无人回应。
+  来源：https://www.36kr.com/p/4096334575878917
+· 特斯拉 AI4.5 芯片项目被曝取消：公开披露不足 8 个月即取消，中国车主仍在等待 FSD 落地。
+  来源：https://www.36kr.com/p/4096443576992777
+· NVIDIA 开源 Kumo Engine：Apache 2.0 的 Python + Rust 引擎，把关系型表转成磁盘图，从 NVMe 采样时间正确的邻域，在十亿行级企业数据上训练 GNN。
+  来源：https://www.marktechpost.com/2026/12/03/nvidia-kumo-engine-open-source-relational-graph-learning/
+
+💡 今日观察
+🎯 DeepSeek 在 OpenRouter 上把 V4 系列价格拆成“flash/pro/日期快照”四层，模型 API 的竞争已经从“谁的模型强”转向“谁的价格结构更细”，聚合平台正在变成价格发现的主战场。 今天最值得注意的不是单个模型，而是“价格结构”本身在变成产品：OpenRouter 把 DeepSeek V4 拆成 flash/pro/日期快照/tee 四层，MiniMax-M4 同步在自家页和聚合平台以同一组数字上架，WaveSpeedAI 则用“涨价 50% + 砍一半 SKU”的方式给 3D 档位重新定价。三条线指向同一个方向——模型 API 的竞争重心正从能力叙事转向报价粒度与 SKU 管理，谁的价格表更细、更能对上具体用途，谁就更容易被聚合平台的分发逻辑放大。另一条暗线是后量子加密：八家巨头联署加上 NSA 警告，把“AI 能力突破”直接翻译成了基础设施合规压力，这会成为接下来企业采购模型 API 时的新增评估项。Agent 侧，MolmoWeb 2 把开放权重的视觉 Web Agent 推到 27B/94.2% WebVoyager，意味着网页操作型 Agent 的成本门槛会快速下降。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-03">Andy 的 AI 早报 · 2026-12-03 周四</span>
     <button class="cbtn" data-copy="t-2026-12-03">📋 复制标题</button>
   </div>

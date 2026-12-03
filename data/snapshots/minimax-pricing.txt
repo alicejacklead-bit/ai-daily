@@ -16,10 +16,18 @@ Input
 $ / M tokens
 Output
 Prompt caching Read
+MiniMax-M4
+$0.80
+$3.10
+$0.05
 MiniMax-M3.1-Flash
 $0.15
 $0.60
 $0.015
+Note:
+The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption
+Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
+Legacy Models
 Standard
 Priority*
 Model
@@ -41,9 +49,6 @@ $1.80 $0.90
 $7.20 $3.60
 $0.36 $0.18
 * Priority provides priority admission for faster response times and improved request reliability. Set service_tier to priority to enable it. Pricing is 1.5x standard.
-Note:
-The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption
-Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
 Video
 Recharge Now H3 Series Flagship Models
 Output Resolution
@@ -87,7 +92,6 @@ All
 $0.143
 $0.074
 first 2 free
-$0.05
 $0.0553
 MiniMax-H3-Max-Turbo
 t2v / i2v
@@ -125,7 +129,6 @@ Output Price
 MiniMax-H3-Context-IR
 $0.90
 $3.60
-Legacy Models
 Price
 MiniMax-Hailuo-2.3-Fast
 $0.19 per 768P, 6s video
