@@ -15,6 +15,35 @@
     <image><url>https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png</url><title>Andy 的 AI 早报</title><link>https://alicejacklead-bit.github.io/ai-daily/</link></image>
     <itunes:owner><itunes:name>Andy</itunes:name></itunes:owner>
     <item>
+      <title>Andy 的 AI 早报 · 2026-12-03 周四</title>
+      <description>早上好，欢迎收听《Andy 的 AI 早报》，今天是 2026 年 12 月 3 日，星期四。先给你今天的一句话：Google 用 Gemini 4 Live 把实时语音的价格打到对手的三分之一，同时把“主动视频”开放给开发者——模型 API 的竞争，正在从“谁的模型更强”，转向“谁能把多模态实时能力做成便宜的基础设施”。
+今天这期信息量不小。市场层面，AWS 把 Claude 第一次送进了客户自己的机房，Jio 联手 Accenture 砸 4.8 亿美元进美国企业 AI 市场，Instagram 开始用推荐流惩罚未标注的 AI 内容。赛道深挖部分有三件大事：WaveSpeed 把 3D 生成摆上了货架，OpenRouter 主力模型表大换血、清掉一批 batch 低价 SKU，还有 Gemini 4 Live 的降价和主动视频。Agent 前沿聊两个：OpenAI 把 Dots 从一百美元档拉到二十美元档，以及 LangChain 用生产 trace 微调开源模型、成本降了 83%。最后是快讯和今天的观察。我们开始。
+先看市场局势。第一条，AWS 在 re:Invent 2026 上做了一件很有象征意义的事：把 Anthropic 的 Claude 纳入它全托管的 AI Factories 基础设施，这是 Claude 第一次可以跑在客户自己的机房里。同一场还发布了 Trainium3SR 推理系统，配合新增的 SRAM 芯片，Amazon 自研的 Ergo 模型最高能跑到每秒 2,200 个 token。但有意思的是，AWS 同时明确说，到 2028 年底还要再增加 200 万块 Nvidia 处理器。
+这条说明什么？模型分发正在从单一的“公有云 API”，分叉出“私有化部署”这第二条腿。对做 API 聚合和转售的玩家来说，这是个明确的信号：企业大客户有可能绕开你，直接连自己的机房。而自研芯片和 Nvidia 并行采购这件事，也说明算力成本短期内不会出现断崖式下降，别指望明年的推理价格自己掉下来。如果你和做企业部署的朋友聊到这件事，可以问问他怎么看“模型进客户机房”——到底是安全需求驱动，还是云厂商在锁客？这两个答案背后，是完全不同的商业逻辑。
+第二条，Reliance 旗下的 Jio 和 Accenture 成立了一家规模 4.8 亿美元的合资公司，用 Reliance 自己的业务去开发和测试 AI 产品，再借 Accenture 的全球客户网络往外卖，目标直指美国企业 AI 市场。这是典型的“印度交付能力加全球咨询渠道”的组合拳。
+它说明企业 AI 的竞争正在从模型层下沉到实施和集成层。对做模型 API 的平台来说，这类系统集成商未必是对手，反而可能成为新的分销渠道——他们手里有客户、有预算、有交付团队，缺的是底层能力。所以有个问题值得你想一想：企业 AI 的钱，到底花在模型上还是花在实施上？这个比例在变吗？如果你能回答这个问题，你和海外创始人聊天时的分量就完全不一样了。
+第三条，Meta 扩大了 AI 标注要求，把逼真图像纳入强制披露范围，并且宣布“未标注的写实 AI 内容”不具备推荐资格，Instagram 和 Facebook 同步执行。这条看起来是内容政策，实际上是在用分发权惩罚未标注内容。
+它会反向塑造生成工具的默认策略。做生成 API 的厂商，迟早要把 C2PA 这类内容凭证能力做进输出管线，而且不是作为可选项，是作为默认项。这里有个产品上的取舍很值得聊：生成工具该默认加水印，还是把选择权留给用户？现实是，平台已经在替用户做决定了。你跟做视频生成的朋友聊，可以问问他们现在输出管线里有没有预留元数据字段，这个问题的答案，往往能看出一个团队对合规的理解深度。
+接下来是今天最核心的赛道深挖。
+第一条，WaveSpeedAI 的价格页从“Image &amp; Video Models”扩成了“Image, Video &amp; 3D Models”，一口气上架了三个 3D 生成模型。具体是：Tripo3D H3.1，每个模型 0.24 美元，一共 4 个模型；Meshy 7.1，每个模型 0.20 美元，5 个模型；Seed3D 3.0，每个模型 0.70 美元，1 个模型。同时，原来那个“Image &amp; Video Models”</description>
+      <itunes:summary>早上好，欢迎收听《Andy 的 AI 早报》，今天是 2026 年 12 月 3 日，星期四。先给你今天的一句话：Google 用 Gemini 4 Live 把实时语音的价格打到对手的三分之一，同时把“主动视频”开放给开发者——模型 API 的竞争，正在从“谁的模型更强”，转向“谁能把多模态实时能力做成便宜的基础设施”。
+今天这期信息量不小。市场层面，AWS 把 Claude 第一次送进了客户自己的机房，Jio 联手 Accenture 砸 4.8 亿美元进美国企业 AI 市场，Instagram 开始用推荐流惩罚未标注的 AI 内容。赛道深挖部分有三件大事：WaveSpeed 把 3D 生成摆上了货架，OpenRouter 主力模型表大换血、清掉一批 batch 低价 SKU，还有 Gemini 4 Live 的降价和主动视频。Agent 前沿聊两个：OpenAI 把 Dots 从一百美元档拉到二十美元档，以及 LangChain 用生产 trace 微调开源模型、成本降了 83%。最后是快讯和今天的观察。我们开始。
+先看市场局势。第一条，AWS 在 re:Invent 2026 上做了一件很有象征意义的事：把 Anthropic 的 Claude 纳入它全托管的 AI Factories 基础设施，这是 Claude 第一次可以跑在客户自己的机房里。同一场还发布了 Trainium3SR 推理系统，配合新增的 SRAM 芯片，Amazon 自研的 Ergo 模型最高能跑到每秒 2,200 个 token。但有意思的是，AWS 同时明确说，到 2028 年底还要再增加 200 万块 Nvidia 处理器。
+这条说明什么？模型分发正在从单一的“公有云 API”，分叉出“私有化部署”这第二条腿。对做 API 聚合和转售的玩家来说，这是个明确的信号：企业大客户有可能绕开你，直接连自己的机房。而自研芯片和 Nvidia 并行采购这件事，也说明算力成本短期内不会出现断崖式下降，别指望明年的推理价格自己掉下来。如果你和做企业部署的朋友聊到这件事，可以问问他怎么看“模型进客户机房”——到底是安全需求驱动，还是云厂商在锁客？这两个答案背后，是完全不同的商业逻辑。
+第二条，Reliance 旗下的 Jio 和 Accenture 成立了一家规模 4.8 亿美元的合资公司，用 Reliance 自己的业务去开发和测试 AI 产品，再借 Accenture 的全球客户网络往外卖，目标直指美国企业 AI 市场。这是典型的“印度交付能力加全球咨询渠道”的组合拳。
+它说明企业 AI 的竞争正在从模型层下沉到实施和集成层。对做模型 API 的平台来说，这类系统集成商未必是对手，反而可能成为新的分销渠道——他们手里有客户、有预算、有交付团队，缺的是底层能力。所以有个问题值得你想一想：企业 AI 的钱，到底花在模型上还是花在实施上？这个比例在变吗？如果你能回答这个问题，你和海外创始人聊天时的分量就完全不一样了。
+第三条，Meta 扩大了 AI 标注要求，把逼真图像纳入强制披露范围，并且宣布“未标注的写实 AI 内容”不具备推荐资格，Instagram 和 Facebook 同步执行。这条看起来是内容政策，实际上是在用分发权惩罚未标注内容。
+它会反向塑造生成工具的默认策略。做生成 API 的厂商，迟早要把 C2PA 这类内容凭证能力做进输出管线，而且不是作为可选项，是作为默认项。这里有个产品上的取舍很值得聊：生成工具该默认加水印，还是把选择权留给用户？现实是，平台已经在替用户做决定了。你跟做视频生成的朋友聊，可以问问他们现在输出管线里有没有预留元数据字段，这个问题的答案，往往能看出一个团队对合规的理解深度。
+接下来是今天最核心的赛道深挖。
+第一条，WaveSpeedAI 的价格页从“Image &amp; Video Models”扩成了“Image, Video &amp; 3D Models”，一口气上架了三个 3D 生成模型。具体是：Tripo3D H3.1，每个模型 0.24 美元，一共 4 个模型；Meshy 7.1，每个模型 0.20 美元，5 个模型；Seed3D 3.0，每个模型 0.70 美元，1 个模型。同时，原来那个“Image &amp; Video Models”</itunes:summary>
+      <enclosure url="https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-03.mp3" length="5961168" type="audio/mpeg"/>
+      <guid isPermaLink="true">https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-03.mp3</guid>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>
+      <itunes:duration>16:33</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:image href="https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png"/>
+    </item>
+    <item>
       <title>Andy 的 AI 早报 · 2026-12-02 周三</title>
       <description>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 2 号。通勤路上这十几分钟，我们把今天最值得知道的事讲清楚。
 先一句话把今天的核心说出来：OpenRouter 在一天之内，把 Gemini 4 和 GPT-5.6 全线提价百分之五十，同时把 DeepSeek V4.1 Flash 打到近乎零价。模型 API 的“分层定价”，正在变成“分层收割”——价格战的主战场，已经不是模型厂商的官网，而是聚合平台。

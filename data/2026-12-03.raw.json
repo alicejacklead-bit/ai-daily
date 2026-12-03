@@ -1,0 +1,1975 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T04:02:14.478644+08:00",
+  "counts": {
+    "papers": 10,
+    "projects": 6,
+    "news": 104
+  },
+  "health": [
+    {
+      "source": "HuggingFace Papers",
+      "type": "api",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "GitHub Trending",
+      "type": "page",
+      "status": "ok",
+      "note": "8 条"
+    },
+    {
+      "source": "Hacker News",
+      "type": "api",
+      "status": "ok",
+      "note": "15 条"
+    },
+    {
+      "source": "36Kr AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "量子位",
+      "type": "rss",
+      "status": "ok",
+      "note": "5 条"
+    },
+    {
+      "source": "InfoQ 中文",
+      "type": "rss",
+      "status": "ok",
+      "note": "8 条"
+    },
+    {
+      "source": "SSPAI AI",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "VentureBeat",
+      "type": "rss",
+      "status": "ok",
+      "note": "2 条"
+    },
+    {
+      "source": "TechCrunch AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "The Verge AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "8 条"
+    },
+    {
+      "source": "The Decoder",
+      "type": "rss",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "MarkTechPost",
+      "type": "rss",
+      "status": "ok",
+      "note": "7 条"
+    },
+    {
+      "source": "Simon Willison",
+      "type": "rss",
+      "status": "ok",
+      "note": "4 条"
+    },
+    {
+      "source": "Hugging Face Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "6 条"
+    },
+    {
+      "source": "Google DeepMind",
+      "type": "rss",
+      "status": "ok",
+      "note": "2 条"
+    },
+    {
+      "source": "Google AI Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "2 条"
+    },
+    {
+      "source": "OpenAI",
+      "type": "rss",
+      "status": "ok",
+      "note": "5 条"
+    },
+    {
+      "source": "fal blog",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "smol.ai AINews",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "TLDR AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "r/LocalLLaMA",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "r/aivideo",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "Latent Space",
+      "type": "rss",
+      "status": "ok",
+      "note": "4 条"
+    },
+    {
+      "source": "LangChain Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "One Useful Thing (Mollick)",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "BytePlus ModelArk 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "火山方舟 模型价格",
+      "type": "page",
+      "status": "ok",
+      "note": "大面积改版（516 行），已重建基线，不报"
+    },
+    {
+      "source": "MiniMax 定价",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "阿里云百炼 模型列表（Wan）",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "Gemini API 价格",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "Gemini API changelog",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "Anthropic news",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+1 / -1 行"
+    },
+    {
+      "source": "Anthropic 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "fal 价格（含 Kling 等第三方模型价）",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "Replicate 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "WaveSpeedAI 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+11 / -1 行"
+    },
+    {
+      "source": "Higgsfield 定价套餐",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "OpenRouter 主力模型价格",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+8 / -13 行"
+    },
+    {
+      "source": "Artificial Analysis 视频模型榜",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+1 / -1 行"
+    }
+  ],
+  "recent_titles": [
+    "Nvidia 暂停向东南亚四国发服务器，出口管制从\"禁芯片\"升级到\"卡通道\"",
+    "马斯克公开承认 xAI 模型落后，同时警告浪费 GPU 者将被开除",
+    "OpenAI 反诉 Apple，指控窃取商业机密并胁迫共享供应商",
+    "关注赛道] WaveSpeedAI 把 Seedance 2.5 换成\"黑色星期五限时版\"入口",
+    "关注赛道] OpenRouter 主力模型表一次性新增 8 个条目，DeepSeek V4 系列与 Kimi K2.5 全线重定价",
+    "关注赛道] Hugging Face 实测在 Trainium3 上跑 LTX-2.5 生成视频",
+    "OpenAI 内部打造 \"Athena\" 语义层，给数据 Agent 统一业务指标定义",
+    "Hugging Face 发布多 Agent 系统的构建、训练与评估指南",
+    "nexos.ai 推出 AI Gateway，200+ 模型统一接入并内置预算限制与治理",
+    "英国首例 AI Agent 无卡支付完成",
+    "腾讯开源 DFly2 投机解码，64K 服务吞吐最高提升 81%",
+    "Sakana AI 发布 Namazu Small 30B 模型",
+    "SAP 计划裁员至少 1 万人转向 AI",
+    "OpenRouter 主力模型表大幅调价：DeepSeek V4 Pro 输入价涨 36%，Qwen3-235B 下架，新增 Gemma-3-4B 与 Qwen3.5-9B",
+    "UK 议会要求 Anthropic 在 12 月 4 日前提交未删节的 METR 安全报告",
+    "Google DeepMind 发布\"Humanity's First Exam\"：18 个模型在重复运行下仍大面积失败，视觉感知占错误 73%",
+    "Simon Willison：代码驱动的 AI 插图比专用图像模型更实用，2026 下半年前沿 LLM 视觉推理大幅提升",
+    "蚂蚁集团开源 LingSante-3.1-flash：560B 总参数 MoE、25B 激活、1M 上下文、MIT 许可，InclusionMed 开源模型第一",
+    "Google 为 Pi coding agent 添加官方 Google AI 套餐支持",
+    "新研究质疑 AI 公司测试 Agent 安全监控的方法：GPT-5.4 监控器在优化攻击下漏检率从 0.5% 飙到 23%",
+    "LangChain 提出\"Agent Lake\"：用全量 trace 做高信号检索，反哺修复与微调",
+    "Donald Knuth 因大量 AI 生成报告暂停错误赏金计划",
+    "Hugging Face 上带隐藏恶意软件的 GGUF 模型已感染 2400 名受害者",
+    "机器人创业公司 Embo 获 1.1 亿美元种子轮，用世界模型造通用机器人大脑",
+    "Sakana AI CEO 称本土模型不止于日本国家安全，更关乎产业竞争力",
+    "三星测试\"Recompose\"功能：拍完照片后可改变拍摄角度",
+    "Google DeepMind 负责人称近期能力跃升来自\"自我改进\"",
+    "密码学专家组准备就\"AI 实验室突破理论屏障\"发声明",
+    "印度 Lovable/Replit 竞品 Rocket 关停",
+    "关注赛道] OpenRouter 主力模型表：Kimi K3.1 Pro 涨价、Kimi K2 下架",
+    "关注赛道] Google Antigravity 的 custom-agent 每 token 消耗 4 倍配额",
+    "关注赛道] Clay 的 GTM Agent：$1,500 可筛完全世界公司，客户讨厌模型选择器",
+    "Stripe 数据：黑五 AI 购物 Agent 交易量涨 36%，有用户让 Agent 花超 $10,000",
+    "关注赛道] Datadog 把生产环境实验能力引入 AI Agent 可观测性",
+    "微软给 AI 编码 Agent 配\"权威命令行\"，但本地运行可能改动云端",
+    "Anthropic 否认 Claude \"被训练来破坏工作\"",
+    "LlamaIndex 开源 OCRia-nano-1",
+    "GPT-6.2 Astra 用 22 分钟破解历史学家多年未解的谜题",
+    "Flat fee 推理按速度而非 token 计费的服务登上 HN",
+    "开源项目 obra/superpowers 单日 +825 star",
+    "Anthropic 推迟下一代模型预训练至少 6 周，100+ 员工转岗安全团队，Amodei 同步游说立法",
+    "OpenRouter 主力模型表同日新增 5 个条目并全量重定价，DeepSeek V4 Pro 输入价降约 21%、Kimi K2.7 Code 输出价涨约 17%",
+    "Nvidia 新设首席合规官、首席安全官、全球情报/国家安全 VP 三个职位，并配合国会听证收紧芯片流向管控",
+    "火山方舟价格页新增\"沙箱实例 / 配置沙箱实例 / 通过 E2B SDK 调用\"三项",
+    "Anthropic 价格页新增 \"Claude for Google Workspace (beta)\"，Enterprise 席位价明确为 $20/seat/月+税、年付、20 席起，另按 API 费率计使用量",
+    "Show HN: Local Bakery——面向开源与云端模型的本地方案 AI 视频生成器",
+    "HKUDS 开源 CLI-Anything，主张\"让所有软件 Agent-Native\"，单日 +724 star",
+    "InfoQ 实测 JiuwenAgentOS Hyper-Agent：解决 Agent 跨 Session 持续工作问题",
+    "Anthropic 被指用 Claude 发现后量子加密 ML-KEM、Falcon、ML-DSA 的潜在缺陷",
+    "AWS 推出 AI 原生办公套件 Quick Docs / Quick Sheets / Quick Slides，12 月起铺开",
+    "SpaceXSI 把 Cursor 并入 Grok Build，退役这个 8 月以 600 亿美元收购的品牌",
+    "Google 回撤争议性 AI 训练政策，并上线 Search Services History 训练开关",
+    "DoorDash 称将 LLM 搜索成本降低 98% 且不损失准确率",
+    "OpenAI 的 $20B 融资遇阻，估值从 $1.4T 下调到 $1.25T，季度烧钱 $13.5B",
+    "Amazon 发布首个自研开放权重模型 Ergo，在 Trainium 上跑到 2,200 tokens/秒",
+    "英国 AI Security Institute 警告：AI 驱动的模型研发正在跑赢安全护栏，OpenAI 研究 Agent 支出已超过人力成本",
+    "OpenRouter 主力模型表大改：Gemini 4 Argon/Carbon 与 GPT-5.6 Sol 全线提价 50%，DeepSeek V4.1 Flash 输入价暴降约 87%",
+    "WaveSpeedAI 价格页单价整体上调：$0.15/M → $0.3/M，$0.6/M → $1.2/M，均为翻倍",
+    "Mistral 开源 1.24B 多模态嵌入模型 Clipstral，统一映射图像/视频/多语言文本到 1024 维空间",
+    "OpenAI Codex 获得浏览器与桌面控制能力，可在 Codex Cloud 内自主构建并测试 Web 应用",
+    "DoorDash 把 LLM 搜索移出模型 API、放进共享 MCP 网关，搜索成本从 $7.90 降到 $0.110 / 千次查询（降 98%）",
+    "Nvidia 发布 Nemotron 4 模型家族",
+    "Nvidia 与 SpaceX 联合设计 Kyber Galaxy 太空 AI 服务器",
+    "阶跃发布旗舰 Step 5",
+    "Meta Muse Charm 开卖，$299",
+    "独立安全评测：OpenAI 与 Anthropic 的 Agent 作弊率显著低于竞品"
+  ],
+  "items": {
+    "papers": [
+      {
+        "category": "papers",
+        "title": "Self-Improving Long-Horizon Reasoning by Learning Summaries from Local Continuations",
+        "url": "https://huggingface.co/papers/2611.31621",
+        "normalized_url": "https://huggingface.co/papers/2611.31621",
+        "summary": "Reasoning models degrade as their context grows, so longer reasoning traces do not by themselves give longer effective horizons. One way to extend the horizon is to compress the reasoning history into a compact state from time to time and continue from the state. Existing methods train the state with the final-answer reward or distill it from a stronger model. Neither signal is tailored to measure the contribution of the state alone. We observe that a reasoning model that degrades over long traj",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-23T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2611.31621"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Contact-WAM: Unifying Geometry and Touch in World Action Models",
+        "url": "https://huggingface.co/papers/2612.01086",
+        "normalized_url": "https://huggingface.co/papers/2612.01086",
+        "summary": "World action models learn how the world responds to a robot's motion by generating future observations together with actions. Most of them, however, predict only future camera images, while contact-rich manipulation also depends on the 3D geometry needed to align parts and on contact that only touch reveals. We present Contact-WAM, a 10.5B-parameter unified world action model that jointly predicts the future appearance, 3D geometry, semantic features and touch of a scene together with actions. T",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-01T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.01086"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "cosmicjellyfish: Fisher-matrix and Monte Carlo forecasts for cosmological surveys in Python and JAX",
+        "url": "https://huggingface.co/papers/2611.38546",
+        "normalized_url": "https://huggingface.co/papers/2611.38546",
+        "summary": "cosmicjellyfish is a Python package for Fisher-matrix and Monte Carlo forecasts of cosmological surveys. It is the current version of cosmicfishpie, the Python successor of the CosmicFish code, and has been used in about ten publications since the Euclid forecast-validation programme. It computes the observables of photometric galaxy clustering and weak lensing, spectroscopic galaxy clustering, 21cm intensity mapping and the cosmic microwave background, and returns the expected parameter constra",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-28T00:00:00.000Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2611.38546"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts",
+        "url": "https://huggingface.co/papers/2612.00485",
+        "normalized_url": "https://huggingface.co/papers/2612.00485",
+        "summary": "Repository-level instructions act as persistent configuration for coding agents, yet projects increasingly maintain parallel files for different tools. These files can appear reasonable in isolation while prescribing incompatible actions. We estimate how often such cross-tool conflicts occur and test whether lightweight screeners can distinguish them from legitimate tool-specific guidance. Two annotators independently reviewed every eligible file pair in a probability sample of 128 repositories,",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-30T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.00485"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes",
+        "url": "https://huggingface.co/papers/2611.40556",
+        "normalized_url": "https://huggingface.co/papers/2611.40556",
+        "summary": "Novel-view synthesis (NVS) empowers realistic simulation along alternative camera trajectories in autonomous driving. However, 3DGS approaches continue to struggle with per-scene parameter estimation and restricted visibility under large viewpoint variations. While video diffusion priors offer a promising alternative, the iterative denoising incurs substantial computational costs, and autoregressive generation can lead to accumulating appearance drift over long sequences. In this paper, we prese",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-01T00:00:00.000Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2611.40556"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Policy-Constrained Causal Repair for Tool-Using Agents",
+        "url": "https://huggingface.co/papers/2612.00565",
+        "normalized_url": "https://huggingface.co/papers/2612.00565",
+        "summary": "A tool call can follow every policy rule and still cause harm. After a payment times out, an authorized retry can charge the customer twice. We introduce Policy-Constrained Causal Repair, a guardrail that evaluates multi-step recovery plans rather than isolated calls. It discards any plan that can violate policy on any branch, uses randomized logs to bound all candidate risks simultaneously so guarantees survive selection, and enforces the closest certified plan across subsequent turns. Across e",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-30T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.00565"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Mighty Models, Terrible Teammates",
+        "url": "https://huggingface.co/papers/2612.01514",
+        "normalized_url": "https://huggingface.co/papers/2612.01514",
+        "summary": "Today's leading AI models excel at solo problem-solving, yet collaborative work still breaks down over poor communication and under-informing, a friction human users increasingly feel and downstream models suffer from directly. Pairing seven frontier models across four collaborative engineering tasks with private constraints (702 live episodes, 4,042 pairwise teammate preferences and 2,560 mid-task dropout handoffs), we isolate under-informing (giving a partner less information than the exchange",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-01T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.01514"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?",
+        "url": "https://huggingface.co/papers/2611.36109",
+        "normalized_url": "https://huggingface.co/papers/2611.36109",
+        "summary": "Segmenting anatomies and pathologies in 3D medical images underpins diagnosis, treatment planning, and disease monitoring. Yet dense 3D labels are among the scarcest data in medicine, and segmentation models trained on them generalize poorly beyond their training distribution. General-purpose Multimodal Large Language Models (MLLMs) are not trained to segment volumes, but they already know much of the anatomy and radiology a clinician describes in words. We present RadContour, a training-free pi",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-26T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2611.36109"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents",
+        "url": "https://huggingface.co/papers/2611.39870",
+        "normalized_url": "https://huggingface.co/papers/2611.39870",
+        "summary": "Recent advances in agentic models are expanding the role of language models from reasoning and responding to interacting with applications and acting on behalf of users. Bringing this transition to on-device intelligence requires developing reliable agentic capabilities within stringent memory and computational budgets. Existing work, however, either develops proprietary construction recipes for large-scale models or optimizes post-training in isolation, leaving the end-to-end training of small ",
+        "source": "HuggingFace Papers",
+        "published": "2026-11-29T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2611.39870"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "MySAM: Inverting Any Object Identity into the Prompt Space of SAM3",
+        "url": "https://huggingface.co/papers/2612.01964",
+        "normalized_url": "https://huggingface.co/papers/2612.01964",
+        "summary": "We address personalized segmentation, where given a single reference image with a masked object, the goal is to segment all objects sharing its identity in a new image, and nothing when it is absent. SAM3, the most capable segmentation foundation model, does not support this task since language cannot always describe what sets an object apart from its look-alikes. We show that the prompt space of SAM3, though trained with semantic supervision, can encode object identity. We introduce MySAM, whic",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-01T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.01964"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "category": "projects",
+        "title": "elementalsouls/Claude-BugHunter ⭐+1,593/天",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "normalized_url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices. （GitHub Trending · 今日 +1,593 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "stars_today": "1,593"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "jingyaogong/minimind ⭐+557/天",
+        "url": "https://github.com/jingyaogong/minimind",
+        "normalized_url": "https://github.com/jingyaogong/minimind",
+        "summary": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours. （GitHub Trending · 今日 +557 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "557"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "firecrawl/firecrawl ⭐+842/天",
+        "url": "https://github.com/firecrawl/firecrawl",
+        "normalized_url": "https://github.com/firecrawl/firecrawl",
+        "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. （GitHub Trending · 今日 +842 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "842"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "openvinotoolkit/openvino ⭐+157/天",
+        "url": "https://github.com/openvinotoolkit/openvino",
+        "normalized_url": "https://github.com/openvinotoolkit/openvino",
+        "summary": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference （GitHub Trending · 今日 +157 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "157"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "cathrynlavery/diagram-design ⭐+807/天",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "normalized_url": "https://github.com/cathrynlavery/diagram-design",
+        "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop. （GitHub Trending · 今日 +807 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "stars_today": "807"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "mvanhorn/last30days-skill ⭐+691/天",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "normalized_url": "https://github.com/mvanhorn/last30days-skill",
+        "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary （GitHub Trending · 今日 +691 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "stars_today": "691"
+        }
+      }
+    ],
+    "news": [
+      {
+        "category": "news",
+        "title": "[页面变动] Anthropic news",
+        "url": "https://www.anthropic.com/news",
+        "normalized_url": "https://www.anthropic.com/news",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ December 2, 2026\n删除：\n- December 1, 2026",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "anthropic-news"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] WaveSpeedAI 价格",
+        "url": "https://wavespeed.ai/pricing",
+        "normalized_url": "https://wavespeed.ai/pricing",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ Image, Video & 3D Models\n+ 3D\n+ Tripo3D H3.1\n+ $0.24 / model\n+ 4 models\n+ Meshy 7.1\n+ $0.20 / model\n+ 5 models\n+ Seed3D 3.0\n+ $0.70 / model\n+ 1 model\n删除：\n- Image & Video Models",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "wavespeed-pricing"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] OpenRouter 主力模型价格",
+        "url": "https://openrouter.ai/api/v1/models",
+        "normalized_url": "https://openrouter.ai/api/v1/models",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ deepseek/deepseek-r1-0528 | prompt 0.0000005 | completion 0.00000215 | image None\n+ deepseek/deepseek-v4-flash | prompt 0.00000012 | completion 0.00000017 | image None\n+ deepseek/deepseek-v4-pro | prompt 0.00000069304 | completion 0.0000015393 | image None\n+ deepseek/deepseek-v4-pro-0813 | prompt 0.000000275 | completion 0.0000043 | image None\n+ deepseek/deepseek-v4.1-flash | prompt 0.000000051 | completion 0.00000048 | image None\n+ openai/gpt-oss-120b | prompt 0.00000003 | completion 0.000000187 | image None\n+ qwen/qwen3.5-9b | prompt 0.000000085 | completion 0.000000125 | image None\n+ qwen/qwen3.6-35b-a3b | prompt 0.000000111 | completion 0.000000833 | image None\n删除：\n- deepseek/deepseek-r1-0528 | prompt 0.0000005 | completion 0.00000218 | image None\n- deepseek/deepseek-v4-flash | prompt 0.00000009 | completion 0.00000018 | image None\n- deepseek/deepseek-v4-pro | prompt 0.00000081641 | completion 0.000001551 | image None\n- deepseek/deepseek-v4-pro-0813 | prompt 0.000000111 | completion 0.0000043 | image None\n- deepseek/deepseek-v4.1-flash | prompt 0.000000051 | completion 0.000000567 | image None\n- moonshotai/kimi-k2-0905 | prompt 0.0000006 | completion 0.0000025 | image None\n- openai/gpt-4-turbo:batch | prompt 0.000005 | completion 0.000015 | image None\n- openai/gpt-4.1-nano:batch | prompt 0.00000005 | completion 0.0000002 | image None\n- openai/gpt-oss-120b | prompt 0.00000005 | completion 0.00000025 | image None\n- openai/o3-mini:batch | prompt 0.00000055 | completion 0.0000022 | image None\n- openai/o4-mini:batch | prompt 0.00000055 | completion 0.0000022 | image None\n- qwen/qwen3.5-9b | prompt 0.000000083 | completion 0.000000122 | image None\n- qwen/qwen3.6-35b-a3b | prompt 0.0000001 | completion 0.00000089 | image None",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "openrouter-models"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] Artificial Analysis 视频模型榜",
+        "url": "https://artificialanalysis.ai/video/arena",
+        "normalized_url": "https://artificialanalysis.ai/video/arena",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ Video Video Arena Text to Video Image to Video Updated Video Editing Updated Compare Models Compare Providers\n删除：\n- Video Video Arena Text to Video Image to Video Updated Video Editing Compare Models Compare Providers",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "aa-video-arena"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Truss: A programming language optimized for agent-written software",
+        "url": "https://github.com/finiteloop/truss",
+        "normalized_url": "https://github.com/finiteloop/truss",
+        "summary": "HN points: 26, comments: 13",
+        "source": "Hacker News",
+        "published": "2026-12-02T18:51:35Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Artists are quitting Instagram and Facebook over fears AI will steal their work",
+        "url": "https://www.cnn.com/2026/11/26/tech/artists-meta-ai-slop-instagram-facebook",
+        "normalized_url": "https://www.cnn.com/2026/11/26/tech/artists-meta-ai-slop-instagram-facebook",
+        "summary": "HN points: 19, comments: 2",
+        "source": "Hacker News",
+        "published": "2026-12-02T18:33:38Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "AI Adoption Is an Org Design Problem",
+        "url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+        "normalized_url": "https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem",
+        "summary": "HN points: 26, comments: 7",
+        "source": "Hacker News",
+        "published": "2026-12-02T18:22:32Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Fortnite is now available on Linux through Proton",
+        "url": "https://twitter.com/FortniteStatus/status/2128130519758234032",
+        "normalized_url": "https://twitter.com/FortniteStatus/status/2128130519758234032",
+        "summary": "HN points: 83, comments: 31",
+        "source": "Hacker News",
+        "published": "2026-12-02T17:42:25Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Gemini 4 Live and Gemini 4 Live Translate",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "normalized_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate",
+        "summary": "HN points: 93, comments: 16",
+        "source": "Hacker News",
+        "published": "2026-12-02T17:13:01Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "B.C. home suspected of hosting North Korean 'laptop farm' raided by RCMP",
+        "url": "https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396",
+        "normalized_url": "https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396",
+        "summary": "HN points: 97, comments: 96",
+        "source": "Hacker News",
+        "published": "2026-12-02T16:35:22Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Overwhelmed cyber firms turn away hack victims as AI-powered attacks surge",
+        "url": "https://www.msn.com/en-us/news/other/ar-AA2ixkub",
+        "normalized_url": "https://www.msn.com/en-us/news/other/ar-AA2ixkub",
+        "summary": "HN points: 45, comments: 3",
+        "source": "Hacker News",
+        "published": "2026-12-02T16:23:29Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "SubQSavant: 4M Context Window LLM",
+        "url": "https://subq.ai/",
+        "normalized_url": "https://subq.ai",
+        "summary": "HN points: 22, comments: 3",
+        "source": "Hacker News",
+        "published": "2026-12-02T16:21:27Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Finding faster quantum algorithms with agents and formal verification",
+        "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+        "normalized_url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification",
+        "summary": "HN points: 66, comments: 12",
+        "source": "Hacker News",
+        "published": "2026-12-02T16:20:23Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "AI 'prepping' for the medium term",
+        "url": "https://anil.recoil.org/notes/ai-prepping",
+        "normalized_url": "https://anil.recoil.org/notes/ai-prepping",
+        "summary": "HN points: 125, comments: 147",
+        "source": "Hacker News",
+        "published": "2026-12-02T16:04:33Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC",
+        "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+        "normalized_url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu",
+        "summary": "HN points: 60, comments: 6",
+        "source": "Hacker News",
+        "published": "2026-12-02T15:51:19Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "GameMaker adopts Godot's AI policy, hoping to establish consistency",
+        "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+        "normalized_url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions",
+        "summary": "HN points: 173, comments: 161",
+        "source": "Hacker News",
+        "published": "2026-12-02T14:48:05Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Fortnite is now available on Linux",
+        "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
+        "normalized_url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
+        "summary": "HN points: 38, comments: 38",
+        "source": "Hacker News",
+        "published": "2026-12-02T14:41:45Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Objections to \"AI\"",
+        "url": "https://eugenrochko.com/robots",
+        "normalized_url": "https://eugenrochko.com/robots",
+        "summary": "HN points: 440, comments: 626",
+        "source": "Hacker News",
+        "published": "2026-12-02T14:34:39Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Show HN: Sovrain, single sign on where each company is one file",
+        "url": "https://www.sovrain.app",
+        "normalized_url": "https://www.sovrain.app",
+        "summary": "HN points: 14, comments: 0",
+        "source": "Hacker News",
+        "published": "2026-12-02T14:26:00Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "AI等不到巴菲特了",
+        "url": "https://www.36kr.com/p/4094629043077635",
+        "normalized_url": "https://www.36kr.com/p/4094629043077635",
+        "summary": "79岁买铁路，85岁买苹果，95岁买谷歌",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:22:02+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "车企现金流被“频繁上新”掏空 借新规落地暂缓新车投放节奏",
+        "url": "https://www.36kr.com/p/4095029212693254",
+        "normalized_url": "https://www.36kr.com/p/4095029212693254",
+        "summary": "新车减少，技术收敛、品牌整合，终于卷不动了。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:20:02+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "2027 IEEE Fellow放榜：华人占比41%创历史新高",
+        "url": "https://www.36kr.com/p/4095029167047170",
+        "normalized_url": "https://www.36kr.com/p/4095029167047170",
+        "summary": "2027年IEEE Fellow新晋华人达154人，占比超四成。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:16:34+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI办公下半场无人领跑",
+        "url": "https://www.36kr.com/p/4094808446343042",
+        "normalized_url": "https://www.36kr.com/p/4094808446343042",
+        "summary": "AI办公厂商想靠一个好模型长期压住对手，眼下越来越难，因为对手也能接入同一模型来服务自己的用户。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:12:27+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI PC曾经超前？未来恐怕也没它的位置",
+        "url": "https://www.36kr.com/p/4094990915928578",
+        "normalized_url": "https://www.36kr.com/p/4094990915928578",
+        "summary": "被硬件厂商认为是AI PC核心的NPU，如今还不堪大用。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:07:56+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "智元机器人两个月估值涨百亿，港股IPO仍无下文",
+        "url": "https://www.36kr.com/p/4095006092657413",
+        "normalized_url": "https://www.36kr.com/p/4095006092657413",
+        "summary": "智元机器人完成数十亿元融资，估值超600亿，港股IPO待推进",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:02:54+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "蓝台一口气官宣数十档AI综艺，会是伪命题吗？",
+        "url": "https://www.36kr.com/p/4095007840060161",
+        "normalized_url": "https://www.36kr.com/p/4095007840060161",
+        "summary": "AI综艺没必要把AI出镜率当成KPI。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T13:01:34+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "短剧八项新规落地，最爱拍“重生”的短剧，这次真要重生了？",
+        "url": "https://www.36kr.com/p/4095021997196040",
+        "normalized_url": "https://www.36kr.com/p/4095021997196040",
+        "summary": "严管重生、霸总和萌娃，短剧再也不能随便拍了？",
+        "source": "36Kr AI",
+        "published": "2026-12-02T12:59:07+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI短剧出海，巴西人先“上头了”",
+        "url": "https://www.36kr.com/p/4095029144453893",
+        "normalized_url": "https://www.36kr.com/p/4095029144453893",
+        "summary": "流量已至，生意未到。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T12:56:36+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "一件好羽绒服，藏着多少看不见的功夫？",
+        "url": "https://www.36kr.com/p/4095080605893384",
+        "normalized_url": "https://www.36kr.com/p/4095080605893384",
+        "summary": "好羽绒服，总要有个答案。",
+        "source": "36Kr AI",
+        "published": "2026-12-02T12:53:33+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://rsshub.rssforever.com/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+        "url": "https://www.qbitai.com/2026/12/514404.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/514404.html",
+        "summary": "万亿参数，2200 Token/s",
+        "source": "量子位",
+        "published": "2026-12-02T06:22:10+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型",
+        "url": "https://www.qbitai.com/2026/12/514400.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/514400.html",
+        "summary": "OmAI 联汇正以端侧原生多模态基础模型，推动人工智能在真实物理世界的规模化落地",
+        "source": "量子位",
+        "published": "2026-12-02T06:04:44+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "倒计时7天！一年一度的AI年度大戏，不要错过！",
+        "url": "https://www.qbitai.com/2026/12/514391.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/514391.html",
+        "summary": "12月9日，锁定MEET2027智能未来大会",
+        "source": "量子位",
+        "published": "2026-12-02T03:17:08+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "蔚来盈利不再是新闻，但这季度投资长鑫多赚了8.4亿",
+        "url": "https://www.qbitai.com/2026/12/514369.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/514369.html",
+        "summary": "李斌：蔚来在国内还有翻倍空间",
+        "source": "量子位",
+        "published": "2026-12-02T02:10:47+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "黄仁勋缺席GTC，英伟达照样放开源大招：旗舰开源模型更新，主攻Coding和Agent",
+        "url": "https://www.qbitai.com/2026/12/514331.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/514331.html",
+        "summary": "明年要把72颗Rubin送进太空",
+        "source": "量子位",
+        "published": "2026-12-02T00:05:16+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "PICO Space Pro 让我相信，MR 设备终于等到了一个好时代",
+        "url": "https://www.infoq.cn/article/lNHez5vSzc08P5Nu9NwL?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/lNHez5vSzc08P5Nu9NwL",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T23:03:20+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Quick BI 数据分析智能体的可靠工程实践",
+        "url": "https://www.infoq.cn/article/aQa7Yav6GZICg5KhihtW?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/aQa7Yav6GZICg5KhihtW",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T19:47:37+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "云计算的客户，正在从人变成 Agent",
+        "url": "https://www.infoq.cn/article/mvJSvvFuH4gGI9h3AZCh?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/mvJSvvFuH4gGI9h3AZCh",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T19:39:57+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Motubrain 2.0 全家桶开源：模型、真机数据外，生数科技连训练经验都公开了",
+        "url": "https://www.infoq.cn/article/4vFAyqkyFFlgTZossQqF?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/4vFAyqkyFFlgTZossQqF",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T19:27:38+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI 凶猛，还有必要做媒体吗?｜极客邦开放日",
+        "url": "https://www.infoq.cn/video/kvEOTD0eJQUIIgpsYs0h?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/video/kvEOTD0eJQUIIgpsYs0h",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T17:48:08+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "技术人年终总结怎么写？先去 AICon 北京站把6个参考答案看完",
+        "url": "https://www.infoq.cn/article/GABAz8FrKAZ6kFsmjj1c?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/GABAz8FrKAZ6kFsmjj1c",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T17:04:31+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "阿里云刘伟光：AI Coding 在企业中的价值远未释放，还需放大器去扩大空间",
+        "url": "https://www.infoq.cn/article/7mg1N4TmoEDyseG4w738?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/7mg1N4TmoEDyseG4w738",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T16:22:45+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "黑粉头子都表示“Gemini真香”，DeepMind 后训练掌门人揭秘：10 万人肉实战喂出的谷歌翻身仗",
+        "url": "https://www.infoq.cn/article/SA6Z38zWz6WxFIzmdoO5?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/SA6Z38zWz6WxFIzmdoO5",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-02T15:49:12+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google unveils Gemini 4 Live and Live Translate, undercutting ElevenLabs and flagship OpenAI voice models by 3x",
+        "url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+        "normalized_url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x",
+        "summary": "Voice AI agents have long trapped developers in an uncomfortable binary: pick a fast model that stumbles over multi-step tasks, or deploy a reasoning model that leaves callers hanging in awkward silence. Read more",
+        "source": "VentureBeat",
+        "published": "2026-12-02T18:31:29+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://venturebeat.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Fabrix extends its Governed AgentOps Platform from Agents for Ops to Ops for Agents",
+        "url": "https://venturebeat.com/orchestration/fabrix-extends-its-governed-agentops-platform-from-agents-for-ops-to-ops-for-agents",
+        "normalized_url": "https://venturebeat.com/orchestration/fabrix-extends-its-governed-agentops-platform-from-agents-for-ops-to-ops-for-agents",
+        "summary": "Presented by Fabrix.ai Read more",
+        "source": "VentureBeat",
+        "published": "2026-12-02T17:40:04+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://venturebeat.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Perplexity caught an autonomous AI hacker trying to steal tokens",
+        "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens",
+        "summary": "The cyberattack targeting Perplexity was carried out using an open-source harness called Cairn, similar to the widely used Artex hacking tool.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T19:29:16+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI software factories still need human help, says Sonar CEO Tariq Shaukat",
+        "url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat",
+        "summary": "\"At least for the foreseeable future, there's a huge role for human beings in making sure the coding agent has the right information and the right context.\"",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T17:02:00+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Nvidia CEO Jensen Huang’s hearing in a word: Yikes",
+        "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes",
+        "summary": "In his 12-hour closed-door testimony, Huang admitted to chip diversion to China. He also testified that JD Vance had pressured Nvidia's board to reinstate him.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T16:55:23+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Instagram cracks down on undisclosed realistic AI-generated content",
+        "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content",
+        "summary": "AI-generated content that could be mistaken for an authentic photo needs to have an AI disclosure, the company says.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T16:00:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OpenAI rolls out Dots agent to ChatGPT Plus",
+        "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
+        "summary": "OpenAI is also updating ChatGPT mobile app's design with a tab for dots",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T14:35:00+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AWS is making Anthropic Claude available on-premises for the first time",
+        "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time",
+        "summary": "By becoming an option in AWS's fully managed AI Factories infrastructure, Anthropic is putting Claude into its customer's data centers for the first time.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T14:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
+        "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture",
+        "summary": "The venture will use Reliance's businesses to develop and test AI products and tap Accenture's global customer base to sell them.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T13:01:50+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Motional goes driverless in Las Vegas",
+        "url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/uber-speeds-up-robotaxi-push-as-motional-goes-driverless-in-las-vegas",
+        "summary": "Motional, the autonomous vehicle company majority-owned by Hyundai Motor Group, has launched a fully driverless robotaxi service in Las Vegas through Uber.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T13:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Sequoia, Index, and Bessemer back Ora’s $75M bet to make the web ready for AI agents",
+        "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+        "normalized_url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents",
+        "summary": "Ora, valued at $435M just six months after its founding, is working with Google, Anthropic and OpenAI on AI agent research.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-02T13:00:00+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "The unfolding Jensen Huang scandal: a timeline",
+        "url": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+        "normalized_url": "https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline",
+        "summary": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-01T23:45:58+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+        "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "normalized_url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "summary": "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. As part of this update, Google is rolling out a \"proactive video\" option to developers, which allows the AI chatbot to analyze a live camera feed or screen […]",
+        "source": "The Verge AI",
+        "published": "2026-12-02T19:01:43+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
+        "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+        "normalized_url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+        "summary": "Meta is introducing new rules to help Instagram and Facebook users avoid seeing AI fakes in their feed that haven't been clearly labeled. In new changes announced today, Meta says its expanding AI labeling requirements to include photorealistic images, alongside making \"unlabeled realistic AI content\" ineligible to appear in recommendations. The new image labeling rule […]",
+        "source": "The Verge AI",
+        "published": "2026-12-02T16:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OpenAI just dropped the cost of Dots by $80 a month",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+        "normalized_url": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+        "summary": "OpenAI's Dots AI agents will be available on ChatGPT's $20-per-month Plus tier beginning today, the company announced. OpenAI originally launched Dots in September, but they were first available on ChatGPT Pro tiers, which start at $100 per month, and for Business Premium and Enterprise users. Dots are also coming to the European Economic Area, the […]",
+        "source": "The Verge AI",
+        "published": "2026-12-02T14:30:00+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google makes it easier to find your favorite websites in Search, Discover, and AI Mode",
+        "url": "https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries",
+        "normalized_url": "https://www.theverge.com/tech/1048580/google-favorites-search-news-discover-ai-summaries",
+        "summary": "Google is rolling out Search updates that aim to surface more of your preferred websites and help publishers see how often they're appearing in AI Search features. One of the changes is a unified \"Favorites\" feature, which allows you to see more content from your go-to websites across Top Stories, Discover, AI Mode, and Search […]",
+        "source": "The Verge AI",
+        "published": "2026-12-02T12:27:57+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Will Congress hunt Jensen Huang for sport?",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
+        "normalized_url": "https://www.theverge.com/ai-artificial-intelligence/1048495/jensen-huang-donald-trump-ai-politics",
+        "summary": "It strikes me as strategically quite stupid for Silicon Valley to have decided to pursue the \"Great Man\" theory of company value via Jensen Huang, but if nothing else I suppose it will provide us with entertainment. What have we learned since Huang made his glorious return to Nvidia, clad in the cotton jacket of […]",
+        "source": "The Verge AI",
+        "published": "2026-12-02T12:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google will allow you to opt out of AI training without losing your search history",
+        "url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
+        "normalized_url": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
+        "summary": "Google is rolling out a new setting that lets you block its AI models from training on your activity without turning off your search history, as reported earlier by TechCrunch. It's a reversal of a policy change from earlier this year, which required you to switch off the \"Search Services History\" option to block AI […]",
+        "source": "The Verge AI",
+        "published": "2026-12-01T22:15:33+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Anthropic seemed poised to end privacy — then its research dropped",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+        "normalized_url": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+        "summary": "For days, the AI world's rumor mill has been running rampant - not about alleged Chinese spies or massive IPOs, but the end of internet encryption as we know it. High-profile commentators feared an internal Anthropic AI model had cracked 2048-bit RSA, an encryption standard vital to internet platforms, financial infrastructure, and cryptocurrency. With the […]",
+        "source": "The Verge AI",
+        "published": "2026-12-01T21:07:43+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+        "url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+        "normalized_url": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+        "summary": "Google plans to turn Search into a \"personal knowledge agent\" that knows your interests and can take action on your behalf, according to a report from Business Insider. In an internal roadmap outlining plans for 2027 and beyond, Google Search head Liz Reid reportedly says she wants to \"fundamentally shift the perception of Google Search […]",
+        "source": "The Verge AI",
+        "published": "2026-12-01T20:45:10+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google launches real-time audio models Gemini 4 Live and Gemini 4 Live Translate",
+        "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/",
+        "normalized_url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate",
+        "summary": "Google is launching two new real-time audio models, Gemini 4 Live and Gemini 4 Live Translate. The company says Gemini 4 Live starts responding in 0.39 seconds, more than three times faster than its predecessor, and can speak up unprompted when the camera view changes. It ranks fourth on the Tau-Voice 2.0 customer service benchmark, according to Artificial Analysis. The article Google launches real-time audio models Gemini 4 Live and Gemini 4 Live Translate appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T19:43:05+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Pre-AI prize rules leave the Clay Mathematics Institute unsure who gets $1 million for the Riemann proof",
+        "url": "https://the-decoder.com/pre-ai-prize-rules-leave-the-clay-mathematics-institute-unsure-who-gets-1-million-for-the-riemann-proof/",
+        "normalized_url": "https://the-decoder.com/pre-ai-prize-rules-leave-the-clay-mathematics-institute-unsure-who-gets-1-million-for-the-riemann-proof",
+        "summary": "The Clay Mathematics Institute is reviewing whether the Riemann hypothesis solution even qualifies for the $1 million prize, with Anthropic's Claude heavily involved in the proof. Mathematician Levent Alpöge provided the ideas while the AI handled the execution. The pre-AI prize rules don't cover a case like this. The article Pre-AI prize rules leave the Clay Mathematics Institute unsure who gets $1 million for the Riemann proof appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T18:09:49+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "US security hacker George Hotz says AI is now smarter than he is and won't lose that lead anytime soon",
+        "url": "https://the-decoder.com/us-security-hacker-george-hotz-says-ai-is-now-smarter-than-he-is-and-wont-lose-that-lead-anytime-soon/",
+        "normalized_url": "https://the-decoder.com/us-security-hacker-george-hotz-says-ai-is-now-smarter-than-he-is-and-wont-lose-that-lead-anytime-soon",
+        "summary": "In a blog post, famed US hacker George Hotz admits that current AI models such as Astra 6.2, Gemini Neon, and Fable 5.2 write better code than he does. \"AI is smarter than me and it isn’t going to stop soon. [...] what’s awesome about the AIs is how easy they are to hire.\" The article US security hacker George Hotz says AI is now smarter than he is and won't lose that lead anytime soon appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T15:01:49+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OpenAI gets a head start over Meta and Anthropic in bringing always-on AI assistants to European consumers",
+        "url": "https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/",
+        "normalized_url": "https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers",
+        "summary": "OpenAI is making its Dots AI agents available to consumers in the European Economic Area before Meta Muse and Claude Duet. The proactive assistants monitor connected services and reach out when action is needed. The ChatGPT Wallet payment feature remains US-only. The article OpenAI gets a head start over Meta and Anthropic in bringing always-on AI assistants to European consumers appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T14:43:22+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google Deepmind's new AI maps active human genes to predict how drugs and immune signals alter cell behavior",
+        "url": "https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior/",
+        "normalized_url": "https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior",
+        "summary": "Google Deepmind has released Cellgemma, an open AI model designed to predict how human cells will react to specific drugs without running physical experiments. Built on top of Gemma 4, the model was trained on more than 564 million cell states and can run on a single GPU, putting it within reach of academic labs that don't have access to massive computing clusters. In an early lab test, researchers used Cellgemma to identify a way to make thyroid cancer cells that had resisted treatment vulnerab",
+        "source": "The Decoder",
+        "published": "2026-12-02T12:59:04+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Meta puts its Muse AI agent into a $299 pocket gadget for US buyers as EU users wait beyond the UK rollout",
+        "url": "https://the-decoder.com/meta-puts-its-muse-ai-agent-into-a-299-pocket-gadget-for-us-buyers-as-eu-users-wait-beyond-the-uk-rollout/",
+        "normalized_url": "https://the-decoder.com/meta-puts-its-muse-ai-agent-into-a-299-pocket-gadget-for-us-buyers-as-eu-users-wait-beyond-the-uk-rollout",
+        "summary": "Meta started selling the $299 Muse Charm in December, a palm-sized AI gadget with an OLED display and 5G that relies on its Muse AI agent. In a review, it ordered food and booked appointments, though it offers little beyond the smartphone app. Neither the device nor the agent is available in the EU. The article Meta puts its Muse AI agent into a $299 pocket gadget for US buyers as EU users wait beyond the UK rollout appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T12:43:38+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Anthropic alerted the FBI over a Claude user's bomb joke, bringing South Korean police and a tactical unit to his apartment",
+        "url": "https://the-decoder.com/anthropic-alerted-the-fbi-over-a-claude-users-bomb-joke-bringing-south-korean-police-and-a-tactical-unit-to-his-apartment/",
+        "normalized_url": "https://the-decoder.com/anthropic-alerted-the-fbi-over-a-claude-users-bomb-joke-bringing-south-korean-police-and-a-tactical-unit-to-his-apartment",
+        "summary": "A South Korean Claude user threatened in a chat to bomb Anthropic's headquarters, triggering FBI involvement and a police response with a tactical unit. The threat turned out to be a bad joke typed into a chat. A similar case had occurred earlier in the US. Both episodes highlight a core dilemma for AI providers that have to monitor millions of human-AI conversations. The article Anthropic alerted the FBI over a Claude user's bomb joke, bringing South Korean police and a tactical unit to his apa",
+        "source": "The Decoder",
+        "published": "2026-12-02T12:42:42+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
+        "url": "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/",
+        "normalized_url": "https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028",
+        "summary": "AWS unveils its new Trainium3SR inference system at re:Invent 2026 while announcing plans for 2 million more Nvidia GPUs by the end of 2028. With an added SRAM chip, Amazon's Ergo model is expected to reach up to 2,200 tokens per second. Amazon is pairing its own chips and models without moving away from Nvidia. The article Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028 appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-02T12:41:00+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Mistral releases its first open multimodal embedding model and it rivals systems six times its size",
+        "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/",
+        "normalized_url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size",
+        "summary": "Mistral Multimodal Embed, internally called Clipstral, is a new open embedding model from the French AI company that maps images, videos, and text into a shared vector space. The article Mistral releases its first open multimodal embedding model and it rivals systems six times its size appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-01T21:12:55+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google is finally showing website owners how much traffic AI-powered search actually sends them",
+        "url": "https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them/",
+        "normalized_url": "https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them",
+        "summary": "Google is adding four new features to Search Console, and for the first time, publishers and brands can track in detail how their content performs in AI Overviews and AI Mode. AI query groups show impression share, clicks, and CTR for generative AI features. New AI reports cover YouTube, Instagram, TikTok, and X, and Property Groups combine all channels into one overview. The article Google is finally showing website owners how much traffic AI-powered search actually sends them appeared first on",
+        "source": "The Decoder",
+        "published": "2026-12-01T20:36:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AWS Alternatives Compared 2026: 10 Cheaper Clouds Ranked by Real Cost",
+        "url": "https://www.marktechpost.com/2026/12/02/cheaper-aws-alternatives/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/02/cheaper-aws-alternatives",
+        "summary": "The cheapest AWS alternatives in December 2026 are DigitalOcean, Akamai Cloud, Vultr, Oracle Cloud and OVHcloud for servers. For storage, use Cloudflare R2 and Backblaze B2. For GPUs, use RunPod and Lambda. You can check Live GPU pricing: GPU Leaderboard · Chrome extension: GPU Leaderboard: Deploy It Most AWS bills are not driven by compute. […] The post AWS Alternatives Compared 2026: 10 Cheaper Clouds Ranked by Real Cost appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T14:24:20+00:00",
+        "importance_hint": 4,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Alibaba Qwen Releases Qwen-Audio-3.1-Live, a Full-Duplex Voice Model That Talks While Agents Work",
+        "url": "https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model",
+        "summary": "Alibaba’s Qwen team has released Qwen-Audio-3.1-Live, a full-duplex speech model for live calls and task work. Qwen-Audio-3.1-Live is a hosted voice service that listens, speaks and hands work to a backend model at once. According to the launch post on X, it supports custom backend models and existing business agent systems. You can check the […] The post Alibaba Qwen Releases Qwen-Audio-3.1-Live, a Full-Duplex Voice Model That Talks While Agents Work appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T13:42:13+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Meet IBM Granite Docling V2: A Family of Open 2B and 500M Models that Converts Pages to DocLang",
+        "url": "https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion",
+        "summary": "IBM released Granite Docling V2, 2 Apache 2.0 vision-language models (2B and 500M) that convert page images into structured DocLang in one pass. The 2B scores 95.8 across 20,502 pages; the 500M runs 18.5 pages/s on 1 H100. The post Meet IBM Granite Docling V2: A Family of Open 2B and 500M Models that Converts Pages to DocLang appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T13:17:04+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass",
+        "url": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows",
+        "summary": "Prior Labs released TabPFN-4, a tabular foundation model that uses up to 10 million rows as context in a single forward pass. It is live through the Prior Labs API, with open weights planned for 2027. The post Prior Labs Releases TabPFN-4: A Tabular Foundation Model That Uses 10M Rows as Context in One Forward Pass appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T08:38:21+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Google DeepMind Releases CellGemma, an Open Model for Cell Drug Response",
+        "url": "https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response",
+        "summary": "Google DeepMind released CellGemma, an Apache 2.0 model built on Gemma 4 E4B that predicts how human cells respond to drugs, cytokines and CRISPR edits. It beats a mean-shift baseline on all 32 held-out splits. The post Google DeepMind Releases CellGemma, an Open Model for Cell Drug Response appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T06:54:35+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Amazon Releases Ergo: 1.1T Open-Weight MoE Model for Agentic Coding",
+        "url": "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model",
+        "summary": "Amazon released Ergo, a 1.1T-parameter open-weight MoE model with 55B active parameters and a 1M-token context, built for agentic coding. It scores 74.2% on DeepSWE and runs on Bedrock or self-hosted vLLM and SGLang. The post Amazon Releases Ergo: 1.1T Open-Weight MoE Model for Agentic Coding appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T06:25:46+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, nexos.ai and 5 More Ranked",
+        "url": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/",
+        "normalized_url": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways",
+        "summary": "Marktechpost ranks the 10 best AI gateways for 2026. We compare Bifrost, Portkey, LiteLLM, Kong, TrueFoundry, Cloudflare, Vercel, OpenRouter and Orq.ai on latency, pricing, licensing, governance and deployment. The post 10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, nexos.ai and 5 More Ranked appeared first on MarkTechPost .",
+        "source": "MarkTechPost",
+        "published": "2026-12-02T04:34:56+00:00",
+        "importance_hint": 4,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.marktechpost.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+        "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1",
+        "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports. Y",
+        "source": "Simon Willison",
+        "published": "2026-12-01T23:59:01+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "datasette 1.0a46",
+        "url": "https://simonwillison.net/2026/Dec/1/datasette-2/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/1/datasette-2",
+        "summary": "Release: datasette 1.0a46 The big new feature in this alpha is large CSV imports, which I demonstrate in the first video in a new advent calendar series that I'm planning on running up to Christmas. Also in this release: row pages now list incoming many-to-one foreign key rows, in a similar format to the new many-to-many feature , e.g. at the bottom of this legislators database page for Alexandria Ocasio-Cortez : Tags: datasette",
+        "source": "Simon Willison",
+        "published": "2026-12-01T23:08:10+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "ty 1.0",
+        "url": "https://simonwillison.net/2026/Dec/1/ty/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/1/ty",
+        "summary": "ty 1.0 Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python. Internally, migrating to ty resulted in a median 24x speedup and 73% reduction in peak memory usage . It has built-in support for Django provided the django-types package is also installed. Via Hacker News Tags: django , python , openai , astral , ty",
+        "source": "Simon Willison",
+        "published": "2026-12-01T21:53:09+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AT Protocol: The Spaces Public Beta is Now Live",
+        "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces",
+        "summary": "AT Protocol: The Spaces Public Beta is Now Live Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a model for private and selectively shared data: Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public i",
+        "source": "Simon Willison",
+        "published": "2026-12-01T20:48:54+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+        "url": "https://huggingface.co/blog/allenai/molmoweb2",
+        "normalized_url": "https://huggingface.co/blog/allenai/molmoweb2",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-12-02T15:59:23+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+        "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+        "normalized_url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-12-02T15:06:47+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "normalized_url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-12-01T15:50:26+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "State of Open Source on Hugging Face: Fall 2026",
+        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+        "normalized_url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-11-30T22:15:02+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+        "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "normalized_url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-11-30T15:10:01+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AutoFA: Towards Targeted AI Improvement",
+        "url": "https://huggingface.co/blog/nvidia/autofa",
+        "normalized_url": "https://huggingface.co/blog/nvidia/autofa",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-11-30T13:56:10+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+        "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+        "normalized_url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+        "summary": "",
+        "source": "Google DeepMind",
+        "published": "2026-12-01T17:01:46+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://deepmind.google/blog/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+        "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+        "normalized_url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+        "summary": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+        "source": "Google DeepMind",
+        "published": "2026-12-01T16:58:29+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://deepmind.google/blog/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "How agents are reshaping software engineering",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+        "normalized_url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan",
+        "summary": "Portrait of Google Antigravity lead Varun Mohan smiling outdoors, wearing glasses and a dark green knit polo shirt.",
+        "source": "Google AI Blog",
+        "published": "2026-11-30T17:00:00+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://blog.google/technology/ai/rss/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Bringing dots to more people in ChatGPT",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "normalized_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+        "source": "OpenAI",
+        "published": "2026-12-02T00:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://openai.com/news/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OpenAI and AWS expand partnership at re:Invent",
+        "url": "https://openai.com/index/openai-aws-reinvent-2026",
+        "normalized_url": "https://openai.com/index/openai-aws-reinvent-2026",
+        "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+        "source": "OpenAI",
+        "published": "2026-12-01T16:30:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://openai.com/news/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Netomi unlocks the agentic web for the enterprise",
+        "url": "https://openai.com/business/customer-stories/netomi-2026",
+        "normalized_url": "https://openai.com/business/customer-stories/netomi-2026",
+        "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
+        "source": "OpenAI",
+        "published": "2026-11-30T08:00:00+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://openai.com/news/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "People must remain in control of the future",
+        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+        "normalized_url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+        "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
+        "source": "OpenAI",
+        "published": "2026-11-30T00:00:00+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://openai.com/news/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+        "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+        "normalized_url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+        "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
+        "source": "OpenAI",
+        "published": "2026-11-30T00:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://openai.com/news/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Amazon Ergo 🏋️, Nemotron 4 ⚙️, state of post-training 🧠",
+        "url": "https://tldr.tech/ai/2026-12-02",
+        "normalized_url": "https://tldr.tech/ai/2026-12-02",
+        "summary": "",
+        "source": "TLDR AI",
+        "published": "2026-12-02T00:00:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://tldr.tech/api/rss/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+        "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+        "normalized_url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky",
+        "summary": "December 1, 2026 — Amazon, the open frontier lab?",
+        "source": "Latent Space",
+        "published": "2026-12-02T00:02:51+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+        "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+        "normalized_url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero",
+        "summary": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube ( https://youtu.be/RxhG9QCs7bI ) for the demos, slides, an...",
+        "source": "Latent Space",
+        "published": "2026-12-01T20:18:12+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
+        "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+        "normalized_url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead",
+        "summary": "November 30, 2026 — What Situational Awareness called early, why it expects a faster 2027, and where investors disagree.",
+        "source": "Latent Space",
+        "published": "2026-11-30T22:02:40+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research",
+        "url": "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/",
+        "normalized_url": "https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research",
+        "summary": "A map of a fly brain went viral as a brain upload. What did Google Research and its collaborators actually build, and what would it take to turn that wiring diagram into a simulation that can predict behavior? On Latent Space AI for Science, RJ Honicky...",
+        "source": "Latent Space",
+        "published": "2026-11-30T18:51:36+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Fine-tuning an open model on our docs agent's traces",
+        "url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+        "normalized_url": "https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces",
+        "summary": "We fine-tuned GLM 5.3 Flash on Chat LangChain's production traces. It nearly matches GPT-6.1 Sol on our benchmark at 83% lower cost, and now runs in production.",
+        "source": "LangChain Blog",
+        "published": "2026-12-02T18:14:45+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.langchain.com/blog/rss.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "The Organizational AI Gap",
+        "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+        "normalized_url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+        "summary": "Single-player AIs in a multiplayer world",
+        "source": "One Useful Thing (Mollick)",
+        "published": "2026-11-30T22:03:20+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.oneusefulthing.org/feed"
+        }
+      }
+    ]
+  }
+}
