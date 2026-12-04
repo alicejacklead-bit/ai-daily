@@ -8,6 +8,9 @@ anthropic/claude-haiku-4.5 | prompt 0.000001 | completion 0.000005 | image None
 anthropic/claude-haiku-4.5:batch | prompt 0.0000005 | completion 0.0000025 | image None
 anthropic/claude-haiku-5.5 | prompt 0.0000001 | completion 0.0000005 | image None
 anthropic/claude-haiku-5.5:batch | prompt 0.00000005 | completion 0.00000025 | image None
+anthropic/claude-mythos-5 | prompt 0.00001 | completion 0.00005 | image None
+anthropic/claude-mythos-5.1 | prompt 0.00001 | completion 0.00005 | image None
+anthropic/claude-mythos-5.2 | prompt 0.000008 | completion 0.00004 | image None
 anthropic/claude-opus-4.1 | prompt 0.000015 | completion 0.000075 | image None
 anthropic/claude-opus-4.1:batch | prompt 0.0000075 | completion 0.0000375 | image None
 anthropic/claude-opus-4.5 | prompt 0.000005 | completion 0.000025 | image None
@@ -37,12 +40,12 @@ deepseek/deepseek-v3.1-terminus | prompt 0.00000027 | completion 0.000001 | imag
 deepseek/deepseek-v3.2 | prompt 0.00000026 | completion 0.00000038 | image None
 deepseek/deepseek-v3.2-exp | prompt 0.00000027 | completion 0.00000041 | image None
 deepseek/deepseek-v4-flash | prompt 0.00000009 | completion 0.00000018 | image None
-deepseek/deepseek-v4-flash-0731 | prompt 0.00000013 | completion 0.00000023 | image None
+deepseek/deepseek-v4-flash-0731 | prompt 0.0000000458 | completion 0.00000027 | image None
 deepseek/deepseek-v4-flash-0731:batch | prompt 0.000000048 | completion 0.000000144 | image None
 deepseek/deepseek-v4-flash-vision-exp | prompt 0.0000002156 | completion 0.0000006468 | image None
-deepseek/deepseek-v4-pro | prompt 0.00000069473 | completion 0.000001544 | image None
-deepseek/deepseek-v4-pro-0813 | prompt 0.0000001188 | completion 0.0000044 | image None
-deepseek/deepseek-v4.1-flash | prompt 0.0000000505 | completion 0.00000048 | image None
+deepseek/deepseek-v4-pro | prompt 0.0000007167 | completion 0.0000015216 | image None
+deepseek/deepseek-v4-pro-0813 | prompt 0.0000001307 | completion 0.0000044 | image None
+deepseek/deepseek-v4.1-flash | prompt 0.0000000503 | completion 0.00000048 | image None
 deepseek/deepseek-v4.1-flash-1017 | prompt 0.00000002 | completion 0.0000002 | image None
 deepseek/deepseek-v4.1-flash-1017:batch | prompt 0.000000035 | completion 0.000000149 | image None
 deepseek/deepseek-v4.1-flash-1017:tee | prompt 0.0000003 | completion 0.0000012 | image None
@@ -88,7 +91,7 @@ google/gemma-2-27b-it | prompt 0.00000065 | completion 0.00000065 | image None
 google/gemma-3-12b-it | prompt 0.00000005 | completion 0.00000015 | image None
 google/gemma-3-27b-it | prompt 0.00000008 | completion 0.00000045 | image None
 google/gemma-3-4b-it | prompt 0.00000005 | completion 0.0000001 | image None
-google/gemma-4-26b-a4b-it | prompt 0.0000000765 | completion 0.000000255 | image None
+google/gemma-4-26b-a4b-it | prompt 0.0000000675 | completion 0.000000225 | image None
 google/gemma-4-26b-a4b-it:free | prompt 0 | completion 0 | image None
 google/gemma-4-31b-it | prompt 0.0000002 | completion 0.0000004 | image None
 google/gemma-4-31b-it:free | prompt 0 | completion 0 | image None
@@ -100,10 +103,10 @@ minimax/minimax-m3 | prompt 0.0000003 | completion 0.0000012 | image None
 minimax/minimax-m3.1-flash | prompt 0.000000075 | completion 0.0000003 | image None
 minimax/minimax-m3:batch | prompt 0.000000224 | completion 0.00000088 | image None
 minimax/minimax-m4 | prompt 0.0000008 | completion 0.0000031 | image None
-moonshotai/kimi-k2.5 | prompt 0.0000005 | completion 0.0000025 | image None
+moonshotai/kimi-k2.5 | prompt 0.0000006 | completion 0.000003 | image None
 moonshotai/kimi-k2.6 | prompt 0.00000065 | completion 0.00000341 | image None
 moonshotai/kimi-k2.7-code | prompt 0.00000063 | completion 0.0000035 | image None
-moonshotai/kimi-k3 | prompt 0.000000192 | completion 0.000016 | image None
+moonshotai/kimi-k3 | prompt 0.000000192 | completion 0.0000159 | image None
 moonshotai/kimi-k3.1-pro | prompt 0.000000253 | completion 0.0000088 | image None
 moonshotai/kimi-k3.1-pro:batch | prompt 0.000000372 | completion 0.000005583 | image None
 moonshotai/kimi-k3:batch | prompt 0.00000228 | completion 0.0000114 | image None
@@ -156,6 +159,7 @@ openai/gpt-5.5 | prompt 0.000005 | completion 0.00003 | image None
 openai/gpt-5.5-pro | prompt 0.00003 | completion 0.00018 | image None
 openai/gpt-5.5-pro:batch | prompt 0.000015 | completion 0.00009 | image None
 openai/gpt-5.5:batch | prompt 0.0000025 | completion 0.000015 | image None
+openai/gpt-5.6-cyber | prompt 0.0000125 | completion 0.000075 | image None
 openai/gpt-5.6-luna | prompt 0.0000002 | completion 0.0000012 | image None
 openai/gpt-5.6-luna-pro | prompt 0.0000002 | completion 0.0000012 | image None
 openai/gpt-5.6-luna-pro:batch | prompt 0.0000001 | completion 0.0000006 | image None
@@ -234,7 +238,7 @@ qwen/qwen3.5-flash-02-23 | prompt 0.000000065 | completion 0.00000026 | image No
 qwen/qwen3.5-plus-02-15 | prompt 0.00000026 | completion 0.00000156 | image None
 qwen/qwen3.5-plus-20260420 | prompt 0.0000003 | completion 0.0000018 | image None
 qwen/qwen3.6-27b | prompt 0.00000025 | completion 0.000002 | image None
-qwen/qwen3.6-35b-a3b | prompt 0.000000114 | completion 0.000000856 | image None
+qwen/qwen3.6-35b-a3b | prompt 0.00000012 | completion 0.0000009 | image None
 qwen/qwen3.6-flash | prompt 0.0000001875 | completion 0.000001125 | image None
 qwen/qwen3.6-plus | prompt 0.000000325 | completion 0.00000195 | image None
 qwen/qwen3.7-flash | prompt 0.00000003 | completion 0.00000013 | image None
@@ -249,6 +253,7 @@ qwen/qwen3.8-max-0902 | prompt 0.000002 | completion 0.000006 | image None
 qwen/qwen3.8-max-0902:batch | prompt 0.00000115 | completion 0.00000345 | image None
 qwen/qwen3.8-max-prime | prompt 0.000004 | completion 0.000012 | image None
 qwen/qwen3.8-omni-flash | prompt 0.00000015 | completion 0.00000047 | image None
+qwen/qwen4-35b-a3b | prompt 0.00000006 | completion 0.00000036 | image None
 qwen/qwen4-max | prompt 0.000001425 | completion 0.000004275 | image None
 x-ai/grok-4.20 | prompt 0.00000125 | completion 0.0000025 | image None
 x-ai/grok-4.20-multi-agent | prompt 0.00000125 | completion 0.0000025 | image None

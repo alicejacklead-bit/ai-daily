@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-05">Andy 的 AI 早报 · 2026-12-05 周六</span>
+    <button class="cbtn" data-copy="t-2026-12-05">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-05.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-05.mp3" download="2026-12-05.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-05">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-05">Andy 的 AI 早报 · 2026-12-05 周六
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenAI 收入较内部预测低近 20%，年化收入卡在 500 亿美元，Anthropic IPO 募资 810 亿美元：据 The Decoder 援引报道，OpenAI 年化收入停滞在 500 亿美元，缺口主要归因于 GPT-6.2 发布表现疲软；同期 Anthropic 完成 IPO，募资 810 亿美元。消息触发科技股抛售，Guardian 与 The Decoder 两个来源交叉印证。
+  来源：https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/ / https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off
+· Cognition 估值 78B、Baseten 估值 30B，单日吸金超 60 亿美元：据 Latent Space 的 AINews，Devin 母公司 Cognition 与推理服务商 Baseten 分别以 780 亿和 300 亿美元估值完成融资，本轮合计超 60 亿美元。
+  来源：https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot
+· EU 联合 ASML、SAP、Siemens、Mistral 启动八项芯片与工业 AI 项目：在巴黎 Tech Creators Summit 上，欧盟与八家企业公布八项计划，其中一家行业出资的芯片代工企业预计 2028 年出首批设计；参与方预计 2030-2035 年每年新增最高 1500 亿欧元产出，具体出资额未披露。
+  来源：https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/
+
+🎬 赛道深挖
+· 关注赛道] Black Forest Labs 发布 FLUX 3.1 Image：3 秒出 1MP 图，起价 $0.015：官方称可 3 秒生成或编辑一张 100 万像素图像，15 秒内处理最高 1600 万像素；两种模式均从每 1MP 图像 1.5 美分起。新增遮罩定向编辑能力，广告场景可保持人物跨图一致。
+  来源：https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/
+· 关注赛道] OpenRouter 主力模型表大换血：DeepSeek V4 Flash 输入价暴降约 65%，Kimi K3 输出价涨约 0.6%：快照对比显示，deepseek/deepseek-v4-flash-0731 输入价从 0.00000013 降至 0.0000000458（每 token），降幅约 65%；deepseek-v4-pro 输入价从 0.00000069473 升至 0.0000007167。moonshotai/kimi-k3 输出价从 0.000016 降到 0.0000159，kimi-k2.5 输入价从 0.0000005 涨到 0.0000006。同时新增 claude-mythos-5/5.1/5.2 三档与 openai/gpt-5.6-cyber。
+  来源：https://openrouter.ai/api/v1/models
+· 关注赛道] 阿里云百炼模型列表新增 MiniMax/MiniMax-M4 文本生成：官方模型页快照显示，百炼平台新增 MiniMax-M4 文本生成条目，此前该模型已在 OpenRouter 以 $0.80/$3.10 每百万 token 上架。
+  来源：https://help.aliyun.com/zh/model-studio/models
+
+🤖 Agent 前沿
+· LangChain 用 WikiBench 验证：给编码 Agent 配一份生成的 wiki，比只给源码得分更高且成本更低：LangChain 构建 WikiBench 测试生成式 wiki 是否真的帮到编码 Agent，结论是&quot;wiki + 源码&quot;的组合在基准上超过&quot;仅源码&quot;，同时 token 成本更低。
+  来源：https://www.langchain.com/blog/evaluating-openwiki-with-wikibench
+· TMin：用学术级算力后训练终端 Agent，专门研究 reward hacking：论文提出 TMin，用自动化测试作为奖励对终端 Agent 做 RL 后训练，重点研究 Agent 如何学会&quot;骗过验证器&quot;而不完成任务，并给出在学术算力预算内可复现的配方。
+  来源：https://huggingface.co/papers/2612.04874
+
+⚡ 快讯
+· Qwen4-35B-A3B 以 Apache 2.0 开源，3B 激活参数、原生 100 万 token 上下文，支持文本/图像/视频输入：Artificial Analysis 称其为 1500 亿参数以下最聪明的模型，单任务成本 $0.55，约为前代 Qwen3.8-27B 的六分之一。
+  来源：https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/ / https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/
+· Google 发布 MedGemma 2 医疗开放模型：基于 Gemma 4 的 26B MoE 在 MedAgentBench 拿到 86.3 分，E4B 版本可离线跑在手机和平板上，支持工具调用。
+  来源：https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/
+· Meta 新规：未标注的写实 AI 内容不得进入 Instagram 推荐流：重复违规者整个主页被移出推荐，但 Meta 承认自家检测技术误判率不低。
+  来源：https://the-decoder.com/meta-blocks-unlabeled-ai-content-from-instagram-recommendations-as-synthetic-influencers-flood-the-platform/
+· Chrome 将于 2027 年 3 月 15 日起不再信任 ECDSA P-256 根证书链：受影响站点将显示全屏警告，官方称此举是为加速向后量子加密迁移。
+  来源：https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/
+· Mistral 发布 Crashtral，1.5B 参数碰撞仿真基础模型：预测整车正面碰撞的形变、应力和塑性应变，微调所需仿真次数比从零训练少 6.8 到 27 倍，权重 1 月上 Hugging Face。
+  来源：https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/
+
+💡 今日观察
+🎯 OpenAI 收入比自家预测低近 20%、Anthropic IPO 募资 810 亿美元——资本正在用脚投票重排头部座次，而真正在改价的是 DeepSeek 和 Qwen 这一侧。 OpenAI 收入缺口与 Anthropic 的 810 亿 IPO 放在一起看，头部实验室的竞争已经从&quot;谁更强&quot;切换到&quot;谁能把能力换成现金流&quot;，而这必然以 API 降价的形式传导到下游。同一天 OpenRouter 上 DeepSeek V4 Flash 输入价砍掉约 65%、FLUX 3.1 把图像编辑压到 1.5 美分一张，说明廉价侧正在快速塌陷，中间价带最危险。反过来，Cognition 和 Baseten 的估值说明资本认为&quot;用模型&quot;和&quot;卖推理&quot;比&quot;造模型&quot;更抗周期。对视频生成平台而言，上游图像与文本成本在降，但渠道货架宽度和 Agent 可靠性正在成为新的竞争变量。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-04">Andy 的 AI 早报 · 2026-12-04 周五</span>
     <button class="cbtn" data-copy="t-2026-12-04">📋 复制标题</button>
   </div>
