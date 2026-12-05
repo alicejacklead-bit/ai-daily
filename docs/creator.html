@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-06">Andy 的 AI 早报 · 2026-12-06 周日</span>
+    <button class="cbtn" data-copy="t-2026-12-06">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-06.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-06.mp3" download="2026-12-06.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-06">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-06">Andy 的 AI 早报 · 2026-12-06 周日
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenAI 与 Anthropic 联合披露互联网加密数学缺陷，并支持加速后量子迁移：两家公司在 12 月 5 日发布联合声明，称各自在测试未发布模型时独立发现了保护互联网的部分密码学弱点，问题存在于底层数学、一直存在，已第一时间向美国政府披露；声明强调不影响 NIST 后量子标准、对公众无即时威胁。同日 NSA 建议国安系统&quot;立即加速&quot;迁移到后量子密码学，英国 NCSC 也确认新发现影响在用算法。
+  来源：https://openai.com/index/joint-statement-recent-advances-cryptography / https://www.anthropic.com/news/joint-statement-cryptography / https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography / https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/
+· OpenAI 年化收入约 500 亿美元，季度环比停滞，且两款新前沿模型出现计费问题：据 TechCrunch 报道，OpenAI 年化收入徘徊在 $50B，该季度收入据称停滞；公司称两款新前沿模型存在计费问题，广告收入可能在改善。此前已有报道称其收入较内部预测低近 20%、$20B 融资遇阻。
+  来源：https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/
+· OpenAI 与 Anthropic 开始讨论&quot;模型何时变得过强&quot;的共同阈值，Anthropic 跟进公开预训练 loss 曲线：在两家辩论是否需要对越来越强的模型设共同上限的同时，Anthropic 继 OpenAI 之后公开了内部预训练 loss 曲线，并提示该指标本身无法反映整体进展。
+  来源：https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast/ / https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/
+
+🎬 赛道深挖
+· 关注赛道] BytePlus ModelArk 与火山方舟同步把 Seedance 2.0/2.5 做成&quot;资源包&quot;产品线：BytePlus ModelArk 价格页新增&quot;Dreamina-Seedance-2.0 与 2.5 模型的资源包&quot;及&quot;激活、使用与取消 Seedance 2.5/2.0 系列模型&quot;两项（原条目为不带连字符的 Dreamina Seedance 写法，属命名规范化重写）；火山方舟价格页同批新增 Doubao-Seedance-2.5 / 2.0 系列教程与提示词指南、Doubao-Seedream-5.5 教程与 OCR 字体支持、Doubao-Seedream-5.0 系列教程、Seedream 交互编辑指南、Doubao-Seed-Audio-1.5 教程与从 1.0 迁移指南，以及 Doubao-Seed-Evolving 和 DeepSeek-V4.1-Flash 的高峰/空闲时段计费说明。本次快照未出现具体价格数字。
+  来源：https://docs.byteplus.com/en/docs/ModelArk/model-service-pricing / https://www.volcengine.com/docs/82379/1544106
+· 关注赛道] OpenRouter 主力模型表再换血：DeepSeek、Kimi、Qwen 多档调价，GPT-3.5/GPT-4 老条目下架：新增/调整后价格为 deepseek-v3.2 输入 $0.28/M、输出 $0.42/M（原 $0.26/$0.38）；deepseek-v4-pro 输入 $0.89/M、输出 $1.5069/M（原 $0.7167/$1.5216）；kimi-k2.5 输入 $0.5/M、输出 $2.5/M（原 $0.6/$3）；kimi-k2.6 输入 $0.95/M、输出 $4/M（原 $0.65/$3.41）；gpt-oss-120b 输入 $0.09/M、输出 $0.36/M（原 $0.03/$0.187）；gpt-oss-20b 输入 $0.03/M、输出 $0.13/M（原 $0.17/$0.36）；qwen3.5-9b 输入 $0.083/M、输出 $0.122/M；qwen3.6-35b-a3b 输入 $0.106/M、输出 $0.794/M。同时下架 gpt-3.5-turbo-0613、gpt-3.5-turbo-16k、gpt-4 三个老条目。
+  来源：https://openrouter.ai/api/v1/models
+· 关注赛道] MiniMax M4 追平 Kimi K3.1 Pro，任务成本降一半以上，且跑在华为芯片上：据 The Decoder，MiniMax 发布文本与图像模型 M4，在基准上追平 Kimi K3.1 Pro，成本不到后者一半，运行于华为芯片。此前已有报道称 MiniMax-M4 定价 $0.80 / $3.10。
+  来源：https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/
+
+🤖 Agent 前沿
+· Freehand 用 Bash shell + 自管理内存的 Agent harness 在 11 项对比中全面胜过各家官方 harness，成本约减半：The Decoder 报道，Freehand 给语言模型一个 Bash shell 并让其自行管理记忆，在 OpenAI、Anthropic、Google 顶级模型上测试，11 项对比全部优于开发者自家 harness，平均每任务成本约为一半；较小模型在固定指令下得分更高。
+  来源：https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/
+· Claude Code 新增实验性代码模式：用 JavaScript 编排工具调用：InfoQ 报道，Claude Code 增加实验性代码模式，允许以 JavaScript 编排工具调用。
+  来源：https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh?utm_source=rss&amp;utm_medium=article
+
+⚡ 快讯
+· Mistral 推出 Vibe 编码 Agent，主打超大型代码库：Mistral 上线 Vibe，定位面向&quot;chonky codebases&quot;的编码 Agent，HN 183 分。
+  来源：https://mistral.ai/products/vibe/
+· OpenAI 开源 mcpfs：MCP 文件系统工具：OpenAI 发布 mcpfs，为 MCP 提供文件系统工具集，HN 88 分。
+  来源：https://github.com/openai/mcpfs
+· YouTube 把&quot;完全 AI 生成&quot;曲目剔出音乐订阅分成，并上线声音模仿检测：YouTube 不删除也不完全取消变现，但完全 AI 生成的歌不再参与订阅分成，同时为参与艺人提供 AI 模仿其歌声的检测工具。
+  来源：https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/ / https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/
+· 中国开发者转向蒸馏 Google Gemini 4 Carbon / Neon：据 The Information，在 OpenAI 与 Anthropic 收紧最新模型防护后，中国 AI 开发者越来越多地以 Gemini 4 Carbon 和 Gemini 4 Neon 为蒸馏目标。
+  来源：https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/
+· TSMC 追加 1000 亿美元投亚利桑那工厂：TSMC 再向新亚利桑那芯片厂投入 $100B。
+  来源：https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/
+
+💡 今日观察
+🎯 BytePlus/火山方舟把 Seedance 2.0/2.5、Seedream 5.5 从&quot;教程条目&quot;升级为&quot;资源包+激活流程&quot;的正式商业化产品线，视频生成 API 的价格战正从&quot;每 token 单价&quot;转向&quot;包量套餐&quot;。 今天的核心信号是&quot;上游开始用产品结构而非单价来竞争&quot;：字节把 Seedance 2.0/2.5 做成资源包和激活流程，OpenRouter 上开源模型价格分化到 5 倍价差，MiniMax M4 用半价+华为芯片追平头部开源模型——视频与文本两条线的定价都在从&quot;每 token&quot;滑向&quot;包量/成本结构&quot;。与此同时，OpenAI 年化收入停在 $50B，说明靠涨价撑收入的路已经走不通，头部会更依赖分发渠道和套餐设计。Agent 侧则出现两条对立的工程路线：Freehand 的&quot;给个 shell 让模型自己管&quot;和 Claude Code 的&quot;用 JavaScript 编排工具&quot;，谁赢会决定下一批 Agent 产品的架构选型。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-05">Andy 的 AI 早报 · 2026-12-05 周六</span>
     <button class="cbtn" data-copy="t-2026-12-05">📋 复制标题</button>
   </div>
