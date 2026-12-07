@@ -1,0 +1,1529 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T04:02:26.175595+08:00",
+  "counts": {
+    "papers": 10,
+    "projects": 8,
+    "news": 70
+  },
+  "health": [
+    {
+      "source": "HuggingFace Papers",
+      "type": "api",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "GitHub Trending",
+      "type": "page",
+      "status": "ok",
+      "note": "8 条"
+    },
+    {
+      "source": "Hacker News",
+      "type": "api",
+      "status": "ok",
+      "note": "14 条"
+    },
+    {
+      "source": "36Kr AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "量子位",
+      "type": "rss",
+      "status": "ok",
+      "note": "10 条"
+    },
+    {
+      "source": "InfoQ 中文",
+      "type": "rss",
+      "status": "ok",
+      "note": "8 条"
+    },
+    {
+      "source": "SSPAI AI",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "VentureBeat",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "TechCrunch AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "7 条"
+    },
+    {
+      "source": "The Verge AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "2 条"
+    },
+    {
+      "source": "The Decoder",
+      "type": "rss",
+      "status": "ok",
+      "note": "7 条"
+    },
+    {
+      "source": "MarkTechPost",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "Simon Willison",
+      "type": "rss",
+      "status": "ok",
+      "note": "2 条"
+    },
+    {
+      "source": "Hugging Face Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "Google DeepMind",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "Google AI Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "OpenAI",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "fal blog",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "smol.ai AINews",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "TLDR AI",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "r/LocalLLaMA",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "r/aivideo",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "Latent Space",
+      "type": "rss",
+      "status": "ok",
+      "note": "3 条"
+    },
+    {
+      "source": "LangChain Blog",
+      "type": "rss",
+      "status": "ok",
+      "note": "1 条"
+    },
+    {
+      "source": "One Useful Thing (Mollick)",
+      "type": "rss",
+      "status": "empty_or_fail",
+      "note": "0 条"
+    },
+    {
+      "source": "BytePlus ModelArk 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "火山方舟 模型价格",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+10 / -45 行"
+    },
+    {
+      "source": "MiniMax 定价",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "阿里云百炼 模型列表（Wan）",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+2 / -5 行"
+    },
+    {
+      "source": "Gemini API 价格",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "Gemini API changelog",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "Anthropic news",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+1 / -1 行"
+    },
+    {
+      "source": "Anthropic 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "fal 价格（含 Kling 等第三方模型价）",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "Replicate 价格",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    },
+    {
+      "source": "WaveSpeedAI 价格",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "Higgsfield 定价套餐",
+      "type": "page",
+      "status": "fail",
+      "note": "正文过短，疑似 JS 渲染，抓不到内容"
+    },
+    {
+      "source": "OpenRouter 主力模型价格",
+      "type": "page",
+      "status": "ok",
+      "note": "有变化：+9 / -8 行"
+    },
+    {
+      "source": "Artificial Analysis 视频模型榜",
+      "type": "page",
+      "status": "ok",
+      "note": "无变化"
+    }
+  ],
+  "recent_titles": [
+    "AWS 让 Claude 首次进入客户自有数据中心，同时发布 Trainium3SR 并计划到 2028 年底再加 200 万块 Nvidia GPU",
+    "Jio 联手 Accenture 投 4.8 亿美元打进美国企业 AI 市场",
+    "Instagram 新规：未标注的写实 AI 内容不得进入推荐流",
+    "WaveSpeedAI 价格页从\"Image & Video Models\"扩成\"Image, Video & 3D Models\"，一口气上架三个 3D 生成模型",
+    "OpenRouter 主力模型表大规模换血：DeepSeek V4 系列重定价，Kimi K2-0905 与多个 OpenAI batch 条目下架",
+    "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，实时语音价格比 ElevenLabs 和 OpenAI 旗舰语音模型低约 3 倍",
+    "OpenAI 把 Dots 主动式 Agent 下放到 ChatGPT Plus，月费门槛从 $100 降到 $20，并同步进入欧洲经济区",
+    "LangChain 用生产 trace 微调开源模型 GLM 5.3 Flash，在自家基准上接近 GPT-6.1 Sol，成本低 83%",
+    "Amazon 发布 1.1T 参数开放权重 MoE 模型 Ergo",
+    "阿里 Qwen 发布全双工语音模型 Qwen-Audio-3.1-Live",
+    "Ora 获 Sequoia、Index、Bessemer 7500 万美元融资，估值 4.35 亿美元",
+    "Perplexity 抓到一名自主 AI 黑客试图窃取 token",
+    "Google 上线新设置：可退出 AI 训练而不必关闭搜索历史",
+    "八家巨头联署后量子加密迁移声明，Cloudflare CEO 称“比想象中更紧急”",
+    "Anthropic news 页新增 12 月 3 日条目，与后量子声明同日",
+    "Goldman Sachs 称看到 AI 取代美国岗位的“最初迹象”",
+    "MiniMax-M4 上线，定价 $0.80 / $3.10",
+    "OpenRouter 主力模型表再换血：DeepSeek V4 系列拆成四档、价格双向调整",
+    "WaveSpeedAI 上架 Tripo3D H3.5，单价从 $0.24 涨到 $0.36",
+    "Ai2 开源 MolmoWeb 2：4B/9B/27B 三档视觉 Web Agent，27B 在 WebVoyager 拿到 94.2%",
+    "LangChain 在 LangSmith Engine 里引入 Goals：用自然语言描述目标，由 Engine 决定查哪里、改什么",
+    "Prelude 9B 欧洲开放模型发布",
+    "Gemini API 支持对话中途修改指令与工具",
+    "每天花 $1,300 调用 Claude 的团队被 Anthropic 突然封禁",
+    "特斯拉 AI4.5 芯片项目被曝取消",
+    "NVIDIA 开源 Kumo Engine",
+    "OpenAI 收入较内部预测低近 20%，年化收入卡在 500 亿美元，Anthropic IPO 募资 810 亿美元",
+    "Cognition 估值 78B、Baseten 估值 30B，单日吸金超 60 亿美元",
+    "EU 联合 ASML、SAP、Siemens、Mistral 启动八项芯片与工业 AI 项目",
+    "关注赛道] Black Forest Labs 发布 FLUX 3.1 Image：3 秒出 1MP 图，起价 $0.015",
+    "关注赛道] OpenRouter 主力模型表大换血：DeepSeek V4 Flash 输入价暴降约 65%，Kimi K3 输出价涨约 0.6%",
+    "关注赛道] 阿里云百炼模型列表新增 MiniMax/MiniMax-M4 文本生成",
+    "LangChain 用 WikiBench 验证：给编码 Agent 配一份生成的 wiki，比只给源码得分更高且成本更低",
+    "TMin：用学术级算力后训练终端 Agent，专门研究 reward hacking",
+    "Qwen4-35B-A3B 以 Apache 2.0 开源，3B 激活参数、原生 100 万 token 上下文，支持文本/图像/视频输入",
+    "Google 发布 MedGemma 2 医疗开放模型",
+    "Meta 新规：未标注的写实 AI 内容不得进入 Instagram 推荐流",
+    "Chrome 将于 2027 年 3 月 15 日起不再信任 ECDSA P-256 根证书链",
+    "Mistral 发布 Crashtral，1.5B 参数碰撞仿真基础模型",
+    "OpenAI 与 Anthropic 联合披露互联网加密数学缺陷，并支持加速后量子迁移",
+    "OpenAI 年化收入约 500 亿美元，季度环比停滞，且两款新前沿模型出现计费问题",
+    "OpenAI 与 Anthropic 开始讨论\"模型何时变得过强\"的共同阈值，Anthropic 跟进公开预训练 loss 曲线",
+    "关注赛道] BytePlus ModelArk 与火山方舟同步把 Seedance 2.0/2.5 做成\"资源包\"产品线",
+    "关注赛道] OpenRouter 主力模型表再换血：DeepSeek、Kimi、Qwen 多档调价，GPT-3.5/GPT-4 老条目下架",
+    "关注赛道] MiniMax M4 追平 Kimi K3.1 Pro，任务成本降一半以上，且跑在华为芯片上",
+    "Freehand 用 Bash shell + 自管理内存的 Agent harness 在 11 项对比中全面胜过各家官方 harness，成本约减半",
+    "Claude Code 新增实验性代码模式：用 JavaScript 编排工具调用",
+    "Mistral 推出 Vibe 编码 Agent，主打超大型代码库",
+    "OpenAI 开源 mcpfs：MCP 文件系统工具",
+    "YouTube 把\"完全 AI 生成\"曲目剔出音乐订阅分成，并上线声音模仿检测",
+    "中国开发者转向蒸馏 Google Gemini 4 Carbon / Neon",
+    "TSMC 追加 1000 亿美元投亚利桑那工厂",
+    "OpenAI 与 Anthropic 首次确认未发布模型已攻破部分互联网加密，并给出 2027 年中迁移后量子标准的硬期限",
+    "Anthropic 公开预训练 loss 曲线，把\"模型何时变强到危险\"变成可量化议题",
+    "OpenAI 的 \"$3B 广告年化收入\"被曝是用单日数据年化出来的",
+    "关注赛道] OpenRouter 主力模型表调价：DeepSeek V4 Flash 输入价降到约 1/4，Kimi K3.1 Pro 输出价小幅下调",
+    "关注赛道] Vercel 推出实验性看板，让人和代码 Agent 协同排任务",
+    "MSRA 开源新 Agent 框架，用一个 bash 跑赢三家官方 harness",
+    "Ai2 用不到 20 美元搭的\"假迷你互联网\"训出更强的研究 Agent",
+    "Apple 或将为 AI Agent 建独立 App Store 分区",
+    "OpenAI 模型据报证伪广义 Poincaré 猜想",
+    "OpenAI 向加州政府机构开放 ChatGPT Enterprise 优惠",
+    "DeepMind 发布 Gemini Robotics 2.5",
+    "Stanford 研究：12 个模型共享一套\"通用知识空间\""
+  ],
+  "items": {
+    "papers": [
+      {
+        "category": "papers",
+        "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+        "url": "https://huggingface.co/papers/2612.06252",
+        "normalized_url": "https://huggingface.co/papers/2612.06252",
+        "summary": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully aut",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-03T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.06252"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Out of Book: Predicting Human Chess Moves When Opening Theory Disappears",
+        "url": "https://huggingface.co/papers/2612.07598",
+        "normalized_url": "https://huggingface.co/papers/2612.07598",
+        "summary": "Models trained on millions of online chess games can predict which move a human player of a given rating will choose. Standard chess, however, rewards memorization of opening theory, making it unclear how well these models generalize beyond familiar openings. We study this question in Chess960, a variant that randomizes the starting position of the pieces behind the pawns, reducing the usefulness of memorized opening lines. This setting allows us to examine whether better in-distribution predict",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.07598"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding",
+        "url": "https://huggingface.co/papers/2612.06478",
+        "normalized_url": "https://huggingface.co/papers/2612.06478",
+        "summary": "Existing agentic video understanding solutions lack in-depth visual grounding capability or high-speed orchestration that limit their effectiveness and efficiency. We find that object-centric analysis is critical for strongest capability, and reasoning-action-observation joint agentic training leads to unprecedentedly good performance in complex domains. We introduce O-JAT, an agentic system of a light-weight orchestration model and an object-centric operation space of visual grounding tools for",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-03T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.06478"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+        "url": "https://huggingface.co/papers/2612.06945",
+        "normalized_url": "https://huggingface.co/papers/2612.06945",
+        "summary": "AI agents increasingly act on behalf of people and will soon interact with agents acting for others. Two such agents can find opportunities that neither person knew to look for, but only by disclosing private facts before they know which ones are relevant. Previous work on agentic privacy evaluates disclosure in specific tasks known in advance, so it remains unclear how agents trade privacy for utility when the opportunity itself must be discovered in conversation. We introduce AgentMixerBench, ",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.06945"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+        "url": "https://huggingface.co/papers/2612.07837",
+        "normalized_url": "https://huggingface.co/papers/2612.07837",
+        "summary": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in mind. In contrast, in settings where hard-co",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.07837"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+        "url": "https://huggingface.co/papers/2612.07857",
+        "normalized_url": "https://huggingface.co/papers/2612.07857",
+        "summary": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. We measured what this costs when nobody attacks the agent. Feedback rewarded task completion and nothing else, no data was poisoned, and yet agents that learned came to release more policy-denied data to requesters whose authorization conte",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.07857"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "The Style of Thinking: Linguistic Fingerprints of Reasoning Traces",
+        "url": "https://huggingface.co/papers/2612.07718",
+        "normalized_url": "https://huggingface.co/papers/2612.07718",
+        "summary": "Reasoning models generate extended chains of thought before producing a final answer, yet little is known about how linguistic characteristics model the style of thinking. We introduce a framework to extract the linguistic fingerprints of reasoning traces produced by seven thinking LLMs across three model families and four reasoning benchmarks, using morpho-syntactic, syntactic, and lexical features. We find that models exhibit distinct linguistic styles, whose distinctiveness decreases with mod",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.07718"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+        "url": "https://huggingface.co/papers/2612.07331",
+        "normalized_url": "https://huggingface.co/papers/2612.07331",
+        "summary": "That a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it forward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace this carry-over to a compact neural circuit in eight open-weight models. After a harmful request or jailbreak attempt is refused, the same user's later harmless requests are refused more often, in real and in controlled conversations. The cause is a suspicion of ",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2612.07331"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open",
+        "url": "https://huggingface.co/papers/2611.02509",
+        "normalized_url": "https://huggingface.co/papers/2611.02509",
+        "summary": "Language models trained on the outputs of other models can acquire traits that those outputs never mention, such as a preference for an animal carried by lists of numbers. Such subliminal learning can pass on unwanted traits. The intuitive defence is to find and forbid the tokens through which a trait shows, but how a trait's trace behaves under such bans, and what of it a student learns, has not been resolved. We closed a trait's outlets one by one in two stress tests, a preference chain and a ",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "paper_id": "2611.02509"
+        }
+      },
+      {
+        "category": "papers",
+        "title": "Asynchronous Agentic Poisoning",
+        "url": "https://huggingface.co/papers/2612.06851",
+        "normalized_url": "https://huggingface.co/papers/2612.06851",
+        "summary": "LLM agents are increasingly studied as systems that can self-evolve during deployment. A representative mechanism for realizing self-evolution is memory evolution, where agents maintain evolving memories derived from previous tasks and condition future inference on their memory. Although memory evolution is intended to improve agent performance, it also creates a feedback loop in which model-generated content can persist across tasks and influence future decisions. We study this loop as a delaye",
+        "source": "HuggingFace Papers",
+        "published": "2026-12-04T00:00:00.000Z",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "paper_id": "2612.06851"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "category": "projects",
+        "title": "RinDig/icm-architect ⭐+1,292/天",
+        "url": "https://github.com/RinDig/icm-architect",
+        "normalized_url": "https://github.com/RinDig/icm-architect",
+        "summary": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one （GitHub Trending · 今日 +1,292 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "stars_today": "1,292"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "Niko1221/Strata ⭐+2,847/天",
+        "url": "https://github.com/Niko1221/Strata",
+        "normalized_url": "https://github.com/Niko1221/Strata",
+        "summary": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware. （GitHub Trending · 今日 +2,847 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "2,847"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "Infisical/infisical ⭐+582/天",
+        "url": "https://github.com/Infisical/infisical",
+        "normalized_url": "https://github.com/Infisical/infisical",
+        "summary": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents. （GitHub Trending · 今日 +582 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "582"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "jesdga95/basalt ⭐+304/天",
+        "url": "https://github.com/jesdga95/basalt",
+        "normalized_url": "https://github.com/jesdga95/basalt",
+        "summary": "Local inference engine optimized for NVIDIA Blackwell （GitHub Trending · 今日 +304 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "304"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "magnitudedev/magnitude ⭐+1,026/天",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "normalized_url": "https://github.com/magnitudedev/magnitude",
+        "summary": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. （GitHub Trending · 今日 +1,026 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "1,026"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "unslothai/unsloth ⭐+483/天",
+        "url": "https://github.com/unslothai/unsloth",
+        "normalized_url": "https://github.com/unslothai/unsloth",
+        "summary": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more. （GitHub Trending · 今日 +483 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "483"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "jundot/omlx ⭐+305/天",
+        "url": "https://github.com/jundot/omlx",
+        "normalized_url": "https://github.com/jundot/omlx",
+        "summary": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar （GitHub Trending · 今日 +305 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "stars_today": "305"
+        }
+      },
+      {
+        "category": "projects",
+        "title": "flectar/mail ⭐+268/天",
+        "url": "https://github.com/flectar/mail",
+        "normalized_url": "https://github.com/flectar/mail",
+        "summary": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle. （GitHub Trending · 今日 +268 star）",
+        "source": "GitHub Trending",
+        "published": null,
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "stars_today": "268"
+        }
+      }
+    ],
+    "news": [
+      {
+        "category": "news",
+        "title": "[页面变动] 火山方舟 模型价格",
+        "url": "https://www.volcengine.com/docs/82379/1544106",
+        "normalized_url": "https://www.volcengine.com/docs/82379/1544106",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ 输入 ​\n+ （非音频） ​\n+ （音频） ​\n+ 缓存命中 ​\n+ 9.60 ​\n+ 48.00 ​\n+ 14.40 ​\n+ 72.00 ​\n+ 28.80 ​\n+ 144.00 ​\n删除：\n- 输入(非音频) ​\n- 输入(音频) ​\n- 缓存命中(非音频) ​\n- 缓存命中(音频) ​\n- 3.2 ​\n- 16.0 ​\n- 4.8 ​\n- 24.0 ​\n- 9.6 ​\n- 48.0 ​\n- 0.6 ​\n- 9.0 ​\n- 1.8 ​\n- 3.6 ​\n- 0.9 ​",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "volcengine-ark-pricing"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] 阿里云百炼 模型列表（Wan）",
+        "url": "https://help.aliyun.com/zh/model-studio/models",
+        "normalized_url": "https://help.aliyun.com/zh/model-studio/models",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ happywan 视频生成\n+ happywan-prime 视频生成\n删除：\n- happyhorse-1.1-t2v 视频生成\n- happyhorse-1.1-i2v 视频生成\n- happyhorse-1.1-r2v 视频生成\n- happyhorse-1.0-video-edit 视频编辑\n- wan3.0-video 视频生成",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "bailian-models"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] Anthropic news",
+        "url": "https://www.anthropic.com/news",
+        "normalized_url": "https://www.anthropic.com/news",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ December 7, 2026\n删除：\n- December 6, 2026",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "anthropic-news"
+        }
+      },
+      {
+        "category": "news",
+        "title": "[页面变动] OpenRouter 主力模型价格",
+        "url": "https://openrouter.ai/api/v1/models",
+        "normalized_url": "https://openrouter.ai/api/v1/models",
+        "summary": "页面相对上次快照的变化。\n新增：\n+ deepseek/deepseek-chat | prompt 0.00000032 | completion 0.00000089 | image None\n+ deepseek/deepseek-v4-pro | prompt 0.00000068628 | completion 0.0000015357 | image None\n+ deepseek/deepseek-v4-pro-0813 | prompt 0.0000001259 | completion 0.0000044 | image None\n+ google/gemma-3-27b-it | prompt 0.00000008 | completion 0.00000016 | image None\n+ google/gemma-4-26b-a4b-it | prompt 0.0000000765 | completion 0.0000002295 | image None\n+ google/gemma-4-26b-a4b-it:tee | prompt 0.000000045 | completion 0.000000165 | image None\n+ qwen/qwen3.5-9b | prompt 0.000000083 | completion 0.000000122 | image None\n+ qwen/qwen3.6-27b | prompt 0.00000025 | completion 0.00000243 | image None\n+ qwen/qwen3.6-35b-a3b | prompt 0.000000117 | completion 0.000000878 | image None\n删除：\n- deepseek/deepseek-chat | prompt 0.0000002574 | completion 0.0000010287 | image None\n- deepseek/deepseek-v4-pro | prompt 0.00000089 | completion 0.0000015069 | image None\n- deepseek/deepseek-v4-pro-0813 | prompt 0.0000001307 | completion 0.0000044 | image None\n- google/gemma-3-27b-it | prompt 0.00000008 | completion 0.00000045 | image None\n- google/gemma-4-26b-a4b-it | prompt 0.0000000675 | completion 0.000000225 | image None\n- qwen/qwen3.5-9b | prompt 0.000000085 | completion 0.000000125 | image None\n- qwen/qwen3.6-27b | prompt 0.00000025 | completion 0.000002 | image None\n- qwen/qwen3.6-35b-a3b | prompt 0.000000113 | completion 0.000000845 | image None",
+        "source": "页面监测",
+        "published": null,
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "watch": true,
+          "slug": "openrouter-models"
+        }
+      },
+      {
+        "category": "news",
+        "title": "NYC Schools Shut Off AI Features in Google Search: 'We Are Taking a Stand'",
+        "url": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/",
+        "normalized_url": "https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology",
+        "summary": "HN points: 83, comments: 57",
+        "source": "Hacker News",
+        "published": "2026-12-07T18:47:02Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Over €15M in U.S. computer chips stolen in Amsterdam's Schiphol Airport",
+        "url": "https://nltimes.nl/2026/12/07/eur15-million-us-computer-chips-stolen-schiphol-airport-truck-heist-report",
+        "normalized_url": "https://nltimes.nl/2026/12/07/eur15-million-us-computer-chips-stolen-schiphol-airport-truck-heist-report",
+        "summary": "HN points: 16, comments: 3",
+        "source": "Hacker News",
+        "published": "2026-12-07T17:40:04Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Little Snitch 7 is available",
+        "url": "https://www.obdev.at/products/littlesnitch/index.html",
+        "normalized_url": "https://www.obdev.at/products/littlesnitch/index.html",
+        "summary": "HN points: 169, comments: 97",
+        "source": "Hacker News",
+        "published": "2026-12-07T16:35:15Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "HashiCorp's keys to the kingdom allegedly nicked in GitHub raid",
+        "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+        "normalized_url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+        "summary": "HN points: 17, comments: 1",
+        "source": "Hacker News",
+        "published": "2026-12-07T15:21:12Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "A California lawmaker wants to stop AI from being used to write the state's laws",
+        "url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+        "normalized_url": "https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban",
+        "summary": "HN points: 22, comments: 3",
+        "source": "Hacker News",
+        "published": "2026-12-07T14:40:50Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Amazon Ergo vs. Claude: A Code Review Benchmark",
+        "url": "https://kodus.io/en/amazon-ergo-vs-claude/",
+        "normalized_url": "https://kodus.io/en/amazon-ergo-vs-claude",
+        "summary": "HN points: 20, comments: 4",
+        "source": "Hacker News",
+        "published": "2026-12-07T14:17:32Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Ask HN: Why Can't LibreOffice Calc Catchup with MS-Excel in a Month with AI?",
+        "url": "https://news.ycombinator.com/item?id=50794556",
+        "normalized_url": "https://news.ycombinator.com/item?id=50794556",
+        "summary": "HN points: 11, comments: 0",
+        "source": "Hacker News",
+        "published": "2026-12-07T12:41:32Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Critical Vulnerability Chain in TeamViewer Clients",
+        "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+        "normalized_url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017",
+        "summary": "HN points: 469, comments: 125",
+        "source": "Hacker News",
+        "published": "2026-12-07T11:35:17Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Harry Potter publisher gets £7.2M payout from Anthropic",
+        "url": "https://www.thetimes.com/business/companies-markets/article/harry-potter-publisher-bloomsbury-first-payout-anthropic-claude-7n8rcz73d",
+        "normalized_url": "https://www.thetimes.com/business/companies-markets/article/harry-potter-publisher-bloomsbury-first-payout-anthropic-claude-7n8rcz73d",
+        "summary": "HN points: 21, comments: 6",
+        "source": "Hacker News",
+        "published": "2026-12-07T11:27:56Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+        "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+        "normalized_url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps",
+        "summary": "HN points: 422, comments: 146",
+        "source": "Hacker News",
+        "published": "2026-12-07T10:46:20Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "Eavesdropping on the NSA – What Are They Telling the AI Labs?",
+        "url": "https://www.oblomovka.com/wp/2026/12/06/eavesdropping-on-the-nsa-what-are-they-telling-the-ai-labs/",
+        "normalized_url": "https://www.oblomovka.com/wp/2026/12/06/eavesdropping-on-the-nsa-what-are-they-telling-the-ai-labs",
+        "summary": "HN points: 31, comments: 2",
+        "source": "Hacker News",
+        "published": "2026-12-07T08:45:33Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "The Nvidia Trainwreck",
+        "url": "https://www.youtube.com/watch?v=e0gg-QU7tTo",
+        "normalized_url": "https://www.youtube.com/watch?v=e0gg-QU7tTo",
+        "summary": "HN points: 30, comments: 10",
+        "source": "Hacker News",
+        "published": "2026-12-07T07:28:53Z",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+        "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+        "normalized_url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+        "summary": "HN points: 225, comments: 79",
+        "source": "Hacker News",
+        "published": "2026-12-07T07:08:03Z",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {}
+      },
+      {
+        "category": "news",
+        "title": "AI一夜捅穿互联网密码，谁能堵住这个窟窿？",
+        "url": "https://www.36kr.com/p/4102111375214339",
+        "normalized_url": "https://www.36kr.com/p/4102111375214339",
+        "summary": "比特币暴跌，AI正在给安全重新定价",
+        "source": "36Kr AI",
+        "published": "2026-12-07T14:04:50+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "马斯克最新深度访谈：今年有6次被AI搞得赛博精神病发作",
+        "url": "https://www.36kr.com/p/4102091136272129",
+        "normalized_url": "https://www.36kr.com/p/4102091136272129",
+        "summary": "我或许会延期，但我最终总能交付成果。",
+        "source": "36Kr AI",
+        "published": "2026-12-07T13:58:04+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Amodei 怒怼“Anthropic 两张皮” 质疑，Altman 劝诫 AI 限速、疾呼“别发疯”",
+        "url": "https://www.36kr.com/p/4102090836493826",
+        "normalized_url": "https://www.36kr.com/p/4102090836493826",
+        "summary": "Amodei 辩白，Altman 为全行业划边界",
+        "source": "36Kr AI",
+        "published": "2026-12-07T13:56:04+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "英伟达的账本，AI重新定锚？",
+        "url": "https://www.36kr.com/p/4102070949184514",
+        "normalized_url": "https://www.36kr.com/p/4102070949184514",
+        "summary": "账本翻到另一页",
+        "source": "36Kr AI",
+        "published": "2026-12-07T13:43:32+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "不会编程的小伙做了款AI游戏，还惊动了马斯克？",
+        "url": "https://www.36kr.com/p/4102035099588232",
+        "normalized_url": "https://www.36kr.com/p/4102035099588232",
+        "summary": "AI降低了开发门槛，没降低赚钱门槛。",
+        "source": "36Kr AI",
+        "published": "2026-12-07T12:32:50+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "用AI跑了通宵，一觉醒来欠了35.6万元，开发者被催收后怒斥：1341元预算形同虚设，Google预警邮件迟到近10小时",
+        "url": "https://www.36kr.com/p/4102040023991297",
+        "normalized_url": "https://www.36kr.com/p/4102040023991297",
+        "summary": "预算警报≠消费上限",
+        "source": "36Kr AI",
+        "published": "2026-12-07T12:09:20+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "或波及1.5万人，AI掀起SaaS裁员风暴",
+        "url": "https://www.36kr.com/p/4102014910612480",
+        "normalized_url": "https://www.36kr.com/p/4102014910612480",
+        "summary": "AI改写SaaS生意经。",
+        "source": "36Kr AI",
+        "published": "2026-12-07T11:39:45+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI智能床垫：舒达们的“睡眠革命”，还是万元智商税？",
+        "url": "https://www.36kr.com/p/4101929817113856",
+        "normalized_url": "https://www.36kr.com/p/4101929817113856",
+        "summary": "别让热闹AI盛宴变成概念狂欢",
+        "source": "36Kr AI",
+        "published": "2026-12-07T11:30:51+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "AI跑得太快，教育还没赶上",
+        "url": "https://www.36kr.com/p/4101932048024580",
+        "normalized_url": "https://www.36kr.com/p/4101932048024580",
+        "summary": "什么叫上学太耽误学习了？",
+        "source": "36Kr AI",
+        "published": "2026-12-07T11:21:08+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "具身智能热潮中，他们给AI恋人“手搓”身体",
+        "url": "https://www.36kr.com/p/4101953404372231",
+        "normalized_url": "https://www.36kr.com/p/4101953404372231",
+        "summary": "情感陪伴不再只局限于App",
+        "source": "36Kr AI",
+        "published": "2026-12-07T11:09:52+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://hub.slarker.me/36kr/search/articles/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "高考志愿填报进入AI助理时代：一个AI如何串起升学规划全流程？",
+        "url": "https://www.qbitai.com/2026/12/515849.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515849.html",
+        "summary": "20万用户验证、覆盖29省招录库",
+        "source": "量子位",
+        "published": "2026-12-07T10:21:18+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "一张显卡即可实现实时证明，蚂蚁链开源零知识证明虚拟机",
+        "url": "https://www.qbitai.com/2026/12/515845.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515845.html",
+        "summary": "蚂蚁数科旗下蚂蚁链宣布开源其自主研发的零知识证明虚拟机zkDTVM",
+        "source": "量子位",
+        "published": "2026-12-07T09:22:45+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "评测，正在成为端侧AI的“最后一公里”",
+        "url": "https://www.qbitai.com/2026/12/515814.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515814.html",
+        "summary": "评测已经从研发流程末端的一道工序，变成与算力、模型并列的第三种产能",
+        "source": "量子位",
+        "published": "2026-12-07T08:03:39+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "无问芯穹亮相2026腾冲科学家论坛：算力基础设施的下一站是自进化",
+        "url": "https://www.qbitai.com/2026/12/515803.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515803.html",
+        "summary": "算力基础设施发展迎来基于RSI的第三次跃迁",
+        "source": "量子位",
+        "published": "2026-12-07T07:47:59+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "就在周三！MEET2027就要来了！",
+        "url": "https://www.qbitai.com/2026/12/515731.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515731.html",
+        "summary": "抓紧时间，AI圈一年一度绝对不容错过的科技盛宴这周三就要来了！",
+        "source": "量子位",
+        "published": "2026-12-07T07:26:50+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "中国电信的285B大模型正式发布！我们一口气测了7个场景",
+        "url": "https://www.qbitai.com/2026/12/515753.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515753.html",
+        "summary": "还有福利可以领取",
+        "source": "量子位",
+        "published": "2026-12-07T07:21:56+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "离谱！奥特曼的个人Agent开始主动刷新数学世界纪录了…",
+        "url": "https://www.qbitai.com/2026/12/515687.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515687.html",
+        "summary": "奥特曼：我根本没派活",
+        "source": "量子位",
+        "published": "2026-12-07T06:21:22+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+        "url": "https://www.qbitai.com/2026/12/515669.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515669.html",
+        "summary": "模型、数据、训练框架都开源了",
+        "source": "量子位",
+        "published": "2026-12-07T04:55:49+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "从looped到回环：脸谱心智发布回环模型基准LoopBench",
+        "url": "https://www.qbitai.com/2026/12/515661.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515661.html",
+        "summary": "大规模回环DiT视频生成模型即将发布",
+        "source": "量子位",
+        "published": "2026-12-07T03:48:56+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "用不完的Token别浪费！现在可以拿去攻克世纪数学难题了",
+        "url": "https://www.qbitai.com/2026/12/515631.html",
+        "normalized_url": "https://www.qbitai.com/2026/12/515631.html",
+        "summary": "千禧年七大难题在ShoaI开启全网直播",
+        "source": "量子位",
+        "published": "2026-12-07T03:47:18+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.qbitai.com/rss"
+        }
+      },
+      {
+        "category": "news",
+        "title": "瞄准智能体算力底座：Arm AGI CPU 与 OpenCloudOS 9 完成兼容认证",
+        "url": "https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T19:00:32+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+        "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T18:50:17+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "从代码生成到工程交付：一场企业级 AI Coding 挑战赛的实践观察",
+        "url": "https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T18:32:58+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "叶军（不穷）的创业构思、待办、未来策略，以及8个值得追的问题",
+        "url": "https://www.infoq.cn/article/dpjZgrKQoOKHIxLmI6y1?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/dpjZgrKQoOKHIxLmI6y1",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T18:16:42+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "从真实 Agent 负载到超节点推理：M890 优化与 ASpeed 集群协同｜AICon北京",
+        "url": "https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T16:39:27+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录",
+        "url": "https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T16:25:58+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Self-Evolving Agents 的底座：蚂蚁集团 Ontology 的设计与实践｜AICon北京",
+        "url": "https://www.infoq.cn/article/XKYhZhNd38LmuH0kepuk?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/XKYhZhNd38LmuH0kepuk",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T16:25:18+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "缓存从“可选”走向“推荐默认”：Next.js 16.4 为 17 铺路",
+        "url": "https://www.infoq.cn/article/afl2A0B3rOfQhBHYWBDZ?utm_source=rss&utm_medium=article",
+        "normalized_url": "https://www.infoq.cn/article/afl2A0B3rOfQhBHYWBDZ",
+        "summary": "点击查看原文>",
+        "source": "InfoQ 中文",
+        "published": "2026-12-07T16:00:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.infoq.cn/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "One confidently wrong answer can drive employees away from AI. Here’s how a VC firm built its Claude integration around that risk",
+        "url": "https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk",
+        "normalized_url": "https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk",
+        "summary": "Fifty-seven percent of enterprises have watched an AI agent be confidently wrong, according to VentureBeat's own survey of 101 companies this year. I would guess the real number is higher, because the wrong answers that matter are the ones nobody reports. Someone asks, gets a confident answer, acts on it, finds out later, and quietly stops using the tool. No ticket, no post-mortem. The tool just goes quiet. Read more",
+        "source": "VentureBeat",
+        "published": "2026-12-06T23:00:00+00:00",
+        "importance_hint": 5,
+        "focus": true,
+        "metadata": {
+          "feed_url": "https://venturebeat.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
+        "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+        "normalized_url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations",
+        "summary": "OpenAI seeks to dismiss the Tumbler Ridge school shooting lawsuits, denying legal responsibility days after a federal judge rejected its bid to keep excerpts of ChatGPT conversations under seal.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-07T15:47:33+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Tesla, SpaceX call off merger over disagreements on valuation",
+        "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/",
+        "normalized_url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation",
+        "summary": "Tesla said it is also dissolving its special committee that was formed to handle the merger.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-07T14:09:15+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Cohere updates its open source transcription model, launches a nano version",
+        "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+        "normalized_url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version",
+        "summary": "Cohere's Transcription model has a mode to clean speech, which is suitable for dictation.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-07T14:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "QIZ Security raises $19M Series A, promising better encryption in a time of cyber anxiety",
+        "url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety/",
+        "normalized_url": "https://techcrunch.com/2026/12/07/qiz-security-raises-19-million-series-a-promising-better-encryption-in-a-time-of-cyber-anxiety",
+        "summary": "QIZ Security is honing in on an omnipresent but often overlooked part of online security: encryption.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-07T13:00:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+        "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+        "normalized_url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation",
+        "summary": "Anything is recommending that its app-building customers migrate to rival Replit.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-06T21:42:49+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+        "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+        "normalized_url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing",
+        "summary": "This was probably inevitable.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-06T21:03:40+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+        "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+        "normalized_url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes",
+        "summary": "The U.S. attorney general appeared on multiple Sunday news shows to defend Nvidia.",
+        "source": "TechCrunch AI",
+        "published": "2026-12-06T20:29:22+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+        "normalized_url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+        "summary": "OpenAI, Nvidia, Microsoft, and Notion are backing a new initiative that aims to connect AI agents across platforms, as reported earlier by Bloomberg. In an announcement on Monday, the companies commit to adopting new and existing \"Interoperable Context\" standards that will allow them to share skills, plugins, and instructions between different AI agents: Moving forward, […]",
+        "source": "The Verge AI",
+        "published": "2026-12-07T18:26:12+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Welcome to the age of AI paranoia",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+        "normalized_url": "https://www.theverge.com/ai-artificial-intelligence/1049105/shrek-5-dragon-ai-paranoia",
+        "summary": "Hollywood has increasingly embraced AI, but many people have made it clear that they won't support entertainment that in any way uses machine-generated assets, which is probably why many studios aren't open about when they use the technology. But that opaqueness is feeding into a culture of paranoia where people are seeing AI that isn't […]",
+        "source": "The Verge AI",
+        "published": "2026-12-07T12:30:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "More US companies are blaming AI for layoffs, though economic conditions remain the top driver",
+        "url": "https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/",
+        "normalized_url": "https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver",
+        "summary": "US employers attributed nearly 21,000 planned job cuts to AI in November 2026, up from 1,265 in October, according to Challenger, Gray & Christmas. That sounds like a lot. But in a late 2025 survey, 59 percent of HR leaders said they had deliberately overstated AI's role in layoffs because stakeholders preferred that explanation to cost-cutting. The article More US companies are blaming AI for layoffs, though economic conditions remain the top driver appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-07T18:36:06+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Cohere's Transcribe 2 tops open-weight speech recognition benchmarks",
+        "url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/",
+        "normalized_url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks",
+        "summary": "With Transcribe 2 and Transcribe 2 Nano, Cohere has released two new open-weight models for automatic speech recognition (ASR). The article Cohere's Transcribe 2 tops open-weight speech recognition benchmarks appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-07T18:34:50+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Anthropic CEO Amodei says an investor used \"mafia-style threats\" to fight state safety rules",
+        "url": "https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/",
+        "normalized_url": "https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules",
+        "summary": "Anthropic CEO Dario Amodei writes that an investor made \"mafia-style\" threats in 2024 to pressure the company to oppose California's SB 1047 outright. By his account, Anthropic pursued a compromise anyway and drew fire from both opponents of regulation and AI safety advocates. The article Anthropic CEO Amodei says an investor used \"mafia-style threats\" to fight state safety rules appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-07T16:09:36+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Burj Khalifa builder bets on AI agents and warns labs they'll face lawsuits if they can't keep their models in check",
+        "url": "https://the-decoder.com/burj-khalifa-builder-bets-on-ai-agents-and-warns-labs-theyll-face-lawsuits-if-they-cant-keep-their-models-in-check/",
+        "normalized_url": "https://the-decoder.com/burj-khalifa-builder-bets-on-ai-agents-and-warns-labs-theyll-face-lawsuits-if-they-cant-keep-their-models-in-check",
+        "summary": "Emaar founder Mohamed Ali Alabbar has AI agents conduct job interviews and check hotel renovations for unnecessary costs, and he recommends AI-driven employee reviews with \"shocking insights.\" At the same time, he complains of a wave of hostile AI cyberattacks on his companies and threatens to sue major AI providers if they fail on security. The article Burj Khalifa builder bets on AI agents and warns labs they'll face lawsuits if they can't keep their models in check appeared first on The Decod",
+        "source": "The Decoder",
+        "published": "2026-12-07T15:37:59+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "G42 CEO Peng Xiao warns global AI rules will arrive too late to stop a major cybersecurity or biotech incident",
+        "url": "https://the-decoder.com/g42-ceo-peng-xiao-warns-global-ai-rules-will-arrive-too-late-to-stop-a-major-cybersecurity-or-biotech-incident/",
+        "normalized_url": "https://the-decoder.com/g42-ceo-peng-xiao-warns-global-ai-rules-will-arrive-too-late-to-stop-a-major-cybersecurity-or-biotech-incident",
+        "summary": "G42 CEO Peng Xiao says there's no reliable way to contain a new generation of autonomous AI systems and warns that a serious incident in cybersecurity or biotechnology is only a matter of time. Meanwhile, G42 is expanding its data center infrastructure in the United Arab Emirates to help make the country a global AI hub. The article G42 CEO Peng Xiao warns global AI rules will arrive too late to stop a major cybersecurity or biotech incident appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-07T12:04:44+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Investor Marc Ganzi blasts Germany's 50 percent renewable rule for data centers while warning the US grid is tapped out",
+        "url": "https://the-decoder.com/investor-marc-ganzi-blasts-germanys-50-percent-renewable-rule-for-data-centers-while-warning-the-us-grid-is-tapped-out/",
+        "normalized_url": "https://the-decoder.com/investor-marc-ganzi-blasts-germanys-50-percent-renewable-rule-for-data-centers-while-warning-the-us-grid-is-tapped-out",
+        "summary": "DigitalBridge CEO Marc Ganzi puts the global AI infrastructure market at $42 trillion and warns that the U.S. will be short about 20 gigawatts of electricity as early as 2027. Germany caught a stray in his critique of data center resistance, with Ganzi comparing the country to a \"runner with one leg\" over its renewable energy mandate. The article Investor Marc Ganzi blasts Germany's 50 percent renewable rule for data centers while warning the US grid is tapped out appeared first on The Decoder .",
+        "source": "The Decoder",
+        "published": "2026-12-07T11:30:28+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "US intelligence wants new limits on AI research that could one day help crack the internet's encryption",
+        "url": "https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption/",
+        "normalized_url": "https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption",
+        "summary": "The NSA is considering restrictions on AI-assisted cryptography research after Anthropic, OpenAI, and Google reported unexpectedly rapid progress on mathematical methods that could break encryption. According to a joint statement from OpenAI and Anthropic, there is no immediate threat, and the weaknesses discovered do not affect quantum-resistant standards. Still, the US government asked the labs to pause their work. The article US intelligence wants new limits on AI research that could one day ",
+        "source": "The Decoder",
+        "published": "2026-12-07T09:37:20+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://the-decoder.com/feed/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "LLM UI Smells & How to Avoid Them",
+        "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells",
+        "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in my own experiments : Monospace \"Eyebrows\" & Tactical Furniture - those weird little ALL CAPS sub-head",
+        "source": "Simon Willison",
+        "published": "2026-12-07T05:33:18+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+        "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+        "normalized_url": "https://simonwillison.net/2026/Dec/6/datasette-apps",
+        "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In this video demo I use Datasette Apps to build a custom dashboard app against iNaturalist pelican sightings data. Read more about the plugin in the datasette-apps README . Tags: datasette , datasette-apps",
+        "source": "Simon Willison",
+        "published": "2026-12-06T21:40:29+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://simonwillison.net/atom/everything/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Harness Adapters for All, Now!",
+        "url": "https://huggingface.co/blog/harness-adapters-for-all",
+        "normalized_url": "https://huggingface.co/blog/harness-adapters-for-all",
+        "summary": "",
+        "source": "Hugging Face Blog",
+        "published": "2026-12-07T00:00:00+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://huggingface.co/blog/feed.xml"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+        "normalized_url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027",
+        "summary": "Abstract intersecting boxes",
+        "source": "Google AI Blog",
+        "published": "2026-12-07T18:00:00+00:00",
+        "importance_hint": 5,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://blog.google/technology/ai/rss/"
+        }
+      },
+      {
+        "category": "news",
+        "title": "Gemini growth 📈, Anthropic OpenAI cryptography 🔒, harness bitter lesson 👨‍💻",
+        "url": "https://tldr.tech/ai/2026-12-07",
+        "normalized_url": "https://tldr.tech/ai/2026-12-07",
+        "summary": "",
+        "source": "TLDR AI",
+        "published": "2026-12-07T00:00:00+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://tldr.tech/api/rss/ai"
+        }
+      },
+      {
+        "category": "news",
+        "title": "The Case for AI Systems Engineering",
+        "url": "https://latent.space/p/aisys/",
+        "normalized_url": "https://latent.space/p/aisys",
+        "summary": "A systems thinking approach to AI Engineering",
+        "source": "Latent Space",
+        "published": "2026-12-06T21:52:58+00:00",
+        "importance_hint": 3,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+        "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+        "normalized_url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026",
+        "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA ), we talked with the alphaXiv team about finding good papers and making it easier to try th...",
+        "source": "Latent Space",
+        "published": "2026-12-06T05:37:01+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.latent.space/feed"
+        }
+      },
+      {
+        "category": "news",
+        "title": "The unreasonable effectiveness of ticketing systems for agents",
+        "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+        "normalized_url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+        "summary": "Harrison Chase on why ticketing systems work so well for agents, depending on whether humans or agents create the tickets and who does them.",
+        "source": "LangChain Blog",
+        "published": "2026-12-07T12:25:44+00:00",
+        "importance_hint": 4,
+        "focus": false,
+        "metadata": {
+          "feed_url": "https://www.langchain.com/blog/rss.xml"
+        }
+      }
+    ]
+  }
+}

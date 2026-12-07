@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-08">Andy 的 AI 早报 · 2026-12-08 周二</span>
+    <button class="cbtn" data-copy="t-2026-12-08">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-08.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-08.mp3" download="2026-12-08.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-08">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-08">Andy 的 AI 早报 · 2026-12-08 周二
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· DeepSeek 在 OpenRouter 上集体重定价，V4 Pro 输入价下调约 23%、输出价上调约 2%：OpenRouter 主力模型价格快照显示，deepseek-v4-pro 输入从 $0.89/百万 token 降到 $0.68628，输出从 $1.5069 微涨到 $1.5357；deepseek-chat 输入从 $0.2574 涨到 $0.32、输出从 $1.0287 降到 $0.89；deepseek-v4-pro-0813 输入从 $0.1307 降到 $0.1259、输出持平 $4.4。同一批里 Qwen3.6-27b 输出价从 $2.0 涨到 $2.43，gemma-4-26b-a4b-it 输入从 $0.0675 涨到 $0.0765。
+  来源：https://openrouter.ai/api/v1/models
+· 纽约市公立学校在 Google 搜索中关闭 AI 功能，明确表态&quot;我们在立规矩&quot;：NYC 教育部门针对 Google 搜索/Classroom 中的 AI 功能做出关闭决定，理由指向对学生使用 AI 的监管立场，HN 上 83 点、57 条评论。
+  来源：https://www.thecityreporter.nyc/2026/12/07/google-classroom-public-schools-mamdani-kamar-samuels-technology/
+· 加州议员推动立法，禁止用 AI 撰写州法律文本：NPR 报道一名加州议员提出议案，限制 AI 被用于起草州级立法，HN 22 点。
+  来源：https://www.npr.org/2026/12/07/nx-s1-6067318/ai-california-legislation-ban
+
+🎬 赛道深挖
+· 火山方舟视频/多模态模型价格整体上移，输入非音频档从 3.2 涨到 9.60：官方价格页快照对比显示，新增行给出 9.60 / 48.00 / 14.40 / 72.00 / 28.80 / 144.00 六档报价，对应&quot;输入（非音频）/（音频）/缓存命中&quot;等维度；删除行对应旧价 3.2、16.0、4.8、24.0、9.6、48.0，以及 0.6、9.0、1.8、3.6、0.9 等更低档位。按同维度对比，非音频输入从 3.2 升到 9.60、音频输入从 16.0 升到 48.00、缓存命中从 4.8 升到 14.40，均为 3 倍。
+  来源：https://www.volcengine.com/docs/82379/1544106
+· 阿里云百炼 Wan 系列换血：happyhorse 全系下架，happywan / happywan-prime 两个视频生成模型上线：模型列表快照显示，删除 happyhorse-1.1-t2v、happyhorse-1.1-i2v、happyhorse-1.1-r2v 三个视频生成条目，以及 happyhorse-1.0-video-edit 视频编辑、wan3.0-video 视频生成；新增 happywan 视频生成与 happywan-prime 视频生成两个条目。
+  来源：https://help.aliyun.com/zh/model-studio/models
+· 脸谱心智发布回环模型基准 LoopBench，并预告大规模回环 DiT 视频生成模型：量子位报道，该团队从 looped 架构切入提出&quot;回环&quot;概念，发布 LoopBench 基准，并称大规模回环 DiT 视频生成模型即将发布。
+  来源：https://www.qbitai.com/2026/12/515661.html
+
+🤖 Agent 前沿
+· Nvidia、微软、OpenAI、Notion 联合推动&quot;Interoperable Context&quot;标准，让 Agent 跨平台共享技能与指令：据 The Verge 报道，几家公司周一宣布承诺采用新的和现有的&quot;可互操作上下文&quot;标准，使不同 AI Agent 之间可以共享 skills、plugins 和 instructions。
+  来源：https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect
+· LangChain 提出用&quot;工单系统&quot;管理 Agent，按人类/Agent 谁创建、谁处理来分工：Harrison Chase 在 LangChain 博客撰文，论证 ticketing system 对 Agent 特别有效，并区分人类创建工单、Agent 创建工单等四种组合下的行为差异。
+  来源：https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents
+
+⚡ 快讯
+· Cohere 发布 Transcribe 2 与 Transcribe 2 Nano 两个开放权重语音识别模型：，称在开放权重 ASR 基准上登顶，并带语音清洗模式。
+  来源：https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/ / https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/
+· 开发者用 AI 跑通宵被收 35.6 万元账单：，1341 元预算形同虚设，Google 预警邮件迟到近 10 小时。
+  来源：https://www.36kr.com/p/4102040023991297
+· NSA 考虑限制 AI 辅助密码学研究：，此前 OpenAI、Anthropic、Google 报告数学方法进展异常快；两家称暂无即时威胁。
+  来源：https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption/
+· Anthropic CEO Amodei 称 2024 年有投资人以&quot;黑手党式威胁&quot;施压公司反对加州 SB 1047：。
+  来源：https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/
+· Vibe-coding 创业公司 Anything 关停 AI 应用构建器：，距其达到 1 亿美元估值仅一年，建议客户迁移到 Replit。
+  来源：https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/
+
+💡 今日观察
+🎯 火山方舟与阿里百炼同一天动视频模型价格和型号——中国视频 API 正在从&quot;卖模型&quot;转向&quot;卖资源包+分层定价&quot;，海外聚合平台的价差窗口会被迅速压缩。 今天最清晰的信号是视频 API 的定价逻辑在变：火山方舟输入侧 3 倍涨价、阿里百炼把五条视频产品线收成两个模型，两边都在做同一件事——减少低价 SKU、按模态和档位收费。与此同时 OpenRouter 上 DeepSeek 系列&quot;输入降、输出升&quot;，说明开源模型在聚合平台也进入按生成量要毛利的结构。Agent 侧，Nvidia/微软/OpenAI 推 Interoperable Context 标准，是在把竞争从模型层挪到上下文层。三条线合起来看：模型能力趋同后，谁掌握定价结构和上下文标准，谁就掌握分发。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-07">Andy 的 AI 早报 · 2026-12-07 周一</span>
     <button class="cbtn" data-copy="t-2026-12-07">📋 复制标题</button>
   </div>
