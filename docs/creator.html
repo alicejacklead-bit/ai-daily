@@ -36,6 +36,62 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-09">Andy 的 AI 早报 · 2026-12-09 周三</span>
+    <button class="cbtn" data-copy="t-2026-12-09">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-09.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-09.mp3" download="2026-12-09.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-09">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-09">Andy 的 AI 早报 · 2026-12-09 周三
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· Google 对 Gemini 编码模型 API 涨价一倍：据 Google AI Studio 定价文档，Gemini 编码类模型的 API 价格上调至原来的两倍。这是本月内继 DeepSeek、Kimi 多轮调价之后，又一家头部厂商在编码场景提价。
+  来源：https://aistudio.google.com/docs/pricing
+· 微软总裁 Brad Smith 在华盛顿发表&quot;人类已失去对 AI 的控制&quot;演讲，呼吁立法：Smith 在 DC 的公开讲话中称&quot;人类集体上已经失去了对我们创造的 AI 的控制&quot;，并呼吁国会在权力格局变化之际迅速采取立法行动，点名大学、公用事业等各行业的 IT 团队都需要应对。
+  来源：https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety / https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/
+· DOJ 起诉书指 Megaspeed 涉嫌转运 Nvidia 芯片至中国：美国司法部周二解封的更新起诉书称，一名中国科技高管代表 Megaspeed 将 Nvidia 高端 AI 芯片转运至中国，案件建立在此前对包括 Super Micro 联合创始人在内多人的联邦诉讼之上。
+  来源：https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj
+
+🎬 赛道深挖
+· Google 发布 Nano Banana 3：最多拆 6 层、导出可编辑 SVG、原生 8K，价格不变：DeepMind 发布迄今最精确的图像生成与编辑模型，支持把成品图拆成最多 6 个图层、导出可编辑 SVG 文件、原生透明背景、最高 8K 分辨率，并支持自定义风格与逐步精修。模型全球上线于全部 Google 服务，同时进入 Adobe Firefly、Figma Weave 等第三方图像工具，**定价保持不变**。
+  来源：https://the-decoder.com/google-takes-aim-at-photoshop-with-its-new-nano-banana-3-image-model/ / https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api / https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator / https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/ / https://blog.google/products-and-platforms/products/search/nano-banana-3-search/
+· 火山方舟模型价格页大改版：Seedance 2.0/2.5 全系改为&quot;样片（Draft）模式&quot;两步独立计费，并新增视频输入最低 token 用量限制：页面新增 Seedance-2.5、2.5-flash、2.0、2.0-fast、2.0-mini 五档，明确&quot;样片（Draft）模式包含两步任务，每个任务独立计费&quot;，并写明&quot;当输入包含视频时存在最低 token 用量限制&quot;；同时新增 Seed-Evolving、DeepSeek-V4.1-Flash、Seedream-5.5 OCR 字体支持、Seed-Audio-1.5 教程与提示词指南等条目。页面未给出具体单价数字。
+  来源：https://www.volcengine.com/docs/82379/1544106
+· 阿里云百炼模型列表换血：文本侧 deepseek-v4.1-flash 升级到 1017 版、Kimi K3 升 K3.1 Pro、GLM-5.3 升 5.4，并新增 step-5 与音频理解模型：新增条目包括 deepseek-v4.1-flash-1017、kimi-k3.1-pro（文本与视觉理解双档）、glm-5.4、stepfun/step-5、antdigital/Ling-3.1-flash、Xing4.1-Preview，以及 qwen-audio-3.1-understanding（音频转写、描述与问答）和音频理解能力；删除 deepseek-v4.1-flash、kimi-k3、glm-5.3 及 kimi-k3 视觉理解。
+  来源：https://help.aliyun.com/zh/model-studio/models
+· fal 价格页把 Wan 3.0 换成 HappyWan，Seedance 2.5、Kling 4.0、FLUX 3 Max、PixVerse V6 同列：fal.ai 的视频模型导航中，&quot;Wan 3.0&quot;条目被&quot;HappyWan&quot;替换，其余 Seedance 2.5、MiniMax H3 Max、Kling 4.0、FLUX 3 Max、LTX 2.5、PixVerse V6 保持不变；页面同时新增 MCP 入口。具体单价未在变化摘要中体现。
+  来源：https://fal.ai/pricing
+
+🤖 Agent 前沿
+· Anthropic 发布 Agent 上生产实践指南：先问&quot;简单代码能不能做&quot;，五阶段流程，大部分工作量在系统接入与安全审批：指南基于 Anthropic 与客户的实操经验，指出做原型只需几天，但大部分精力花在系统访问、安全审查和审批上；建议采用五阶段流程，并明确团队应先检查简单代码能否完成任务，再决定是否上 Agent。
+  来源：https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/
+· Canva 上线 AI Agent Cora，跨整个平台生成演示、文档、表格、网站、社媒帖与视频：Canva 称 Cora 对其格式和工具有更深理解，可调用 Canva 全套创作工具产出多类型内容，并允许用户在此基础上继续调整。
+  来源：https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch
+
+⚡ 快讯
+· Meta 发布轻量多模态模型 Muse Ember 1.1，单任务基准成本约减半：编码、Agent 与文档阅读分数提升，估计单任务成本下降约一半。
+  来源：https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half
+· GitHub 称 Copilot Fusion 在编码 Agent 中排名第一，成本为三分之一：官方博客给出&quot;#1 among coding agents, at one-third the cost&quot;的定位。
+  来源：https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/
+· 纽约时报起诉 SpaceX，指控其用 NYT 文章训练并运行 Grok：诉讼周一提交至旧金山联邦法院，称 Grok 会复述或近似复述新闻内容。
+  来源：https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright
+· Anthropic 支付 11 亿英镑和解案首笔款项：这是创纪录的版权集体诉讼和解，Anthropic 已开始付款。
+  来源：https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html
+· Anthropic 更新使用政策，禁止用 Claude 研发破解广泛使用加密算法的新方法：同时禁止用其求解这些加密安全所依赖的数学问题。
+  来源：https://simonwillison.net/2026/Dec/8/anthropic/
+
+💡 今日观察
+🎯 Google 用 Nano Banana 3 把图像模型从&quot;生成一张图&quot;推向&quot;可编辑的设计资产&quot;，而火山方舟和阿里云百炼在同一天完成模型货架换血——API 平台的竞争已经从&quot;谁有模型&quot;转向&quot;谁的货架更新更快、计价更细&quot;。 今天最值得记的信号是&quot;计价颗粒度&quot;在同步变细：火山方舟把视频生成拆成两步任务独立计费并设视频输入最低 token 门槛，Google 对编码模型直接翻倍提价，而 Nano Banana 3 在能力大幅升级的同时价格不变——同一批头部厂商在编码、视频、图像三个品类上走出了完全相反的定价方向。这说明模型 API 的定价不再跟着&quot;模型大小&quot;走，而是跟着场景的付费意愿和成本链路走。对做分发和聚合的平台，靠一张统一价目表覆盖所有品类的时代结束了，选品、计价、成本预估必须按品类拆开做。另一个信号是 Anthropic 和 Canva 从两端夹击：一端说 Agent 落地难在接入与审批，一端把 Agent 做成平台默认入口——中间层的 Agent 产品如果不绑定具体工作流，会被两头挤掉。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-08">Andy 的 AI 早报 · 2026-12-08 周二</span>
     <button class="cbtn" data-copy="t-2026-12-08">📋 复制标题</button>
   </div>

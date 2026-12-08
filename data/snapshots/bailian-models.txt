@@ -7,21 +7,24 @@ qwen4-max 复杂推理与编程
 qwen3.7-plus 性能、速度与成本均衡
 qwen3.8-flash 快速且低成本
 deepseek-v4-pro-0813 文本生成
-deepseek-v4.1-flash 文本生成
-kimi/kimi-k3 文本生成
-kimi-k3 文本生成
-glm-5.3 文本生成
-ZHIPU/GLM-5.3 文本生成
+deepseek-v4.1-flash-1017 文本生成
+kimi/kimi-k3.1-pro 文本生成
+kimi-k3.1-pro 文本生成
+glm-5.4 文本生成
+ZHIPU/GLM-5.4 文本生成
 MiniMax/MiniMax-M4 文本生成
 MiniMax-M3.1-Flash 文本生成
 mimo-v2.6-pro-ultraspeed 文本生成
+stepfun/step-5 文本生成
+antdigital/Ling-3.1-flash 文本生成
+Xing/Xing4.1-Preview 文本生成
 查看更多
 视觉理解
 分析图片和视频内容，返回文本描述或结构化结果
 qwen4-max 视觉理解
 qwen3.7-plus 视觉理解
 qwen3.8-omni-flash 视觉理解
-kimi/kimi-k3 视觉理解
+kimi/kimi-k3.1-pro 视觉理解
 决策模型
 面向高频业务判断的结构化决策模型，一次前向完成分类、是非判断与评分，并返回概率分布与置信度。
 decision-model 结构化决策
@@ -52,6 +55,9 @@ qwen-audio-3.1-asr-flash-filetrans 非实时语音识别
 适用于有声阅读、语音播报、虚拟人等场景
 qwen-audio-3.1-tts-plus 实时、非实时
 qwen-audio-3.1-tts-flash 实时、非实时
+音频理解
+通过提示词分析语音、环境声和音乐内容。
+qwen-audio-3.1-understanding 音频转写、描述与问答
 音频打标
 为录音中的语音、音效和背景声添加时间标记，并描述整段录音的声学场景。
 qwen-audio-3.1-captioner 语音、音效和背景声标注

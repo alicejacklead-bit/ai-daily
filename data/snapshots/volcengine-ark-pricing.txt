@@ -13,8 +13,8 @@ Agent 场景模型调用注意事项
 迁移到方舟官方 SDK
 模型
 模型列表
-Doubao-Seed-Evolving
-DeepSeek-V4.1-Flash（升级 1017）
+Seed-Evolving
+DeepSeek-V4.1-Flash
 调用
 文本生成
 多模态理解
@@ -31,13 +31,13 @@ Doubao-Seedance-2.0 系列提示词指南
 Doubao-Seedance 便利创作含肖像视频
 图片生成
 Doubao-Seedream-5.5 教程
-Doubao-Seedream-5.5 OCR 支持字体
+Seedream-5.5 OCR 支持字体
 Doubao-Seedream-5.0 系列教程
 Doubao-Seedream 实现交互编辑指南
 图片生成教程
 音频生成
-Doubao-Seed-Audio-1.5 教程
-Doubao-Seed-Audio-1.5 提示词指南
+Seed-Audio-1.5 教程
+Seed-Audio-1.5 提示词指南
 从 Seed-Audio-1.0 迁移到 1.5
 决策评估（beta）
 领域模型
@@ -112,9 +112,6 @@ Plugin 异常处理
 创建模型评测任务
 查看并管理模型评测任务
 评测数据集格式说明
-人工评测
-人工评测作业
-查看评测报告
 数据集
 数据集介绍
 共享数据集
@@ -179,23 +176,23 @@ DeepSeek-V4.1-Flash 模型高峰、空闲时段如下。实际费用以 请求�
 空闲时段：除上述高峰时段外，其余均为空闲时段。 ​
 ​ 模型名称 ​
 条件 ​
-输入长度：K token ​
+K token ​
 输入 ​
-（非音频） ​
+非音频 ​
 元/M token ​
-（音频） ​
-缓存存储 ​
-元/M token/小时 ​
+音频 ​
 缓存命中 ​
 输出 ​
+缓存存储 ​
+元/M token/小时 ​
 模型名称 ​
 Doubao-Seed-Evolving ​
 输入长度 [0, 1024] ​
 6.00 ​
 - ​
-0.017 ​
 1.20 ​
 30.00 ​
+0.017 ​
 Doubao-Seed-2.1-pro ​
 Doubao-Seed-2.1-lite ​
 0.80 ​
@@ -273,7 +270,6 @@ DeepSeek-V4-Flash正式版 ​
 举例：请求输入 200K tokens，输出 14K tokens，满足 输入长度 (128, 256] 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。 ​
 常见问题： 如何查看历史调用的输入输出长度的区间分布？ ​
 在线推理（低延迟） ​
-K token ​
 0.32 ​
 14.40 ​
 2.88 ​
@@ -308,7 +304,7 @@ Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及
 视频价格由 token 单价 和 token 用量 共同决定。一般来说同等条件下： ​
 高分辨率的单条视频价格 > 低分辨率 ​
 含输入视频的单条视频价格 > 不含输入视频 ​
-每条视频的价格可使用 Doubao-Seedance-2.0 系列价格计算器 、 Doubao-Seedance-2.5 系列价格计算器 估算，也可参考下方 价格示例 了解典型场景的视频价格。 ​
+每条视频的价格可使用 Seedance-2.0 系列价格计算器 、 Seedance-2.5 系列价格计算器 估算，也可参考下方 价格示例 了解典型场景的视频价格。 ​
 按 token 单价 ​
 ​ Seedance-2.x
 ​ ​ 模型 ​
@@ -317,7 +313,7 @@ Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及
 模型 ​
 输入不含视频 ​
 输入包含视频 ​
-Doubao-Seedance-2.5 ​
+Seedance-2.5 ​
 480p、720p ​
 70.00 ​
 42.00 ​
@@ -327,20 +323,20 @@ Doubao-Seedance-2.5 ​
 4K ​
 31.00 ​
 19.00 ​
-Doubao-Seedance-2.5-flash ​
-Doubao-Seedance-2.0 ​
+Seedance-2.5-flash ​
+Seedance-2.0 ​
 51.00 ​
 26.00 ​
-Doubao-Seedance-2.0-fast ​
+Seedance-2.0-fast ​
 37.00 ​
 22.00 ​
-Doubao-Seedance-2.0-mini ​
+Seedance-2.0-mini ​
 23.00 ​
 14.00 ​
 仅对成功生成的视频计费。因审核等原因导致生成失败的，不收取费用。 ​
 视频价格估算公式： token 单价 × token 用量 ​
 token 用量估算公式： (输入视频时长+输出视频时长) × 输出视频的宽 × 输出视频的高 × 输出视频的帧率/1024 ，该计算结果为估算值，准确 token 用量以调用 API 后返回的 usage. completion_tokens 字段为准。 ​
-Doubao-Seedance-2.5 样片（Draft）模式 包含两步任务，每个任务独立计费： ​
+Seedance-2.5 样片（Draft）模式 包含两步任务，每个任务独立计费： ​
 Step 1：生成 Draft 视频，按 480p 视频计费。 ​
 Step 2：基于 Draft 生成正式视频，按目标分辨率计费： ​
 token 单价 根据 Step 1 是否包含输入视频确定 。 ​
@@ -348,10 +344,10 @@ token 单价 根据 Step 1 是否包含输入视频确定 。 ​
 价格示例 ​
 基于 token 用量公式估算的视频单价，方便您直观了解不同规格的视频成本。更多价格示例请参见 火山方舟视频生成模型价格快查表 。 ​
 最低 token 用量限制说明 ​
-对于 Doubao-Seedance-2.0 系列、Doubao-Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制： ​
+对于 Seedance-2.0 系列、Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制： ​
 如果估算 token 用量 ＜ 最低 token 用量，则按最低 token 用量计算视频价格。 ​
-最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 Doubao-Seedance-2.0 系列最低 token 用量表格（估算值） 、 Doubao-Seedance-2.5 系列最低 token 用量表格（估算值） 或使用 Doubao-Seedance-2.0 系列价格计算器 、 Doubao-Seedance-2.5 系列价格计算器 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage. completion_tokens 字段为准。 ​
-Doubao-Seedance-2.5 系列 ​
+最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 Seedance-2.0 系列最低 token 用量表格（估算值） 、 Seedance-2.5 系列最低 token 用量表格（估算值） 或使用 Seedance-2.0 系列价格计算器 、 Seedance-2.5 系列价格计算器 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage. completion_tokens 字段为准。 ​
+Seedance-2.5 系列 ​
 ​ 输入不含视频
 输入包含视频
 ​ 以下价格均按 16:9、输出视频时长 5 秒估算。 ​
@@ -382,7 +378,7 @@ Doubao-Seedance-2.5 系列 ​
 33.24～129.28 ​
 2.42～9.42 ​
 5.44～21.17 ​
-Doubao-Seedance-2.0 系列 ​
+Seedance-2.0 系列 ​
 2.31 ​
 12.39 ​
 25.27 ​
@@ -405,7 +401,6 @@ Doubao-Seedance-2.0 系列 ​
 图片生成模型 ​
 输入图单价（元/张） ​
 输出图单价（元/张） ​
-P 为单张输出图的总像素 ​
 Doubao-Seedream-5.5 ​
 0.05 ​
 P ≤ 2.61M：0.13 ​
@@ -426,8 +421,8 @@ Doubao-Seedream-5.0-flash ​
 Doubao-Seedream-4.0 ​
 计费公式： 单次请求费用 = Σ（每张输入图片 × 输入图单价）+ Σ（每张输出图片 × 对应档位的输出图单价） ​
 因审核等原因未成功输出的图片不计费。 ​
-Doubao-Seedream-5.5 / Doubao-Seedream-5.0-pro 图层拆分场景，单次请求中的每个图层可能归属不同分辨率档位，按实际生成情况计费。 ​
-Doubao-Seedream-4.0 组图场景，按实际生成的图片数量计费。 ​
+Seedream-5.5 / 5.0-pro 图层拆分场景，单次请求中的每个图层可能归属不同分辨率档位，按实际生成情况计费。 ​
+Seedream-4.0 组图场景，按实际生成的图片数量计费。 ​
 音频生成模型 ​
 任务类型 ​
 输出单价（元/分钟） ​
@@ -447,26 +442,26 @@ Doubao-Seed-Audio-1.5 ​
 元/次 ​
 Doubao-Seed3D-2.0 ​
 带纹理和 PBR 材质的 3D 模型文件 ​
-30K token / 次 * 80 元/M token ​
+30K token / 次 * 0.08 元/K token ​
 Hyper3D-Gen2 ​
 白模 ​
 带纹理模型 ​
 PBR 材质模型 ​
 带纹理 + PBR 材质模型 ​
-30K token / 次 * 60 元/M token ​
+30K token / 次 * 0.06 元/K token ​
 Hitem3D-2.0 ​
 标准白模 ​
 5.80 ​
-72.5K token / 次 * 80 元/M token ​
+72.5K token / 次 * 0.08 元/K token ​
 标准纹理模型 ​
 10.15 ​
-126.875K token / 次 * 80 元/M token ​
+126.875K token / 次 * 0.08 元/K token ​
 高精白模 ​
 8.70 ​
-108.75K token / 次 * 80 元/M token ​
+108.75K token / 次 * 0.08 元/K token ​
 高精纹理模型 ​
 13.05 ​
-163.125K token / 次 * 80 元/M token ​
+163.125K token / 次 * 0.08 元/K token ​
 按成功输出 3D 文件数计费。 ​
 Hyper3D-Gen2 模型提供优惠资源包，购买链接： 影眸大模型服务资源包 ​
 3M token：150元，可生成 100次，平均 1.5 元/次。 ​
@@ -513,6 +508,8 @@ LoRA 精调 ​
 精调模型对应的基础模型 ​
 按 token 后付费价格，仅部分 Doubao 模型在精调后支持按 token 付费，以 接入点创建页 可选的付费方式为准。 ​
 推理-批量推理 ​
+（非音频） ​
+（音频） ​
 按 token 后付费，相比在线推理，价格低至50%。 ​
 模型单元 ​
 ​ 机型 ​
