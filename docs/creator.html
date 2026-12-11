@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-11">Andy 的 AI 早报 · 2026-12-11 周五</span>
+    <button class="cbtn" data-copy="t-2026-12-11">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-11.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-11.mp3" download="2026-12-11.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-11">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-11">Andy 的 AI 早报 · 2026-12-11 周五
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· DeepSeek 被传寻求 2500 亿美元估值赴上海 IPO：据 maccus.fr 报道，DeepSeek 计划在上海上市，目标估值 2500 亿美元。这是中国大模型公司迄今最激进的资本市场动作。
+  来源：https://maccus.fr/en/deepseek-ipo-250-billion/
+· 美国众议院两项法案拟对开放权重模型设 KYC 与权重发布禁令：两项 House 法案分别要求对开放权重 AI 模型实施 KYC（了解你的客户）审查，并禁止部分权重对外发布。
+  来源：https://twitter.com/superalesha/status/2130956967006908910
+· 英国上诉法院裁定：模型权重不构成侵权复制，Getty 诉 Stability 败诉：英国上诉法院一致裁定，Stability AI 的模型权重中不含训练素材的复制件，因此不构成侵权复制。Getty Images 的版权上诉被驳回。
+  来源：https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/
+
+🎬 赛道深挖
+· fal 价格页模型清单换血：Nano Banana 3 上架，Nano Banana 2.1 保留：fal.ai 定价页的图像模型列表新增 Nano Banana 3，同时保留 Seedream 5.0、GPT Image 2.6、FLUX 3 Image、Nano Banana 2.1、Krea 3、Qwen Image 3。摘要未显示具体单价变化。
+  来源：https://fal.ai/pricing
+· OpenRouter 主力模型表再调价：DeepSeek V4.1 Flash 输入价上调逾一倍，Gemma 4 系列普涨：OpenRouter 模型表显示，deepseek/deepseek-v4.1-flash-1017 输入价从 0.00000002 涨到 0.000000045（约 2.25 倍），输出价从 0.0000002 涨到 0.00000025；google/gemma-4-26b-a4b-it 输入价从 0.00000004455 涨到 0.0000000765（约 1.7 倍）；qwen3.5-397b-a17b 输入价从 0.0000005 降到 0.00000045、输出价从 0.0000000036 降到 0.000000003。同时新增 deepseek-v4-pro、gemma-4-31b-it:tee、qwen3.5-9b 等条目。
+  来源：https://openrouter.ai/api/v1/models
+· 火山方舟 Managed Agents 改为按沙箱规格小时计费，新增低延迟推理档：火山方舟模型价格页新增 Managed Agents 概述与分叉会话功能；计费从原来统一的 0.5 元/小时，改为按沙箱规格倍率线性计费：1x 为 0.5 元/小时、2x 为 1 元/小时、4x 为 2 元/小时、8x 为 4 元/小时（1x 基准为 2 vCPU/4 GiB），仅在 Session 处于 running 状态时计费，idle/terminated 不计费。同时新增低延迟推理档（service_tier: fast，仅部分模型支持）。
+  来源：https://www.volcengine.com/docs/82379/1544106
+
+🤖 Agent 前沿
+· Anthropic 价格页新增 Claude Duet，编程代理进入私有 Beta：Anthropic 定价页新增 Claude Duet，包含在 Pro、Max、Ultra、Team 套餐中，与 Claude 其余用量共享限额；企业可申请私有 Beta。原&quot;Claude Code and Claude Cowork&quot;条目被替换为&quot;Claude Code and Claude Duet&quot;。
+  来源：https://www.anthropic.com/pricing
+· Vercel 为 Agent 重做 UI 基础设施：React、Vue、Svelte 共用一套行为：Vercel 推出面向 Agent 的 UI 基础设施，让 React、Vue、Svelte 三个框架共用一套行为层。
+  来源：https://www.infoq.cn/article/WWjEM1e1DwkN2rurjtje?utm_source=rss&amp;utm_medium=article
+
+⚡ 快讯
+· Google 发布 Gemini Transcribe 1 与 Transcribe Live 1：两款转写模型内置于 Gemini App，支持最多 1,000 个自定义术语，主打更高准确率。
+  来源：https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model / https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
+· Black Forest Labs 收购苏黎世机器人公司 mimic robotics：这家图像/视频生成公司成立机器人部门，团队超 60 人，含 ETH Zurich、Google DeepMind、Tesla Optimus 背景人才，计划向工业客户交付含硬件的完整机器人系统。
+  来源：https://the-decoder.com/ai-image-and-video-startup-black-forest-labs-moves-into-manufacturing-robots-by-acquiring-mimic-robotics/
+· Black Forest Labs 发布首个语言模型 Flung 8B：用其 Flux 图像生成思路从噪声中塑造文本，单次可产最多 6.5 个 token，长期目标是文本图像统一模型。
+  来源：https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/
+· Google 更新 SynthID Detector 并推出 Verify AI API：新增对 C2PA Content Credentials 的校验，为 AI 生成内容提供来源验证接口。
+  来源：https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
+· Nscale 因现金紧张暂停为 Anthropic 建设的数据中心：Nvidia 紧缩周期波及 neocloud，Anthropic 的算力扩张出现停顿。
+  来源：https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic / https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/
+
+💡 今日观察
+🎯 Anthropic 把 Claude 的编程能力打包成&quot;编程代理（Coding Agent）&quot;卖进第三方工具，火山方舟则把 Agent 沙箱拆成按小时计费的独立商品——模型 API 的竞争正从&quot;每百万 token 多少钱&quot;转向&quot;代理运行时怎么计费&quot;。 今天的信号指向同一件事：模型 API 的计价单位正在从&quot;token&quot;扩展到&quot;运行时&quot;。火山方舟把 Agent 沙箱按规格分级、按秒计费，Anthropic 把编程代理塞进订阅套餐，OpenRouter 上小模型价格普涨——三者共同说明推理与代理执行的边际成本在重新定价。与此同时，英国法院&quot;权重非复制&quot;的判决和 House 的开放权重 KYC 法案，一松一紧，正在重塑模型分发的合规边界。对视频生成 API 平台，这意味着单纯比&quot;每秒多少钱&quot;的窗口在收窄，能不能把模型调用、沙箱执行、内容溯源打包成可计费的产品，才是下一轮的竞争点。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-10">Andy 的 AI 早报 · 2026-12-10 周四</span>
     <button class="cbtn" data-copy="t-2026-12-10">📋 复制标题</button>
   </div>

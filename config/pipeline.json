@@ -3,11 +3,11 @@
   "product": "AI Daily Global — 综合版（中英双语 + 播客 + GitHub Pages）",
   "timezone": "Asia/Shanghai",
   "model": {
-    "provider": "volcengine",
-    "name": "deepseek-v4-1-flash-261017",
-    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
-    "api_key_env": "ARK_API_KEY",
-    "note": "Mac mini 本地定时任务；火山方舟 Ark（cn-beijing）直连"
+    "provider": "anyfast",
+    "name": "deepseek-v4.1-flash-1017",
+    "base_url": "https://admin.anyfast.ai/v1",
+    "api_key_env": "ANYFAST_API_KEY",
+    "note": "Mac mini 本地定时任务；生成脚本拼接 /chat/completions（2026-12-11 从火山方舟切回 AnyFast，Ark 账号欠费）"
   },
   "env": {
     "API_DISABLE_THINKING": "1"

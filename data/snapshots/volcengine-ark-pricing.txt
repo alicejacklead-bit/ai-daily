@@ -49,9 +49,9 @@ Seed-Audio-1.5 提示词指南
 联网搜索工具
 Image Process（图像处理）
 私域知识库搜索 Knowledge Search
+Apply Patch（代码补丁工具）
 云部署 MCP / Remote MCP
 Function Calling（函数调用）
-Apply Patch（代码补丁工具）
 进阶使用
 深度思考
 上下文管理
@@ -117,7 +117,7 @@ Plugin 异常处理
 共享数据集
 Managed Agents
 快速上手
-概述
+Managed Agents 概述
 快速入门（代码）
 快速入门（控制台）
 将零代码应用迁移至 Managed Agents
@@ -146,7 +146,7 @@ Session 事件流
 使用 Vaults 认证
 运行和管理后台工具任务
 定时运行 Agent
-分叉会话
+使用分叉会话
 管理 Agent 上下文
 上传与挂载文件
 持久化记忆
@@ -540,14 +540,14 @@ Managed Agents 首次开通即赠送免费额度包: 30 小时 Agent 运行时 +
 计费项 ​
 模型调用 ​
 Agent 调用模型产生的费用。 ​
-按 token 后付费，单价以实际调用的模型为准；仅支持常规在线推理；按小时出账。 ​
-参见 在线推理（常规） ​
+按 token 后付费，单价以实际调用的模型和服务档位为准；支持常规在线推理和低延迟推理（ service_tier: fast ，仅部分模型支持）；按小时出账。 ​
+参见 在线推理（常规） 和 在线推理（低延迟） ​
 Seedance Managed Agent 通过 image_generate 、 video_generate 调用绑定的图片或视频生成模型产生的费用。 ​
 按实际调用的模型、生成规格和对应模型的计费规则结算。 ​
 Agent 运行时 ​
 Agent 的云端隔离沙箱，用于在会话内执行代码、读写文件、运行命令行工具，会话结束后自动回收。 ​
-仅在 Session 状态为 running 时计费；处于 idle （等待用户下一条消息或工具确认）、 rescheduling 、 terminated 状态时不计费；运行时长精确到秒，按小时出账。 ​
-0.5 元/小时 ​
+仅在 Session 状态为 running 时计费；处于 idle （等待用户下一条消息或工具确认）、 rescheduling 、 terminated 状态时不计费；按所选沙箱规格（ config.spec ）的倍率线性计费， 1x 为 2 vCPU/4 GiB 基准；运行时长精确到秒，按小时出账。 ​
+1x ：0.5 元/小时； 2x ：1 元/小时； 4x ：2 元/小时； 8x ：4 元/小时 ​
 工具调用 ​
 Agent 调用工具产生的费用，当前支持 web_search （实时联网搜索，返回网页标题、摘要与链接）与 web_fetch （网页内容抓取，返回正文 Markdown 或提炼文本）。 ​
 按 Agent 实际调用次数计费，按小时出账。 ​
