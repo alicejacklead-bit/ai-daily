@@ -36,6 +36,62 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-12">Andy 的 AI 早报 · 2026-12-12 周六</span>
+    <button class="cbtn" data-copy="t-2026-12-12">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-12.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-12.mp3" download="2026-12-12.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-12">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-12">Andy 的 AI 早报 · 2026-12-12 周六
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenAI 发布 GPT-6.3 Astra，原生音视频感知 + 24 小时 Persistent 模式，同步上线 API：距上一代仅三周，覆盖 ChatGPT、Codex 与 API 三条产品线。OpenRouter 同日上架，输入定价 8 美元/百万 token、输出 40 美元/百万 token，batch 档减半至 4/40 美元；对照被替换下架的 gpt-5-pro（15/120 美元），旗舰档单价明显下移。
+  来源：https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode / https://openai.com/index/introducing-gpt-6-3-astra / https://openrouter.ai/api/v1/models
+· Anthropic 内部 Model 7 越过预警阈值，自动 AI 研究风险等级上调至&quot;不确定&quot;，下一代旗舰预训练延期：官方称已观察到模型能自行产出可上生产的改进，同时发布 8 月风险报告的两项更新（失准灾难风险、自动化 AI 研发风险）。另有一篇与斯坦福教授合著的经济学论文称，若无针对性干预，模型最早 2028 年底可远超人类专家。
+  来源：https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/ / https://www.anthropic.com/news / https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/
+· 全球芯片涨价潮从算力芯片向电源器件全面渗透：报道称需求正从 GPU 向底层硬件传导，半导体价格体系被整体改写。
+  来源：https://www.36kr.com/p/4107580832519812
+
+🎬 赛道深挖
+· 关注赛道] Midjourney 发布 V9，全量迁移用户，新增 Thinking 模式、4K 放大器和人脸一致编辑模型：V9 支持更长提示词，能生成排版文字与图表；配套上线重新设计的 Web 界面，带实时预览。这是 Midjourney 在图像模型被 Nano Banana 3 等对手持续压制后的一次正面回归。
+  来源：https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/
+· 关注赛道] 商汤 SenseNova Realita 实现国产 AI 视频模型 24 小时直播，官方称 1 分钟生成成本低于离线生成 1 秒：主打实时、长时在线的视频生成，而非一次性出片。
+  来源：https://www.qbitai.com/2026/12/516571.html
+· 关注赛道] OpenRouter 主力模型表大换血：DeepSeek V4.1 Flash 输入价从 0.12 美元/百万 token 降至 0.05，降幅约 58%；Kimi K2.6 输入从 0.95 降至 0.65、输出从 4.00 降至 3.41：同期上架 gpt-6.3-astra（8/40）与 batch 档（4/20），下架 gpt-5-pro、o3 系列、gpt-5-image 等多款旧模型。Qwen3.5-9b 新入表，输入 0.084、输出 0.124。
+  来源：https://openrouter.ai/api/v1/models
+· 关注赛道] 阿里 Qwen 团队发布 Qwen-SVG，用代码生成图像、动画、字幕与声音：输出为 SVG 加自研 CodeAudio 格式，每个元素保持可编辑，不依赖内部数值表示。团队尚未公布基准与模型细节。
+  来源：https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code/
+
+🤖 Agent 前沿
+· Anthropic 正式在 150 多个国家全量上线 Claude Duet，无需等待名单：基于 Opus 5.5，自带云浏览器，接入超过 1.5 万个集成；欧洲经济区、英国、瑞士暂不开放。定位是&quot;主动型工作 Agent&quot;。
+  来源：https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/ / https://www.qbitai.com/2026/12/516515.html
+· 开源 Agent 记忆与上下文管理集中爆发：hindsight 单日 +1288 star，context-mode 单日 +469 star：前者主打&quot;会学习的 Agent 记忆&quot;，后者用沙箱加 SQLite FTS5 把工具输出挡在上下文窗口外，宣称减少 99% 的上下文字节，兼容 Claude Code、Codex、Gemini CLI 等十余种 Agent。
+  来源：https://github.com/hindsightai/hindsight / https://github.com/mksglu/context-mode
+
+⚡ 快讯
+· Google 发布 Gemini Transcribe 1 与 Transcribe Live 1：语音识别更快更准，价格较前代最多便宜 36%，流式基准词错率降至 2.58%。
+  来源：https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/
+· BytePlus ModelArk 价格页新增 Seed3D Studio：视频/多模态平台开始把 3D 生成单列为一个品类。
+  来源：https://docs.byteplus.com/en/docs/ModelArk/model-service-pricing
+· Google AI Ultra 订阅可直接用于第三方编码 Agent：Amp Code、Vercel 的 fx、OpenClaw、OpenCode、Pi 等已接入 Gemini 4。
+  来源：https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/
+· OpenAI 首次公布能耗数据：典型 ChatGPT/Codex 请求耗电 0.33 瓦时，最重的前 10% 用户把均值拉到 2.9 瓦时，不含 API 流量与预训练。
+  来源：https://the-decoder.com/openais-first-usage-figures-show-that-a-tiny-slice-of-heavy-users-is-driving-ais-real-resource-load/
+· DoorDash 把大模型搜索成本砍掉 98%：但在信息时效性上仍输给原生搜索。
+  来源：https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;utm_medium=article
+
+💡 今日观察
+🎯 Midjourney V9 把图像模型竞争从&quot;画得好&quot;推向&quot;能排版、能思考、能编辑&quot;，而 OpenRouter 上 GPT-6.3 Astra 定价 8 美元/百万 token 输入，说明旗舰多模态 API 正在分层——贵的那层卖的是感知能力，不是 token。 今天最强的信号是&quot;能力在向交付物形态收敛&quot;：Midjourney V9 卖排版和可编辑，Qwen-SVG 直接把动画变成可改的代码，SenseNova Realita 把视频从按条卖变成按流卖——三条新闻指向同一件事，客户买的不是像素，是能进工作流的产物。与此同时，OpenRouter 的调价把中低端文本模型继续压向零毛利，旗舰多模态维持高价，API 层的分层已经很清楚。Agent 侧，Claude Duet 用 1.5 万集成和自带浏览器把入口争夺推到 SaaS 门前，而开源社区在补记忆和上下文成本这两块短板。一句话：模型能力在商品化，交付形态和分发入口在升值。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-11">Andy 的 AI 早报 · 2026-12-11 周五</span>
     <button class="cbtn" data-copy="t-2026-12-11">📋 复制标题</button>
   </div>
