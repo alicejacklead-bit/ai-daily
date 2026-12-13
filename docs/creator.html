@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-14">Andy 的 AI 早报 · 2026-12-14 周一</span>
+    <button class="cbtn" data-copy="t-2026-12-14">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-14.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-14.mp3" download="2026-12-14.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-14">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-14">Andy 的 AI 早报 · 2026-12-14 周一
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenRouter 主力模型表集体调价：五款模型输入输出价格同步上调，仅 Qwen3.8-27B 输出价下调：OpenRouter 今日更新了五款主力模型的 API 定价。deepseek-v4.1-flash 输入从 0.00000015 涨至 0.00000014（微降），但输出从 0.0000002 涨至 0.00000042（翻倍以上）；openai/gpt-5.6-sol 输入从 0.000005 涨至 0.0000055，输出从 0.00003 涨至 0.000033；qwen3-vl-235b-a22b-instruct 输入从 0.00000021 降至 0.0000002，输出从 0.0000019 降至 0.00000088（降幅过半）；qwen3.5-397b-a17b 输入从 0.00000045 涨至 0.0000006，输出从 0.000003 涨至 0.0000036；qwen3.8-27b 输入从 0.00000006 降至 0.00000004，输出从 0.00000196 降至 0.00000135。整体看，输出侧涨价幅度显著大于输入侧，视觉理解模型反而在降价。
+  来源：https://openrouter.ai/api/v1/models
+· Anthropic 官网 news 页面更新，12 月 13 日有新内容发布：Anthropic news 页面快照显示新增了 December 13, 2026 的条目，替换了前一天的 December 12 条目。具体内容未在摘要中展开，但结合近期 Anthropic 在 Agent 安全、Claude Duet 全量上线等方向的密集动作，值得关注其是否涉及产品更新或政策调整。
+  来源：https://www.anthropic.com/news
+· Anthropic 调查近 50 万 Claude 用户：21.5 万人主动提及 AI 依赖，62% 已察觉过度依赖：Anthropic 对 180 个国家的 490,074 名 Claude 和 Claude Code 用户进行了调查，其中约 215,000 人未经提示就主动提到了 AI 依赖问题。在这部分人中，62% 表示已经注意到自己或他人过度依赖 AI，最大的担忧是&quot;失去独立思考能力&quot;。用户最大的诉求是 AI 安全。
+  来源：https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/ / https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/
+
+🎬 赛道深挖
+· GPT-6.3 Astra 发布：保持 $8/$40 API 定价不变，新增 24 小时 Persistent 推理模式，Terminal-Bench 4.1 得分 67.3%：OpenAI 发布新一代旗舰 GPT-6.3 Astra，主打编码、设计和专业工作场景。API 定价维持 $8/$40（输入/输出每百万 token），与前代持平。新增 24 小时持续推理模式（Persistent mode），Terminal-Bench 4.1 得分 67.3%。此外，该模型在历史学家 Mark Humphries 的测试中，通过 Computer Use 在 20 分钟内自学操作微缩胶片扫描仪，每页耗时 3.7 秒，每卷成本约 50 美分。
+  来源：https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/ / https://www.qbitai.com/2026/12/516739.html / https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/
+· Cloudflare 发布 Clef 2 决策模型：Apache 2.0 开源，基于 Qwen4 MoE 骨干，输入 $0.24/百万 token，返回概率而非文本：Cloudflare 在 Workers AI 上发布 Clef 2，这是一个基于 Qwen4 混合专家骨干的 Apache 2.0 开源决策模型。它可读取文本、JSON 和最多 32 张图片，输出的是概率分布而非生成文本，定价为每百万输入 token $0.24。
+  来源：https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/
+· Aleph Alpha 发布 Bienenelfe-Mini：11.9B MoE 模型，仅 0.65B 活跃参数，单 GPU 可跑，Apache 2.0 开源：Aleph Alpha 发布英德双语 MoE 模型 Bienenelfe-Mini，总参数 11.9B，活跃参数仅 0.65B，可在单张 GPU 上运行。采用 Apache 2.0 许可，并开放每个训练阶段的 checkpoint。
+  来源：https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/
+
+🤖 Agent 前沿
+· Nvidia Research 发布 Nanolize：用 AI Agent 从零重建臃肿代码库，代码量减少 45%-59% 且功能完整：Nvidia Research 推出 Nanolize 方法，用 AI Agent 重建开源项目，平均减少 45% 到 59% 的代码量，同时保留完整功能。关键设计是&quot;防火墙&quot;——写代码的 Agent 和设计测试的 Agent 相互隔离，防止 AI 作弊（即针对测试写代码而非真正实现功能）。代码已在 GitHub 开源。
+  来源：https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/
+· 斯坦福研究：用管理学原则设计 Agent 团队，难题解决率从 35% 提升到 78%，但成本是四人团队的近 3 倍：斯坦福研究者将数十年的人类管理研究应用于 AI Agent 团队设计。在早期测试中，基于组织行为学原则设计的 Agent 系统解决了一组困难数学问题中的 78%，而完全独立工作的 Agent 仅解决 35%。但该系统的运行成本接近四人 Agent 团队的 3 倍。
+  来源：https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/
+
+⚡ 快讯
+· 200 多名密码学者联名要求 OpenAI 与 Anthropic 放开密码研究：包括 AES 之父在内的 227 名顶尖密码专家联名致信，要求两家公司放宽对 AI 用于密码分析的限制，认为禁令反而帮了黑客。
+  来源：https://www.36kr.com/p/4110345211397635
+· OpenAI 发布 12 篇数学论文，含约 150 页的扩展黎曼猜想证明，MIT 数学家称已通过 Lean 验证：OpenAI 一次性发布 12 篇数学手稿，其中扩展黎曼猜想的证明被数学家形容为&quot;超人 AI  conjured 的迷幻梦境&quot;，但 Lean 测试已通过。
+  来源：https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/ / https://www.qbitai.com/2026/12/516751.html
+· Google 可能暂停与数据标注初创公司 Mercor 的合作：据报道 Google 已暂停与 Mercor 的合作，表面上与 Mercor 在华业务指控无关。
+  来源：https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/
+· LangChain 完成 3 亿美元 C 轮融资，由 CapitalG 领投：LangChain 在月度通讯中披露 $300M Series C，并推出 Managed Agents 相关课程。
+  来源：https://www.langchain.com/blog/november-2026-langchain-newsletter
+· Google DeepMind 发布 AlphaFold Kinome：覆盖 6 个物种的 1.547 亿个激酶磷酸化预测：基于 AlphaFold 3 的模型，用于预测哪种丝氨酸/苏氨酸激酶磷酸化特定蛋白质位点，数据已上线 AlphaFold Database。
+  来源：https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/
+
+💡 今日观察
+🎯 OpenRouter 一夜之间把五款主力模型的输入输出价格全部上调，而 GPT-6.3 Astra 却以原价发布——模型 API 的&quot;分层定价时代&quot;正式到来，聚合平台正在成为价格发现的主战场。 今天最值得注意的信号是&quot;价格分层&quot;的加速：OpenRouter 上五款模型同步调价，输出侧涨幅远大于输入侧，而 GPT-6.3 Astra 以原价发布并加入 24 小时持续推理——头部厂商在用&quot;加量不加价&quot;挤压中间层，聚合平台则在通过频繁调价重新分配利润。与此同时，Cloudflare 用 $0.24/百万 token 的决策模型和 Aleph Alpha 用单 GPU 可跑的 0.65B 活跃参数模型，共同指向一个趋势：API 市场的竞争正在从&quot;谁的模型最强&quot;转向&quot;谁能在对的价位提供够用的能力&quot;。Agent 侧，Nvidia 的 Nanolize 和斯坦福的 Agent 团队管理研究都指向同一个问题——协作结构和验证机制比单个 Agent 的能力更决定落地效果。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-13">Andy 的 AI 早报 · 2026-12-13 周日</span>
     <button class="cbtn" data-copy="t-2026-12-13">📋 复制标题</button>
   </div>

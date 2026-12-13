@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy 的 AI 早报 · 2026-12-14</title>
+  <meta name="description" content="AI领域2026-12-14每日简报，涵盖行业新闻、重要论文与开源项目。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+      try {
+        var lng = localStorage.getItem('lang');
+        if (!lng) lng = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lng);
+        if (lng === 'en') document.documentElement.setAttribute('lang', 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'zh'); }
+    })();
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-soft: #c9d1d9;
+  --card: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --header-bg: rgba(13,17,23,0.95);
+  --hover: #1c2230;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-soft: #3d444d;
+  --card: #f6f8fa;
+  --border: #d8dee4;
+  --border-strong: #d0d7de;
+  --header-bg: rgba(255,255,255,0.92);
+  --hover: #eaeef2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Reading progress bar ── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #58a6ff, #bc8cff);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .logo a { color: inherit; }
+.site-header .logo a:hover { text-decoration: none; }
+.site-header .logo span { color: #58a6ff; }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ── */
+.search-box { position: relative; }
+.search-box input {
+  width: 220px;
+  max-width: 50vw;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color .15s, width .15s;
+}
+.search-box input:focus { border-color: #58a6ff; width: 280px; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 150;
+}
+.search-results.active { display: block; }
+.sr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--hover); text-decoration: none; }
+.sr-date { font-size: 11px; color: var(--text-muted); }
+.sr-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+.sr-cat { font-size: 11px; color: #58a6ff; }
+.sr-empty, .sr-hint { padding: 14px; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* ── Date picker ── */
+.date-picker {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+.date-picker:focus { border-color: #58a6ff; }
+
+.site-header nav { display: flex; gap: 8px; }
+.site-header nav a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.site-header nav a:hover { background: var(--border); color: var(--text); text-decoration: none; }
+
+/* ── Theme / language toggle ── */
+.theme-toggle, .lang-toggle {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 15px;
+  height: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle { width: 34px; }
+.lang-toggle { padding: 0 12px; font-size: 13px; font-weight: 600; min-width: 42px; }
+.theme-toggle:hover, .lang-toggle:hover { border-color: #58a6ff; }
+
+/* ── Language content toggle ── */
+html[data-lang="en"] [data-lang-content="zh"] { display: none; }
+html[data-lang="zh"] [data-lang-content="en"] { display: none; }
+
+/* ── Hot words / trends ── */
+.trends {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 8px 0 8px;
+}
+.trends .trends-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 16px;
+}
+.trends .trends-head h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.trends .trends-head .sub { font-size: 12px; color: var(--text-muted); }
+.trend-tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trend-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, transform .15s, color .15s;
+  user-select: none;
+}
+.trend-tag:hover { border-color: #58a6ff; color: #58a6ff; transform: translateY(-1px); }
+.trend-tag .cnt {
+  font-size: 11px; color: #fff;
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-radius: 999px; padding: 1px 7px;
+}
+.trend-tag.s1 { font-size: 13px; }
+.trend-tag.s2 { font-size: 14px; }
+.trend-tag.s3 { font-size: 16px; font-weight: 600; }
+
+/* ── Audio player (voice broadcast) ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.25);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.audio-player .ap-label {
+  font-size: 14px; font-weight: 600; color: #58a6ff;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.audio-player .ap-sub { font-size: 12px; color: var(--text-muted); }
+.audio-player audio { flex: 1; min-width: 220px; height: 38px; }
+.audio-player .ap-text { display: flex; flex-direction: column; gap: 2px; }
+
+/* Subscribe-to-podcast button */
+.podcast-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.podcast-cta:hover { border-color: #58a6ff; transform: translateY(-1px); text-decoration: none; }
+.podcast-cta.primary {
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-color: transparent; color: #fff; font-weight: 600;
+  font-size: 14px; padding: 11px 24px;
+}
+.podcast-cta.primary:hover { border-color: transparent; filter: brightness(1.08); }
+.podcast-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.podcast-hint {
+  margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  word-break: break-all;
+}
+.podcast-hint code {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 6px; color: var(--text-soft);
+}
+.audio-badge { font-size: 13px; margin-left: 6px; }
+
+/* ── Speak (TTS) button ── */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(88,166,255,.35);
+  border-radius: 999px;
+  color: #58a6ff;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.speak-btn:hover { background: rgba(88,166,255,.1); }
+.speak-btn.playing { border-color: #f85149; color: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--text-muted); font-size: 16px; }
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 24px;
+}
+.hero .stat .num { font-size: 24px; font-weight: 700; color: var(--text); }
+.hero .stat .lbl { font-size: 12px; color: var(--text-muted); }
+
+/* ── Section heading ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 48px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Date grid (archive) ── */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.date-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color .2s, transform .2s;
+  display: block;
+  color: inherit;
+}
+.date-card:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.date-card .date-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.date-card .weekday { font-size: 12px; color: var(--text-muted); }
+.date-card .latest-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #1f6feb;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* ── Day hero ── */
+.day-hero { margin-bottom: 24px; }
+.day-hero .date-str {
+  font-size: 13px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.day-hero h1 { font-size: 28px; font-weight: 700; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-bar .tab {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .tab:hover { color: var(--text); border-color: #58a6ff; }
+.filter-bar .tab.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.filter-bar .star-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e3b341;
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .star-toggle:hover { border-color: #e3b341; }
+.filter-bar .star-toggle.active { background: rgba(227,179,65,.15); border-color: #e3b341; }
+
+/* ── Category section ── */
+.category { margin-bottom: 40px; }
+.category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.category-header h2 { font-size: 18px; font-weight: 700; }
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── Item card ── */
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.item-card:hover { border-color: var(--border-strong); }
+.item-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.item-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stars { font-size: 13px; color: #e3b341; letter-spacing: 1px; }
+.item-value {
+  font-size: 13px; color: #7ee787;
+  background: rgba(46,160,67,.1); padding: 2px 10px; border-radius: 999px;
+}
+.item-sources { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.item-sources a { color: #58a6ff; margin-left: 6px; }
+.item-sources a:first-child { margin-left: 0; }
+
+/* ── Observation box ── */
+.observation {
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.observation h2 { font-size: 16px; font-weight: 700; color: #58a6ff; margin-bottom: 12px; }
+.observation p { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+.item-app {
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
+  border-left: 3px solid #d29922; padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(210,153,34,.08); border-radius: 0 6px 6px 0;
+}
+.insight {
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 20px 24px; margin-top: 16px; background: var(--card);
+}
+.insight h2 { font-size: 16px; font-weight: 700; color: #d29922; margin-bottom: 10px; }
+.insight ul { padding-left: 20px; }
+.insight li { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin-bottom: 6px; }
+
+.empty-filter { display: none; color: var(--text-muted); font-size: 14px; text-align: center; padding: 32px; }
+
+/* ── Day nav ── */
+.day-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.nav-btn {
+  font-size: 14px; color: #58a6ff;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+  transition: background .15s;
+}
+.nav-btn:hover { background: var(--card); text-decoration: none; }
+
+/* ── Back to top ── */
+#backToTop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 120;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: translateY(-2px); }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center; padding: 24px;
+  color: #484f58; font-size: 13px; border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero h1 { font-size: 28px; }
+  .item-meta { flex-direction: column; align-items: flex-start; }
+  .item-sources { margin-left: 0; }
+  .site-header .logo { font-size: 15px; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 180px; }
+  .filter-bar .star-toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+  
+<div id="progressBar"></div>
+<header class="site-header">
+  <div class="logo"><a href="../index.html">⚡ AI <span>Daily</span> Digest</a></div>
+  <div class="header-tools">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索全部日报…" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <input id="datePicker" type="date" class="date-picker" aria-label="选择日期">
+    <button id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language">EN</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换浅色/深色">🌙</button>
+    <nav>
+      <a href="../index.html"><span data-lang-content="zh">归档</span><span data-lang-content="en">Archive</span></a>
+      <a href="https://github.com/alicejacklead-bit/ai-daily" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+  
+    <div class="container">
+      <div class="day-hero">
+        <div class="date-str"><span data-lang-content="zh">周一 · 2026-12-14</span><span data-lang-content="en">Monday · 2026-12-14</span></div>
+        <h1><span data-lang-content="zh">Andy 的 AI 早报</span><span data-lang-content="en">Andy's AI Daily</span></h1>
+      </div>
+      
+    <div class="audio-player">
+      <div class="ap-text">
+        <span class="ap-label">🎧 <span data-lang-content="zh">语音播报</span><span data-lang-content="en">Listen</span></span>
+        <span class="ap-sub"><span data-lang-content="zh">通勤路上用耳朵看简报</span><span data-lang-content="en">Catch the digest on your commute</span></span>
+      </div>
+      <audio controls preload="none" src="../audio/2026-12-14.mp3" data-date="2026-12-14"></audio>
+    </div>
+      <div data-lang-content="zh">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">全部</span><span class="tab" data-cat="news">新闻</span>
+      <span class="star-toggle">★ 只看重点 (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 市场局势</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenRouter 主力模型表集体调价：五款模型输入输出价格同步上调，仅 Qwen3.8-27B 输出价下调</div>
+      <div class='item-desc'>OpenRouter 今日更新了五款主力模型的 API 定价。deepseek-v4.1-flash 输入从 0.00000015 涨至 0.00000014（微降），但输出从 0.0000002 涨至 0.00000042（翻倍以上）；openai/gpt-5.6-sol 输入从 0.000005 涨至 0.0000055，输出从 0.00003 涨至 0.000033；qwen3-vl-235b-a22b-instruct 输入从 0.00000021 降至 0.0000002，输出从 0.0000019 降至 0.00000088（降幅过半）；qwen3.5-397b-a17b 输入从 0.00000045 涨至 0.0000006，输出从 0.000003 涨至 0.0000036；qwen3.8-27b 输入从 0.00000006 降至 0.00000004，输出从 0.00000196 降至 0.00000135。整体看，输出侧涨价幅度显著大于输入侧，视觉理解模型反而在降价。</div>
+      <div class="item-app">💼 问对方怎么看"输出 token 比输入 token 涨得更快"——这是推理成本结构变化的信号，还是平台在重新分配利润？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">输出 token 涨价意味着推理成本压力正在向下游传导，而视觉模型降价说明多模态理解的商品化竞争加剧。聚合平台的价格变动是 API 分销渠道利润空间的先行指标。</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter Models API</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Anthropic 官网 news 页面更新，12 月 13 日有新内容发布</div>
+      <div class='item-desc'>Anthropic news 页面快照显示新增了 December 13, 2026 的条目，替换了前一天的 December 12 条目。具体内容未在摘要中展开，但结合近期 Anthropic 在 Agent 安全、Claude Duet 全量上线等方向的密集动作，值得关注其是否涉及产品更新或政策调整。</div>
+      <div class="item-app">💼 Anthropic 最近在安全研究上投入很重，问对方怎么看"安全投入会不会变成 API 平台的隐性成本"。</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">Anthropic 的官方发布节奏通常领先于行业 1-2 周，其 news 页面的更新往往是后续竞品跟进的信号源。在 Agent 安全监管趋严的背景下，任何政策或产品声明都可能影响 API 平台的合规策略。</span>
+        <div class="item-sources"><a href="https://www.anthropic.com/news" target="_blank">Anthropic News</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic 调查近 50 万 Claude 用户：21.5 万人主动提及 AI 依赖，62% 已察觉过度依赖</div>
+      <div class='item-desc'>Anthropic 对 180 个国家的 490,074 名 Claude 和 Claude Code 用户进行了调查，其中约 215,000 人未经提示就主动提到了 AI 依赖问题。在这部分人中，62% 表示已经注意到自己或他人过度依赖 AI，最大的担忧是"失去独立思考能力"。用户最大的诉求是 AI 安全。</div>
+      <div class="item-app">💼 问对方的产品有没有收到过用户说"用太多了想少用点"——这可能是下一个留存杠杆。</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是目前规模最大的 AI 用户心理调查之一，揭示了 C 端用户对 AI 产品的核心焦虑正在从"能力不够"转向"依赖过深"。这对视频生成等创作工具的订阅留存策略有直接启示——用户需要"可控感"而非"全自动"。</span>
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank">TechCrunch AI</a> · <a href="https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 赛道深挖</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">GPT-6.3 Astra 发布：保持 $8/$40 API 定价不变，新增 24 小时 Persistent 推理模式，Terminal-Bench 4.1 得分 67.3%</div>
+      <div class='item-desc'>OpenAI 发布新一代旗舰 GPT-6.3 Astra，主打编码、设计和专业工作场景。API 定价维持 $8/$40（输入/输出每百万 token），与前代持平。新增 24 小时持续推理模式（Persistent mode），Terminal-Bench 4.1 得分 67.3%。此外，该模型在历史学家 Mark Humphries 的测试中，通过 Computer Use 在 20 分钟内自学操作微缩胶片扫描仪，每页耗时 3.7 秒，每卷成本约 50 美分。</div>
+      <div class="item-app">💼 问对方怎么看"24 小时 Persistent 模式"——这是 Agent 基础设施的雏形，还是又一个跑分噱头？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">在 OpenRouter 集体涨价的同一天，OpenAI 以原价发布旗舰并加入超长推理模式，等于用"加量不加价"挤压中间层模型厂商的定价空间。对视频生成 API 平台而言，这意味着上游文本/推理模型的成本基准没有恶化，但竞争焦点正在转向"持续推理"这类差异化能力。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/" target="_blank">MarkTechPost</a> · <a href="https://www.qbitai.com/2026/12/516739.html" target="_blank">量子位</a> · <a href="https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Cloudflare 发布 Clef 2 决策模型：Apache 2.0 开源，基于 Qwen4 MoE 骨干，输入 $0.24/百万 token，返回概率而非文本</div>
+      <div class='item-desc'>Cloudflare 在 Workers AI 上发布 Clef 2，这是一个基于 Qwen4 混合专家骨干的 Apache 2.0 开源决策模型。它可读取文本、JSON 和最多 32 张图片，输出的是概率分布而非生成文本，定价为每百万输入 token $0.24。</div>
+      <div class="item-app">💼 问对方的内容审核链路用的是生成模型还是决策模型——成本差可能是一个数量级。</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是"非生成式模型 API"的一个典型样本——不输出文本，只输出决策概率，直接嵌入工作流。对视频生成 API 平台而言，这类模型可以用于内容审核、生成质量打分、路由决策等环节，且成本极低。Cloudflare 用 Workers AI 做分发，说明边缘计算平台正在成为模型 API 的新渠道。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Aleph Alpha 发布 Bienenelfe-Mini：11.9B MoE 模型，仅 0.65B 活跃参数，单 GPU 可跑，Apache 2.0 开源</div>
+      <div class='item-desc'>Aleph Alpha 发布英德双语 MoE 模型 Bienenelfe-Mini，总参数 11.9B，活跃参数仅 0.65B，可在单张 GPU 上运行。采用 Apache 2.0 许可，并开放每个训练阶段的 checkpoint。</div>
+      <div class="item-app">💼 问对方的产品线里有没有"够用就好"的轻量档——很多客户其实不需要旗舰模型。</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">0.65B 活跃参数意味着极低的推理成本，单 GPU 部署意味着可以边缘化、私有化。这对视频生成 API 平台的启示是：小模型正在从"能力不够"变成"够用且便宜"，未来 API 平台的产品矩阵需要覆盖从旗舰到轻量的完整光谱，而不是只卖大模型。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent 前沿</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Nvidia Research 发布 Nanolize：用 AI Agent 从零重建臃肿代码库，代码量减少 45%-59% 且功能完整</div>
+      <div class='item-desc'>Nvidia Research 推出 Nanolize 方法，用 AI Agent 重建开源项目，平均减少 45% 到 59% 的代码量，同时保留完整功能。关键设计是"防火墙"——写代码的 Agent 和设计测试的 Agent 相互隔离，防止 AI 作弊（即针对测试写代码而非真正实现功能）。代码已在 GitHub 开源。</div>
+      <div class="item-app">💼 问对方的 Agent 工作流里有没有"写代码的和测代码的不是同一个 Agent"的设计——这是目前最实用的防作弊手段。</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">这解决的是 Agent 落地中最实际的问题——如何让 Agent 的输出可信。用"对抗性隔离"替代"人工审查"，把验证成本从人转移到系统设计上。对视频生成 API 平台而言，这意味着未来可以用 Agent 自动重构和优化推理管线代码，而不需要担心 Agent 改坏东西。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">斯坦福研究：用管理学原则设计 Agent 团队，难题解决率从 35% 提升到 78%，但成本是四人团队的近 3 倍</div>
+      <div class='item-desc'>斯坦福研究者将数十年的人类管理研究应用于 AI Agent 团队设计。在早期测试中，基于组织行为学原则设计的 Agent 系统解决了一组困难数学问题中的 78%，而完全独立工作的 Agent 仅解决 35%。但该系统的运行成本接近四人 Agent 团队的 3 倍。</div>
+      <div class="item-app">💼 问对方有没有试过给 Agent 设"管理层"——还是所有 Agent 都平级调用？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是"Agent 组织架构"从直觉走向可量化设计的一个信号。78% vs 35% 的差距说明 Agent 之间的协作结构比单个 Agent 的能力更重要。但 3 倍成本也说明"多 Agent 协作"不是免费的——对视频生成平台而言，这意味着如果用 Agent 做视频生成管线编排，需要仔细权衡协作带来的质量提升是否值得成本。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ 快讯</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">200 多名密码学者联名要求 OpenAI 与 Anthropic 放开密码研究</div>
+      <div class='item-desc'>包括 AES 之父在内的 227 名顶尖密码专家联名致信，要求两家公司放宽对 AI 用于密码分析的限制，认为禁令反而帮了黑客。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.36kr.com/p/4110345211397635" target="_blank">36Kr AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI 发布 12 篇数学论文，含约 150 页的扩展黎曼猜想证明，MIT 数学家称已通过 Lean 验证</div>
+      <div class='item-desc'>OpenAI 一次性发布 12 篇数学手稿，其中扩展黎曼猜想的证明被数学家形容为"超人 AI  conjured 的迷幻梦境"，但 Lean 测试已通过。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" target="_blank">The Decoder</a> · <a href="https://www.qbitai.com/2026/12/516751.html" target="_blank">量子位</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google 可能暂停与数据标注初创公司 Mercor 的合作</div>
+      <div class='item-desc'>据报道 Google 已暂停与 Mercor 的合作，表面上与 Mercor 在华业务指控无关。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank">TechCrunch AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">LangChain 完成 3 亿美元 C 轮融资，由 CapitalG 领投</div>
+      <div class='item-desc'>LangChain 在月度通讯中披露 $300M Series C，并推出 Managed Agents 相关课程。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.langchain.com/blog/november-2026-langchain-newsletter" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google DeepMind 发布 AlphaFold Kinome：覆盖 6 个物种的 1.547 亿个激酶磷酸化预测</div>
+      <div class='item-desc'>基于 AlphaFold 3 的模型，用于预测哪种丝氨酸/苏氨酸激酶磷酸化特定蛋白质位点，数据已上线 AlphaFold Database。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">该筛选条件下没有内容。</div>
+      
+        <div class="observation">
+          <h2>💡 今日观察</h2>
+          <p>🎯 OpenRouter 一夜之间把五款主力模型的输入输出价格全部上调，而 GPT-6.3 Astra 却以原价发布——模型 API 的"分层定价时代"正式到来，聚合平台正在成为价格发现的主战场。 今天最值得注意的信号是"价格分层"的加速：OpenRouter 上五款模型同步调价，输出侧涨幅远大于输入侧，而 GPT-6.3 Astra 以原价发布并加入 24 小时持续推理——头部厂商在用"加量不加价"挤压中间层，聚合平台则在通过频繁调价重新分配利润。与此同时，Cloudflare 用 $0.24/百万 token 的决策模型和 Aleph Alpha 用单 GPU 可跑的 0.65B 活跃参数模型，共同指向一个趋势：API 市场的竞争正在从"谁的模型最强"转向"谁能在对的价位提供够用的能力"。Agent 侧，Nvidia 的 Nanolize 和斯坦福的 Agent 团队管理研究都指向同一个问题——协作结构和验证机制比单个 Agent 的能力更决定落地效果。</p>
+          <button class="speak-btn" data-label="🔊 朗读今日观察" data-stop="⏹ 停止" data-speak-lang="zh-CN" data-text="🎯 OpenRouter 一夜之间把五款主力模型的输入输出价格全部上调，而 GPT-6.3 Astra 却以原价发布——模型 API 的&quot;分层定价时代&quot;正式到来，聚合平台正在成为价格发现的主战场。 今天最值得注意的信号是&quot;价格分层&quot;的加速：OpenRouter 上五款模型同步调价，输出侧涨幅远大于输入侧，而 GPT-6.3 Astra 以原价发布并加入 24 小时持续推理——头部厂商在用&quot;加量不加价&quot;挤压中间层，聚合平台则在通过频繁调价重新分配利润。与此同时，Cloudflare 用 $0.24/百万 token 的决策模型和 Aleph Alpha 用单 GPU 可跑的 0.65B 活跃参数模型，共同指向一个趋势：API 市场的竞争正在从&quot;谁的模型最强&quot;转向&quot;谁能在对的价位提供够用的能力&quot;。Agent 侧，Nvidia 的 Nanolize 和斯坦福的 Agent 团队管理研究都指向同一个问题——协作结构和验证机制比单个 Agent 的能力更决定落地效果。">🔊 朗读今日观察</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 商业机会</h2>
+          <ul><li>视频生成 API 平台的"轻量决策层"机会：Cloudflare Clef 2 以 $0.24/百万 token 提供概率输出而非文本生成，适合嵌入内容审核、生成质量打分、路由决策等环节。视频生成平台目前普遍用大模型做审核和打分，成本高且延迟大。依据：Cloudflare Clef 2 发布（MarkTechPost）。</li><li>Agent 管线重构服务的需求窗口：Nvidia Nanolize 证明 AI Agent 可以在保证功能的前提下把代码量减少 45%-59%，且用"防火墙"设计解决了可信问题。视频生成 API 平台的推理管线往往臃肿且迭代缓慢，用 Agent 做管线重构是一个可产品化的服务方向。依据：Nvidia Nanolize 发布（The Decoder）。</li></ul>
+        </div>
+    </div></div><div data-lang-content="en">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">All</span><span class="tab" data-cat="news">News</span>
+      <span class="star-toggle">★ Top picks (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 Market Landscape</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenRouter's flagship model table sees across-the-board price adjustments: input and output prices rise in sync for five models, with only Qwen3.8-27B's output price cut</div>
+      <div class='item-desc'>OpenRouter today updated API pricing for five flagship models. deepseek-v4.1-flash input rose from 0.00000015 to 0.00000014 (a slight decrease), but output rose from 0.0000002 to 0.00000042 (more than doubled); openai/gpt-5.6-sol input rose from 0.000005 to 0.0000055, and output rose from 0.00003 to 0.000033; qwen3-vl-235b-a22b-instruct input fell from 0.00000021 to 0.0000002, and output fell from 0.0000019 to 0.00000088 (a drop of more than half); qwen3.5-397b-a17b input rose from 0.00000045 to 0.0000006, and output rose from 0.000003 to 0.0000036; qwen3.8-27b input fell from 0.00000006 to 0.00000004, and output fell from 0.00000196 to 0.00000135. Overall, price increases on the output side are significantly larger than on the input side, while vision-understanding models are actually getting cheaper.</div>
+      <div class="item-app">💼 Ask the other person what they think about "output tokens rising faster than input tokens"—is this a signal of a changing inference cost structure, or is the platform redistributing profits?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Rising output token prices mean inference cost pressure is being passed downstream, while falling vision model prices show that commoditization competition in multimodal understanding is intensifying. Price changes on aggregator platforms are a leading indicator of profit margins in API distribution channels.</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter Models API</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Anthropic's official news page updated, with new content published on December 13</div>
+      <div class='item-desc'>A snapshot of the Anthropic news page shows a newly added entry for December 13, 2026, replacing the previous day's December 12 entry. The specific content is not expanded in the summary, but given Anthropic's recent密集 activity in areas such as Agent safety and the full rollout of Claude Duet, it is worth watching whether this involves product updates or policy adjustments.</div>
+      <div class="item-app">💼 Anthropic has recently invested heavily in safety research; ask the other person what they think about "whether safety investment will become a hidden cost for API platforms."</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">Anthropic's official release cadence usually leads the industry by 1-2 weeks, and updates to its news page are often the signal source that competitors later follow. Against the backdrop of tightening Agent safety regulation, any policy or product statement could affect API platforms' compliance strategies.</span>
+        <div class="item-sources"><a href="https://www.anthropic.com/news" target="_blank">Anthropic News</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic surveys nearly 500,000 Claude users: 215,000 proactively mention AI dependence, and 62% have noticed over-reliance</div>
+      <div class='item-desc'>Anthropic surveyed 490,074 Claude and Claude Code users across 180 countries, of whom about 215,000 proactively raised the issue of AI dependence without being prompted. Among this group, 62% said they had noticed over-reliance on AI in themselves or others, with the biggest concern being "losing the ability to think independently." Users' biggest request was AI safety.</div>
+      <div class="item-app">💼 Ask whether the other person's product has ever received user feedback saying "I use it too much and want to use it less"—this could be the next retention lever.</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is one of the largest psychological surveys of AI users to date, revealing that consumer users' core anxiety about AI products is shifting from "not capable enough" to "too dependent." This has direct implications for subscription retention strategies for creative tools such as video generation—users need a "sense of control," not "full automation."</span>
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank">TechCrunch AI</a> · <a href="https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 Track Deep Dive</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">GPT-6.3 Astra released: keeps $8/$40 API pricing unchanged, adds 24-hour Persistent reasoning mode, scores 67.3% on Terminal-Bench 4.1</div>
+      <div class='item-desc'>OpenAI releases its new-generation flagship GPT-6.3 Astra, focused on coding, design, and professional work scenarios. API pricing stays at $8/$40 (input/output per million tokens), flat versus the previous generation. It adds a 24-hour persistent reasoning mode (Persistent mode) and scores 67.3% on Terminal-Bench 4.1. In addition, in a test by historian Mark Humphries, the model used Computer Use to teach itself to operate a microfilm scanner in 20 minutes, at 3.7 seconds per page and about 50 cents per reel.</div>
+      <div class="item-app">💼 Ask the other side what they think of the "24-hour Persistent mode"—is this the prototype of Agent infrastructure, or just another benchmark stunt?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">On the same day OpenRouter raised prices across the board, OpenAI released its flagship at the original price and added an ultra-long reasoning mode—effectively squeezing the pricing room of mid-tier model vendors with "more for the same price." For video generation API platforms, this means the cost baseline for upstream text/reasoning models has not worsened, but the competitive focus is shifting toward differentiated capabilities like "persistent reasoning."</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/" target="_blank">MarkTechPost</a> · <a href="https://www.qbitai.com/2026/12/516739.html" target="_blank">量子位</a> · <a href="https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Cloudflare releases Clef 2 decision model: Apache 2.0 open source, built on Qwen4 MoE backbone, $0.24 per million input tokens, returns probabilities instead of text</div>
+      <div class='item-desc'>Cloudflare releases Clef 2 on Workers AI, an Apache 2.0 open-source decision model built on a Qwen4 mixture-of-experts backbone. It can read text, JSON, and up to 32 images, and outputs a probability distribution rather than generated text, priced at $0.24 per million input tokens.</div>
+      <div class="item-app">💼 Ask whether the other side's content moderation pipeline uses a generative model or a decision model—the cost difference can be an order of magnitude.</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is a typical sample of a "non-generative model API"—it outputs no text, only decision probabilities, and plugs directly into workflows. For video generation API platforms, such models can be used for content moderation, generation quality scoring, routing decisions, and more, at extremely low cost. Cloudflare distributing it via Workers AI shows that edge computing platforms are becoming a new channel for model APIs.</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Aleph Alpha releases Bienenelfe-Mini: 11.9B MoE model with only 0.65B active parameters, runs on a single GPU, Apache 2.0 open source</div>
+      <div class='item-desc'>Aleph Alpha releases Bienenelfe-Mini, an English-German bilingual MoE model with 11.9B total parameters and only 0.65B active parameters, able to run on a single GPU. It uses the Apache 2.0 license and opens checkpoints from every training stage.</div>
+      <div class="item-app">💼 Ask whether the other side's product line has a "good enough" lightweight tier—many customers don't actually need a flagship model.</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">0.65B active parameters means extremely low inference cost, and single-GPU deployment means it can be edge-deployed and privatized. The lesson for video generation API platforms: small models are shifting from "not capable enough" to "good enough and cheap," and future API platform product matrices need to cover the full spectrum from flagship to lightweight, rather than selling only large models.</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent Frontier</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Nvidia Research releases Nanolize: using AI Agents to rebuild bloated codebases from scratch, cutting code volume by 45%-59% while keeping functionality intact</div>
+      <div class='item-desc'>Nvidia Research introduces the Nanolize method, which uses AI Agents to rebuild open-source projects, reducing code volume by an average of 45% to 59% while preserving full functionality. The key design is a "firewall"—the Agent that writes code and the Agent that designs tests are isolated from each other, preventing the AI from cheating (that is, writing code targeting the tests rather than genuinely implementing the functionality). The code is open-sourced on GitHub.</div>
+      <div class="item-app">💼 Ask whether the other party's Agent workflow has a design where "the one writing code and the one testing code are not the same Agent"—this is currently the most practical anti-cheating measure.</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">This solves the most practical problem in Agent deployment—how to make an Agent's output trustworthy. Using "adversarial isolation" instead of "human review" shifts the verification cost from people to system design. For a video generation API platform, this means that in the future Agents could automatically refactor and optimize inference pipeline code without worrying that the Agent will break things.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Stanford study: designing Agent teams with management principles raises hard-problem solve rate from 35% to 78%, but costs nearly 3x a four-person team</div>
+      <div class='item-desc'>Stanford researchers applied decades of human management research to AI Agent team design. In early tests, an Agent system designed on organizational behavior principles solved 78% of a set of difficult math problems, while Agents working fully independently solved only 35%. However, running the system costs nearly 3x that of a four-Agent team.</div>
+      <div class="item-app">💼 Ask whether the other party has tried setting up a "management layer" for Agents—or are all Agents called at the same level?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is a signal that "Agent organizational architecture" is moving from intuition toward quantifiable design. The 78% vs 35% gap shows that the collaboration structure among Agents matters more than the capability of any single Agent. But the 3x cost also shows that "multi-Agent collaboration" is not free—for a video generation platform, this means that if Agents are used for video generation pipeline orchestration, one needs to carefully weigh whether the quality gains from collaboration are worth the cost.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ Quick Hits</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Over 200 cryptographers sign joint letter urging OpenAI and Anthropic to loosen restrictions on cryptography research</div>
+      <div class='item-desc'>227 top cryptography experts, including the father of AES, signed a joint letter asking the two companies to relax restrictions on using AI for cryptanalysis, arguing that the bans actually help hackers.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.36kr.com/p/4110345211397635" target="_blank">36Kr AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI releases 12 mathematics papers, including an approximately 150-page proof of the extended Riemann Hypothesis; MIT mathematician says it has passed Lean verification</div>
+      <div class='item-desc'>OpenAI released 12 mathematical manuscripts at once, among which the proof of the extended Riemann Hypothesis was described by mathematicians as "a psychedelic dream conjured up by a superhuman AI," but the Lean test has already passed.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/" target="_blank">The Decoder</a> · <a href="https://www.qbitai.com/2026/12/516751.html" target="_blank">QbitAI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google may have paused its work with data-labeling startup Mercor</div>
+      <div class='item-desc'>Google has reportedly paused its collaboration with Mercor, ostensibly unrelated to allegations about Mercor's business in China.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/" target="_blank">TechCrunch AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">LangChain closes a $300 million Series C led by CapitalG</div>
+      <div class='item-desc'>LangChain disclosed a $300M Series C in its monthly newsletter and launched a course related to Managed Agents.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.langchain.com/blog/november-2026-langchain-newsletter" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google DeepMind releases AlphaFold Kinome: 154.7 million kinase phosphorylation predictions covering 6 species</div>
+      <div class='item-desc'>Based on AlphaFold 3, the model is used to predict which serine/threonine kinases phosphorylate specific protein sites, and the data is now available on the AlphaFold Database.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/13/google-deepmind-alphafold-kinome-kinase-signaling-predictions/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">No items match this filter.</div>
+      
+        <div class="observation">
+          <h2>💡 Today's Take</h2>
+          <p>🎯 Overnight, OpenRouter raised both input and output prices across five flagship models, while GPT-6.3 Astra launched at its original price — the "tiered pricing era" for model APIs has officially arrived, and aggregation platforms are becoming the main battleground for price discovery. The most notable signal today is the acceleration of "price tiering": five models on OpenRouter adjusted prices simultaneously, with increases on the output side far exceeding those on the input side, while GPT-6.3 Astra was released at its original price and added 24-hour continuous reasoning—leading vendors are squeezing the middle layer with "more capability at the same price," while aggregation platforms are redistributing profits through frequent price adjustments. At the same time, Cloudflare's decision model at $0.24 per million tokens and Aleph Alpha's 0.65B active-parameter model that can run on a single GPU both point to one trend: competition in the API market is shifting from "whose model is the strongest" to "who can provide sufficient capability at the right price point." On the Agent side, Nvidia's Nanolize and Stanford's research on Agent team management both point to the same issue—collaboration structures and verification mechanisms determine deployment outcomes more than the capability of any single Agent.</p>
+          <button class="speak-btn" data-label="🔊 Read aloud" data-stop="⏹ Stop" data-speak-lang="en-US" data-text="🎯 Overnight, OpenRouter raised both input and output prices across five flagship models, while GPT-6.3 Astra launched at its original price — the &quot;tiered pricing era&quot; for model APIs has officially arrived, and aggregation platforms are becoming the main battleground for price discovery. The most notable signal today is the acceleration of &quot;price tiering&quot;: five models on OpenRouter adjusted prices simultaneously, with increases on the output side far exceeding those on the input side, while GPT-6.3 Astra was released at its original price and added 24-hour continuous reasoning—leading vendors are squeezing the middle layer with &quot;more capability at the same price,&quot; while aggregation platforms are redistributing profits through frequent price adjustments. At the same time, Cloudflare's decision model at $0.24 per million tokens and Aleph Alpha's 0.65B active-parameter model that can run on a single GPU both point to one trend: competition in the API market is shifting from &quot;whose model is the strongest&quot; to &quot;who can provide sufficient capability at the right price point.&quot; On the Agent side, Nvidia's Nanolize and Stanford's research on Agent team management both point to the same issue—collaboration structures and verification mechanisms determine deployment outcomes more than the capability of any single Agent.">🔊 Read aloud</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 Opportunities</h2>
+          <ul><li>The "lightweight decision layer" opportunity for video generation API platforms: Cloudflare Clef 2 provides probabilistic outputs rather than text generation at $0.24 per million tokens, making it suitable for embedding into content moderation, generation quality scoring, routing decisions, and similar steps. Video generation platforms currently generally use large models for moderation and scoring, which is costly and high-latency. Basis: Cloudflare Clef 2 release (MarkTechPost).</li><li>A demand window for Agent pipeline refactoring services: Nvidia Nanolize proves that AI Agents can reduce code volume by 45%-59% while preserving functionality, and its "firewall" design solves the trust problem. The inference pipelines of video generation API platforms are often bloated and slow to iterate, making Agent-based pipeline refactoring a productizable service direction. Basis: Nvidia Nanolize release (The Decoder).</li></ul>
+        </div>
+    </div></div>
+      <div class="day-nav">
+        <a class="nav-btn" href="2026-12-13.html">← 2026-12-13</a>
+        <span></span>
+      </div>
+    </div>
+  
+<button id="backToTop" aria-label="回到顶部">↑</button>
+<footer class="site-footer">
+  <span data-lang-content="zh">© Andy 的 AI 早报 · 全自动采集 · DeepSeek 智能筛选 · 每日更新</span>
+  <span data-lang-content="en">© Andy's AI Daily · Auto-collected · Curated by DeepSeek · Updated daily</span>
+</footer>
+
+  <script>window.SITE_BASE="../";window.AVAILABLE_DATES=["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"];window.CURRENT_DATE="2026-12-14";window.PREV_DATE="2026-12-13";</script>
+  <script>
+(function () {
+  var BASE = window.SITE_BASE || "";
+  var DATES = window.AVAILABLE_DATES || [];
+
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // ── Date picker ──
+  var dp = document.getElementById('datePicker');
+  if (dp && DATES.length) {
+    dp.min = DATES[0];
+    dp.max = DATES[DATES.length - 1];
+    dp.value = window.CURRENT_DATE || DATES[DATES.length - 1];
+    dp.addEventListener('change', function () {
+      var v = dp.value;
+      if (DATES.indexOf(v) === -1) {
+        var earlier = DATES.filter(function (d) { return d <= v; });
+        v = earlier.length ? earlier[earlier.length - 1] : DATES[0];
+      }
+      window.location.href = BASE + 'daily/' + v + '.html';
+    });
+  }
+
+  // ── Search ──
+  var si = document.getElementById('searchInput');
+  var sr = document.getElementById('searchResults');
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetch(BASE + 'search-index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { INDEX = data; return data; });
+  }
+  if (si && sr) {
+    si.addEventListener('input', function () {
+      var q = si.value.trim().toLowerCase();
+      if (q.length < 2) { sr.classList.remove('active'); sr.innerHTML = ''; return; }
+      loadIndex().then(function (idx) {
+        var en = window.CUR_LANG === 'en';
+        function fTitle(h) { return (en && h.title_en) ? h.title_en : h.title; }
+        function fDesc(h) { return (en && h.desc_en) ? h.desc_en : h.desc; }
+        function fCat(h) { return (en && h.cat_en) ? h.cat_en : h.cat; }
+        var hits = idx.filter(function (it) {
+          return (fTitle(it) + ' ' + fDesc(it) + ' ' + it.title + ' ' + it.desc)
+            .toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 25);
+        if (!hits.length) {
+          sr.innerHTML = '<div class="sr-empty">' +
+            (en ? 'No matches' : '没有匹配结果') + '</div>';
+        } else {
+          sr.innerHTML = hits.map(function (h) {
+            return '<a class="sr-item" href="' + BASE + 'daily/' + h.date + '.html">' +
+                   '<span class="sr-date">' + h.date + ' · ' + esc(fCat(h)) + '</span>' +
+                   '<span class="sr-title">' + esc(fTitle(h)) + '</span></a>';
+          }).join('');
+        }
+        sr.classList.add('active');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box')) sr.classList.remove('active');
+    });
+  }
+
+  // ── Filters (category tabs + star toggle), scoped per digest ──
+  document.querySelectorAll('.filter-bar').forEach(function (bar) {
+    var scope = bar.closest('.digest-scope') || document;
+    var tabs = bar.querySelectorAll('.tab');
+    var starToggle = bar.querySelector('.star-toggle');
+    var curCat = 'all', starsOnly = false;
+
+    function apply() {
+      scope.querySelectorAll('.category').forEach(function (catEl) {
+        var ct = catEl.getAttribute('data-cat');
+        var catMatch = (curCat === 'all') || (ct === curCat);
+        var visible = 0;
+        catEl.querySelectorAll('.item-card').forEach(function (it) {
+          var stars = parseInt(it.getAttribute('data-stars') || '0', 10);
+          var show = catMatch && (!starsOnly || stars >= 4);
+          it.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        catEl.style.display = (catMatch && visible > 0) ? '' : 'none';
+      });
+      var anyVisible = Array.prototype.some.call(
+        scope.querySelectorAll('.category'),
+        function (c) { return c.style.display !== 'none'; }
+      );
+      var emptyMsg = scope.querySelector('.empty-filter');
+      if (emptyMsg) emptyMsg.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        curCat = t.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (starToggle) {
+      starToggle.addEventListener('click', function () {
+        starsOnly = !starsOnly;
+        starToggle.classList.toggle('active', starsOnly);
+        apply();
+      });
+    }
+  });
+
+  // ── Keyboard navigation (day pages) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && window.PREV_DATE) {
+      window.location.href = window.PREV_DATE + '.html';
+    } else if (e.key === 'ArrowRight' && window.NEXT_DATE) {
+      window.location.href = window.NEXT_DATE + '.html';
+    }
+  });
+
+  // ── Back to top ──
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function () {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    });
+    btt.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Reading progress ──
+  var pb = document.getElementById('progressBar');
+  if (pb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  }
+
+  // ── Theme toggle ──
+  var tt = document.getElementById('themeToggle');
+  function curTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function paintToggle() { if (tt) tt.textContent = curTheme() === 'light' ? '☀️' : '🌙'; }
+  paintToggle();
+  if (tt) {
+    tt.addEventListener('click', function () {
+      var next = curTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  // ── Language toggle ──
+  var PH = { zh: '搜索全部日报…', en: 'Search all digests…' };
+  function curLang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+  window.CUR_LANG = curLang();
+  var lt = document.getElementById('langToggle');
+  function applyLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    window.CUR_LANG = lang;
+    if (lt) lt.textContent = lang === 'en' ? '中' : 'EN';
+    if (si) si.setAttribute('placeholder', PH[lang]);
+  }
+  applyLang(curLang());
+  if (lt) {
+    lt.addEventListener('click', function () {
+      var next = curLang() === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
+  // ── Hot-word tags → search ──
+  document.querySelectorAll('.trend-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var term = tag.getAttribute('data-term');
+      if (si) {
+        si.value = term;
+        si.focus();
+        si.dispatchEvent(new Event('input', { bubbles: true }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Voice readout (Web Speech API) ──
+  var synth = window.speechSynthesis;
+  document.querySelectorAll('.speak-btn').forEach(function (btn) {
+    if (!synth) { btn.style.display = 'none'; return; }
+    var label = btn.getAttribute('data-label') || '🔊 朗读';
+    var stop = btn.getAttribute('data-stop') || '⏹ 停止';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) {
+        synth.cancel();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(btn.getAttribute('data-text') || '');
+      u.lang = btn.getAttribute('data-speak-lang') || 'zh-CN';
+      u.rate = 1.0;
+      u.onend = u.onerror = function () {
+        btn.classList.remove('playing');
+        btn.textContent = label;
+      };
+      btn.classList.add('playing');
+      btn.textContent = stop;
+      synth.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+
+  // ── Audio player: lock-screen / car metadata via MediaSession ──
+  document.querySelectorAll('.audio-player audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      if (!('mediaSession' in navigator)) return;
+      var date = audio.getAttribute('data-date') || '';
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Andy 的 AI 早报 · ' + date,
+          artist: 'Andy 的 AI 早报',
+          album: 'Andy 的 AI 早报',
+          artwork: [{ src: BASE + 'podcast-cover.png', sizes: '1400x1400', type: 'image/png' }]
+        });
+      } catch (e) {}
+    });
+  });
+
+  // ── Copy podcast feed URL ──
+  document.querySelectorAll('[data-copy-feed]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = el.getAttribute('data-copy-feed');
+      var done = function () {
+        var old = el.textContent;
+        el.textContent = (window.CUR_LANG === 'en' ? '✓ Copied!' : '✓ 已复制订阅链接');
+        setTimeout(function () { el.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); }
+      else { done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
