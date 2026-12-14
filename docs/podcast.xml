@@ -15,6 +15,29 @@
     <image><url>https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png</url><title>Andy 的 AI 早报</title><link>https://alicejacklead-bit.github.io/ai-daily/</link></image>
     <itunes:owner><itunes:name>Andy</itunes:name></itunes:owner>
     <item>
+      <title>Andy 的 AI 早报 · 2026-12-15 周二</title>
+      <description>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 15 号，星期二。先把今天的一句话给你：OpenAI 用 Skydive 把“语音操控整台电脑”做进了 ChatGPT 桌面端，Agent 的竞争从“能调用工具”升级成了“接管操作系统”；而 DeepSeek 反手用 MIT 协议把这个能力开源，价格一分不动。闭源厂商靠界面体验撑起来的那点优势窗口，正在被一点点压扁。
+今天这期，市场局势我们讲三件事：DeepSeek 的中周期升级、OpenRouter 上那轮几乎全表重定价、还有谷歌新 Agent 的国家名单。赛道深挖是你最关心的视频生成，OiiOii 的模型竞技场、HeyGen 开源的 hyperframes、还有即梦的桌面端。Agent 前沿讲 Skydive、OpenAI 把 Work 模式并回主对话、以及 LangChain 的持久化 Agent 实践。最后有快讯，还有今天的观察和商业机会。路上有点长，我们慢慢说。
+先说 DeepSeek。12 月 14 号，DeepSeek 发布了 V4.1-Flash-1214，这是 V4.1-Flash 系列的一次中周期升级，两个关键点：一是新增了桌面 computer use 和并行工具调用，也就是 parallel tool calls；二是权重直接以 MIT 协议开放。效果上，Terminal-Bench 4.1 这个基准从 39.2 分跳到了 61.1 分，涨幅相当猛。但第三方评测也很克制地补了一句：涨是涨了，可它跟头部闭源模型比还是有明显差距，而且这个差距略微在扩大。价格这边完全没动，OpenRouter 上架的价格是每百万 token 输入 0.15 美元、输出 0.60 美元；MiniMax 平台也同步接入了，还做了峰谷区分，UTC 周一到周五的凌晨一点到四点、早上六点到十点是峰时，峰时输入 0.3 美元、输出 1.2 美元，谷时输入低到 0.003 美元。
+这件事说明什么？开源权重、桌面操控、价格不动，这三个加在一起，等于把“Agent 能操作电脑”从闭源厂商的溢价项，变成了公共品。对做 API 分发和视频多模态应用的平台来说，上游成本结构是继续往下走的，但同质化也在加速。如果你跟做视频平台的朋友聊到这件事，可以问问他：如果 computer use 变成 MIT 协议下的免费能力，你们 Agent 产品的护城河还剩下什么？这个问题挺扎人的，但值得提前想。
+第二件事，OpenRouter 上主力模型表又来了一轮整体重定价，幅度不小。Kimi K3 的输出价从每百万 token 7.5 美元涨到 15.9 美元，翻了一倍还多，大概 2.1 倍；但输入价从 1.5 美元降到了 0.192 美元，降得也狠。kimi-k3.1-pro 输出基本稳在 8.1 美元附近，输入从 0.253 降到 0.21。DeepSeek V4 Pro 是输入降、输出微升，输入从 0.89 降到 0.762，输出从 1.507 升到 1.5625。Qwen 系列多数在涨，比如 qwen3.6-27b 输入从 0.249 涨到 0.32，只有 qwen3.8-27b 输入大幅下调到 0.035。另外 openai 的 gpt-5.6-sol 输入从 5.5 降到 5.0。
+这组数字背后其实是上游厂商真实定价策略的镜像。Kimi 输出价翻倍，说明长输出、推理型模型正在被重新定价；而 DeepSeek 和 Qwen 的小模型在打价格战。中间层平台如果不锁定合约价，毛利会被两头挤。所以这里有个谈资角度你可以直接用：聚合平台的价差正在变成套利空间，你们是直接跟上游签，还是走 OpenRouter 这类渠道？这个问题的答案，往往能看出一个团队的毛利结构到底稳不稳。
+第三件事，谷歌。新的 Gemini Agent 登陆了美国、加拿大、澳大利亚、韩国四个国家，同时 Gemini 4 Live 在全球七十多种语言铺开。这个新 Agent 的形态值得注意：它把提问、规划、后台任务合并进了一段持续对话里，接入了谷歌全家桶，而且会每天早上主动向你汇报进展。The Verge 的说法很直接，说这是在追 Meta 的 Muse，谷歌之前用 Gemini Spark 抢跑，但被锁在 AI Ultra 订阅</description>
+      <itunes:summary>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 15 号，星期二。先把今天的一句话给你：OpenAI 用 Skydive 把“语音操控整台电脑”做进了 ChatGPT 桌面端，Agent 的竞争从“能调用工具”升级成了“接管操作系统”；而 DeepSeek 反手用 MIT 协议把这个能力开源，价格一分不动。闭源厂商靠界面体验撑起来的那点优势窗口，正在被一点点压扁。
+今天这期，市场局势我们讲三件事：DeepSeek 的中周期升级、OpenRouter 上那轮几乎全表重定价、还有谷歌新 Agent 的国家名单。赛道深挖是你最关心的视频生成，OiiOii 的模型竞技场、HeyGen 开源的 hyperframes、还有即梦的桌面端。Agent 前沿讲 Skydive、OpenAI 把 Work 模式并回主对话、以及 LangChain 的持久化 Agent 实践。最后有快讯，还有今天的观察和商业机会。路上有点长，我们慢慢说。
+先说 DeepSeek。12 月 14 号，DeepSeek 发布了 V4.1-Flash-1214，这是 V4.1-Flash 系列的一次中周期升级，两个关键点：一是新增了桌面 computer use 和并行工具调用，也就是 parallel tool calls；二是权重直接以 MIT 协议开放。效果上，Terminal-Bench 4.1 这个基准从 39.2 分跳到了 61.1 分，涨幅相当猛。但第三方评测也很克制地补了一句：涨是涨了，可它跟头部闭源模型比还是有明显差距，而且这个差距略微在扩大。价格这边完全没动，OpenRouter 上架的价格是每百万 token 输入 0.15 美元、输出 0.60 美元；MiniMax 平台也同步接入了，还做了峰谷区分，UTC 周一到周五的凌晨一点到四点、早上六点到十点是峰时，峰时输入 0.3 美元、输出 1.2 美元，谷时输入低到 0.003 美元。
+这件事说明什么？开源权重、桌面操控、价格不动，这三个加在一起，等于把“Agent 能操作电脑”从闭源厂商的溢价项，变成了公共品。对做 API 分发和视频多模态应用的平台来说，上游成本结构是继续往下走的，但同质化也在加速。如果你跟做视频平台的朋友聊到这件事，可以问问他：如果 computer use 变成 MIT 协议下的免费能力，你们 Agent 产品的护城河还剩下什么？这个问题挺扎人的，但值得提前想。
+第二件事，OpenRouter 上主力模型表又来了一轮整体重定价，幅度不小。Kimi K3 的输出价从每百万 token 7.5 美元涨到 15.9 美元，翻了一倍还多，大概 2.1 倍；但输入价从 1.5 美元降到了 0.192 美元，降得也狠。kimi-k3.1-pro 输出基本稳在 8.1 美元附近，输入从 0.253 降到 0.21。DeepSeek V4 Pro 是输入降、输出微升，输入从 0.89 降到 0.762，输出从 1.507 升到 1.5625。Qwen 系列多数在涨，比如 qwen3.6-27b 输入从 0.249 涨到 0.32，只有 qwen3.8-27b 输入大幅下调到 0.035。另外 openai 的 gpt-5.6-sol 输入从 5.5 降到 5.0。
+这组数字背后其实是上游厂商真实定价策略的镜像。Kimi 输出价翻倍，说明长输出、推理型模型正在被重新定价；而 DeepSeek 和 Qwen 的小模型在打价格战。中间层平台如果不锁定合约价，毛利会被两头挤。所以这里有个谈资角度你可以直接用：聚合平台的价差正在变成套利空间，你们是直接跟上游签，还是走 OpenRouter 这类渠道？这个问题的答案，往往能看出一个团队的毛利结构到底稳不稳。
+第三件事，谷歌。新的 Gemini Agent 登陆了美国、加拿大、澳大利亚、韩国四个国家，同时 Gemini 4 Live 在全球七十多种语言铺开。这个新 Agent 的形态值得注意：它把提问、规划、后台任务合并进了一段持续对话里，接入了谷歌全家桶，而且会每天早上主动向你汇报进展。The Verge 的说法很直接，说这是在追 Meta 的 Muse，谷歌之前用 Gemini Spark 抢跑，但被锁在 AI Ultra 订阅</itunes:summary>
+      <enclosure url="https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-15.mp3" length="5372640" type="audio/mpeg"/>
+      <guid isPermaLink="true">https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-15.mp3</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0800</pubDate>
+      <itunes:duration>14:55</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:image href="https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png"/>
+    </item>
+    <item>
       <title>Andy 的 AI 早报 · 2026-12-14 周一</title>
       <description>早上好，这里是 Andy 的 AI 早报，今天是 2026 年 12 月 14 号，星期一。通勤路上，我们用十几分钟，把今天 AI 圈最值得你知道的几件事讲清楚。
 先给你今天的一句话总结：OpenRouter 一夜之间把五款主力模型的输入输出价格全部上调，而 OpenAI 的 GPT-6.3 Astra 却以原价发布。模型 API 的“分层定价时代”正式到来了，聚合平台正在成为价格发现的主战场。

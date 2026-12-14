@@ -36,6 +36,62 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-15">Andy 的 AI 早报 · 2026-12-15 周二</span>
+    <button class="cbtn" data-copy="t-2026-12-15">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-15.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-15.mp3" download="2026-12-15.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-15">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-15">Andy 的 AI 早报 · 2026-12-15 周二
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· DeepSeek-V4.1-Flash-1214 以 MIT 协议开源发布，Terminal-Bench 4.1 从 39.2 跳到 61.1，API 价格不变：12 月 14 日发布，是 V4.1-Flash 系列的中周期升级，新增桌面 computer use 与并行工具调用（parallel tool calls），MIT License 开放权重。第三方评测同时指出：benchmark 大涨，但仍明显落后头部闭源模型，且差距略有扩大；不过价格仍远低于西方竞品。同日 OpenRouter 上该模型以 `deepseek/deepseek-v4.1-flash-1214` 上架，prompt $0.15/百万 token、completion $0.60/百万 token；MiniMax 平台同步接入，并区分 DeepSeek 官方峰谷时段（UTC 周一至周五 01:00–04:00、06:00–10:00 为峰时，峰时 $0.30/$1.20，谷时输入 $0.003）。
+  来源：https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control / https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/ / https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/ / https://platform.minimax.io/docs/guides/pricing / https://openrouter.ai/api/v1/models
+· OpenRouter 主力模型表再度整体重定价：Kimi K3 输出价翻倍以上，DeepSeek V4 Pro 输入价降 14%，Qwen 与 Gemma 多数上调：`moonshotai/kimi-k3` completion 从 $7.50 涨到 $15.90/百万 token（约 2.1 倍），prompt 从 $1.50 降至 $0.192；`kimi-k3.1-pro` 输出从 $8.10 微升至 $8.10 附近、输入从 $0.253 降至 $0.21。`deepseek/deepseek-v4-pro` prompt 从 $0.89 降至 $0.762、completion 从 $1.507 升至 $1.5625。Qwen 系列多数上涨（qwen3.6-27b 输入 $0.249→$0.32），仅 qwen3.8-27b 输入大幅下调至 $0.035。`openai/gpt-5.6-sol` 输入从 $5.5 降至 $5.0。
+  来源：https://openrouter.ai/api/v1/models
+· Google 新 Gemini Agent 登陆美、加、澳、韩四国，Gemini 4 Live 全球 70+ 语言铺开：新 Agent 把提问、规划、后台任务合并进一段持续对话，接入 Google 全家桶应用，并会主动在每天早上汇报进展；Gemini 4 Live 则面向全球 70 多种语言同步上线。The Verge 直言这是在追赶 Meta 的 Muse，Google 此前用 Gemini Spark 抢跑但被锁在 AI Ultra 订阅档。
+  来源：https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/ / https://www.theverge.com/tech/1055733/google-gemini-ai-agent / https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/
+
+🎬 赛道深挖
+· OiiOii 模型竞技场正式开放，定位&quot;AI 视频模型界的大众点评&quot;：36Kr 报道，该竞技场面向 AI 视频模型做横向对比与评测，主打&quot;让 AI 视频真正进入生产&quot;。这是视频生成赛道里少见的&quot;评测/分发层&quot;产品——不自己做模型，而是做模型之间的比较与选择入口。
+  来源：https://www.36kr.com/p/4112026000279043
+· HeyGen 开源 AI 视频编辑器 hyperframes，单日 +1,923 star：写 HTML、渲染 MP4：项目定位开源 AI 视频编辑器，可剪辑自有素材，也可用 Claude Code、Codex 或免费 Studio app 创建和重制任意视频，核心工作流是&quot;写 HTML → 渲染 MP4&quot;。由数字人视频公司 HeyGen 出品。
+  来源：https://github.com/heygen-com/hyperframes
+· 即梦桌面端上线，联手英特尔、联想主打&quot;告别卡顿与无效等待&quot;：字节系 AI 创作工具即梦推出桌面客户端，与英特尔、联想合作优化本地性能，面向短剧与影像创作场景，强调更顺畅的创作工作流、把重心留给故事与画面本身。
+  来源：https://www.qbitai.com/2026/12/517024.html
+
+🤖 Agent 前沿
+· OpenAI 发布 Skydive：ChatGPT macOS 桌面端通过持续实时视频流&quot;看&quot;屏幕，用语音/键入实时操作鼠标键盘，底层是 GPT-6.1 Terra：官方称能在&quot;人类所需时间的一小部分&quot;内完成任务，用户可在其工作时随时介入引导。The Verge 称其为 ChatGPT 桌面端的重大升级；VentureBeat 称这是 OpenAI 迄今最激进的一步——把 PC 变成语音驱动的 AI 操作画布。
+  来源：https://openai.com/index/meet-skydive / https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use / https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime / https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/
+· OpenAI 取消独立&quot;Work&quot;模式，把 Agent 能力并入普通 ChatGPT 对话；ChatGPT 与 Codex 共用 token 额度：复杂任务下 ChatGPT 会自动切换到更高推理档或建议切换。纯文本的 Instant 模式仍不限量，但更高推理档消耗共享额度。
+  来源：https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/
+· LangChain 把 LangSmith Chat 重构成 persistent agent，并给 Managed Deep Agents 加上定时、每次运行重配置、Slack 反应：官方博客详述了如何处理持续进行的工作、身份、工具权限与 evals，并称这些模式可复用；Managed Deep Agents 新增能力包括 Agent 可安排后续跟进、每次运行重新配置自身、响应 Slack 消息。
+  来源：https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent / https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack
+
+⚡ 快讯
+· 亚马逊云科技推出 Greenlight，为 AI 智能体生成策略并完成形式化验证：把 Agent 策略生成与形式化验证结合，指向&quot;可证明安全&quot;的 Agent 部署。
+  来源：https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp
+· AgentJam（YC W25）Launch HN：让你的 Agent 与网页上任意 Agent 对话：做 Agent 之间的互通层，HN 37 分、21 条评论。
+  来源：https://agentjam.com
+· TRAE 上线 Agent Team，主打&quot;告别 Session 牢笼&quot;：多 Agent 协作的产品化尝试，面向开发者工作流。
+  来源：https://www.qbitai.com/2026/12/517110.html
+· ByteDance Seed3D 3.0：4K 几何 + 8K 贴图生成 3D 物体，支持五档精度、可拆分编辑部件、输出机器人仿真模型：3D 生成向可编辑、可仿真推进。
+  来源：https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/
+· ClickHouse 完成 5 亿美元 E 轮融资：数据基础设施继续吸金，AI 应用背后的存储与分析层同步扩张。
+  来源：https://clickhouse.com/blog/clickhouse-raises-500-million-series-e
+
+💡 今日观察
+🎯 OpenAI 用 Skydive 把&quot;语音操控整台电脑&quot;做进 ChatGPT 桌面端，Agent 竞争从&quot;能调用工具&quot;升级为&quot;接管操作系统&quot;，而 DeepSeek 用 MIT 协议把这个能力开源、价格不动——闭源厂商的界面优势窗口正在被压缩。 今天最清晰的信号是 Agent 的&quot;感官&quot;和&quot;手&quot;同时被补齐：Skydive 让模型持续看屏幕、用语音操作电脑，DeepSeek 则把 computer use 以 MIT 协议免费放出，LangChain 把持久 Agent 的身份、权限、定时沉淀成范式。与此同时，OpenRouter 上 Kimi K3 输出价翻倍、DeepSeek 与 Qwen 小模型继续降价，说明推理型长输出在涨价、通用能力在贬值，中间层平台的毛利取决于能否锁定上游合约。视频侧，OiiOii 做评测入口、HeyGen 把编辑器变成 HTML 渲染管线，赛道竞争正从&quot;谁的模型强&quot;转向&quot;谁定义选型和生产流程&quot;。对做视频生成 API 的平台，这意味着价值正在向&quot;可编程的生产管线 + 可信的选型入口&quot;两端迁移，单纯的模型转发会越来越薄。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-14">Andy 的 AI 早报 · 2026-12-14 周一</span>
     <button class="cbtn" data-copy="t-2026-12-14">📋 复制标题</button>
   </div>

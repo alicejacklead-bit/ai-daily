@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy 的 AI 早报 · 2026-12-15</title>
+  <meta name="description" content="AI领域2026-12-15每日简报，涵盖行业新闻、重要论文与开源项目。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+      try {
+        var lng = localStorage.getItem('lang');
+        if (!lng) lng = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lng);
+        if (lng === 'en') document.documentElement.setAttribute('lang', 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'zh'); }
+    })();
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-soft: #c9d1d9;
+  --card: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --header-bg: rgba(13,17,23,0.95);
+  --hover: #1c2230;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-soft: #3d444d;
+  --card: #f6f8fa;
+  --border: #d8dee4;
+  --border-strong: #d0d7de;
+  --header-bg: rgba(255,255,255,0.92);
+  --hover: #eaeef2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Reading progress bar ── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #58a6ff, #bc8cff);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .logo a { color: inherit; }
+.site-header .logo a:hover { text-decoration: none; }
+.site-header .logo span { color: #58a6ff; }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ── */
+.search-box { position: relative; }
+.search-box input {
+  width: 220px;
+  max-width: 50vw;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color .15s, width .15s;
+}
+.search-box input:focus { border-color: #58a6ff; width: 280px; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 150;
+}
+.search-results.active { display: block; }
+.sr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--hover); text-decoration: none; }
+.sr-date { font-size: 11px; color: var(--text-muted); }
+.sr-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+.sr-cat { font-size: 11px; color: #58a6ff; }
+.sr-empty, .sr-hint { padding: 14px; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* ── Date picker ── */
+.date-picker {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+.date-picker:focus { border-color: #58a6ff; }
+
+.site-header nav { display: flex; gap: 8px; }
+.site-header nav a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.site-header nav a:hover { background: var(--border); color: var(--text); text-decoration: none; }
+
+/* ── Theme / language toggle ── */
+.theme-toggle, .lang-toggle {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 15px;
+  height: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle { width: 34px; }
+.lang-toggle { padding: 0 12px; font-size: 13px; font-weight: 600; min-width: 42px; }
+.theme-toggle:hover, .lang-toggle:hover { border-color: #58a6ff; }
+
+/* ── Language content toggle ── */
+html[data-lang="en"] [data-lang-content="zh"] { display: none; }
+html[data-lang="zh"] [data-lang-content="en"] { display: none; }
+
+/* ── Hot words / trends ── */
+.trends {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 8px 0 8px;
+}
+.trends .trends-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 16px;
+}
+.trends .trends-head h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.trends .trends-head .sub { font-size: 12px; color: var(--text-muted); }
+.trend-tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trend-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, transform .15s, color .15s;
+  user-select: none;
+}
+.trend-tag:hover { border-color: #58a6ff; color: #58a6ff; transform: translateY(-1px); }
+.trend-tag .cnt {
+  font-size: 11px; color: #fff;
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-radius: 999px; padding: 1px 7px;
+}
+.trend-tag.s1 { font-size: 13px; }
+.trend-tag.s2 { font-size: 14px; }
+.trend-tag.s3 { font-size: 16px; font-weight: 600; }
+
+/* ── Audio player (voice broadcast) ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.25);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.audio-player .ap-label {
+  font-size: 14px; font-weight: 600; color: #58a6ff;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.audio-player .ap-sub { font-size: 12px; color: var(--text-muted); }
+.audio-player audio { flex: 1; min-width: 220px; height: 38px; }
+.audio-player .ap-text { display: flex; flex-direction: column; gap: 2px; }
+
+/* Subscribe-to-podcast button */
+.podcast-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.podcast-cta:hover { border-color: #58a6ff; transform: translateY(-1px); text-decoration: none; }
+.podcast-cta.primary {
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-color: transparent; color: #fff; font-weight: 600;
+  font-size: 14px; padding: 11px 24px;
+}
+.podcast-cta.primary:hover { border-color: transparent; filter: brightness(1.08); }
+.podcast-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.podcast-hint {
+  margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  word-break: break-all;
+}
+.podcast-hint code {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 6px; color: var(--text-soft);
+}
+.audio-badge { font-size: 13px; margin-left: 6px; }
+
+/* ── Speak (TTS) button ── */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(88,166,255,.35);
+  border-radius: 999px;
+  color: #58a6ff;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.speak-btn:hover { background: rgba(88,166,255,.1); }
+.speak-btn.playing { border-color: #f85149; color: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--text-muted); font-size: 16px; }
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 24px;
+}
+.hero .stat .num { font-size: 24px; font-weight: 700; color: var(--text); }
+.hero .stat .lbl { font-size: 12px; color: var(--text-muted); }
+
+/* ── Section heading ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 48px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Date grid (archive) ── */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.date-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color .2s, transform .2s;
+  display: block;
+  color: inherit;
+}
+.date-card:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.date-card .date-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.date-card .weekday { font-size: 12px; color: var(--text-muted); }
+.date-card .latest-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #1f6feb;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* ── Day hero ── */
+.day-hero { margin-bottom: 24px; }
+.day-hero .date-str {
+  font-size: 13px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.day-hero h1 { font-size: 28px; font-weight: 700; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-bar .tab {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .tab:hover { color: var(--text); border-color: #58a6ff; }
+.filter-bar .tab.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.filter-bar .star-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e3b341;
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .star-toggle:hover { border-color: #e3b341; }
+.filter-bar .star-toggle.active { background: rgba(227,179,65,.15); border-color: #e3b341; }
+
+/* ── Category section ── */
+.category { margin-bottom: 40px; }
+.category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.category-header h2 { font-size: 18px; font-weight: 700; }
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── Item card ── */
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.item-card:hover { border-color: var(--border-strong); }
+.item-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.item-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stars { font-size: 13px; color: #e3b341; letter-spacing: 1px; }
+.item-value {
+  font-size: 13px; color: #7ee787;
+  background: rgba(46,160,67,.1); padding: 2px 10px; border-radius: 999px;
+}
+.item-sources { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.item-sources a { color: #58a6ff; margin-left: 6px; }
+.item-sources a:first-child { margin-left: 0; }
+
+/* ── Observation box ── */
+.observation {
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.observation h2 { font-size: 16px; font-weight: 700; color: #58a6ff; margin-bottom: 12px; }
+.observation p { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+.item-app {
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
+  border-left: 3px solid #d29922; padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(210,153,34,.08); border-radius: 0 6px 6px 0;
+}
+.insight {
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 20px 24px; margin-top: 16px; background: var(--card);
+}
+.insight h2 { font-size: 16px; font-weight: 700; color: #d29922; margin-bottom: 10px; }
+.insight ul { padding-left: 20px; }
+.insight li { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin-bottom: 6px; }
+
+.empty-filter { display: none; color: var(--text-muted); font-size: 14px; text-align: center; padding: 32px; }
+
+/* ── Day nav ── */
+.day-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.nav-btn {
+  font-size: 14px; color: #58a6ff;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+  transition: background .15s;
+}
+.nav-btn:hover { background: var(--card); text-decoration: none; }
+
+/* ── Back to top ── */
+#backToTop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 120;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: translateY(-2px); }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center; padding: 24px;
+  color: #484f58; font-size: 13px; border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero h1 { font-size: 28px; }
+  .item-meta { flex-direction: column; align-items: flex-start; }
+  .item-sources { margin-left: 0; }
+  .site-header .logo { font-size: 15px; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 180px; }
+  .filter-bar .star-toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+  
+<div id="progressBar"></div>
+<header class="site-header">
+  <div class="logo"><a href="../index.html">⚡ AI <span>Daily</span> Digest</a></div>
+  <div class="header-tools">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索全部日报…" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <input id="datePicker" type="date" class="date-picker" aria-label="选择日期">
+    <button id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language">EN</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换浅色/深色">🌙</button>
+    <nav>
+      <a href="../index.html"><span data-lang-content="zh">归档</span><span data-lang-content="en">Archive</span></a>
+      <a href="https://github.com/alicejacklead-bit/ai-daily" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+  
+    <div class="container">
+      <div class="day-hero">
+        <div class="date-str"><span data-lang-content="zh">周二 · 2026-12-15</span><span data-lang-content="en">Tuesday · 2026-12-15</span></div>
+        <h1><span data-lang-content="zh">Andy 的 AI 早报</span><span data-lang-content="en">Andy's AI Daily</span></h1>
+      </div>
+      
+    <div class="audio-player">
+      <div class="ap-text">
+        <span class="ap-label">🎧 <span data-lang-content="zh">语音播报</span><span data-lang-content="en">Listen</span></span>
+        <span class="ap-sub"><span data-lang-content="zh">通勤路上用耳朵看简报</span><span data-lang-content="en">Catch the digest on your commute</span></span>
+      </div>
+      <audio controls preload="none" src="../audio/2026-12-15.mp3" data-date="2026-12-15"></audio>
+    </div>
+      <div data-lang-content="zh">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">全部</span><span class="tab" data-cat="news">新闻</span>
+      <span class="star-toggle">★ 只看重点 (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 市场局势</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">DeepSeek-V4.1-Flash-1214 以 MIT 协议开源发布，Terminal-Bench 4.1 从 39.2 跳到 61.1，API 价格不变</div>
+      <div class='item-desc'>12 月 14 日发布，是 V4.1-Flash 系列的中周期升级，新增桌面 computer use 与并行工具调用（parallel tool calls），MIT License 开放权重。第三方评测同时指出：benchmark 大涨，但仍明显落后头部闭源模型，且差距略有扩大；不过价格仍远低于西方竞品。同日 OpenRouter 上该模型以 `deepseek/deepseek-v4.1-flash-1214` 上架，prompt $0.15/百万 token、completion $0.60/百万 token；MiniMax 平台同步接入，并区分 DeepSeek 官方峰谷时段（UTC 周一至周五 01:00–04:00、06:00–10:00 为峰时，峰时 $0.30/$1.20，谷时输入 $0.003）。</div>
+      <div class="item-app">💼 可以问对方——如果 computer use 变成 MIT 协议的免费能力，你们 Agent 产品的护城河还剩下什么？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">开源权重 + 桌面操控 + 价格不动，等于把"Agent 能操作电脑"从闭源溢价项变成公共品。对做 API 分发和视频/多模态应用的平台，这意味着上游成本结构继续下移，但同质化加速。</span>
+        <div class="item-sources"><a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control" target="_blank">VentureBeat</a> · <a href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" target="_blank">MarkTechPost</a> · <a href="https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/" target="_blank">The Decoder</a> · <a href="https://platform.minimax.io/docs/guides/pricing" target="_blank">MiniMax 定价页</a> · <a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenRouter 主力模型表再度整体重定价：Kimi K3 输出价翻倍以上，DeepSeek V4 Pro 输入价降 14%，Qwen 与 Gemma 多数上调</div>
+      <div class='item-desc'>`moonshotai/kimi-k3` completion 从 $7.50 涨到 $15.90/百万 token（约 2.1 倍），prompt 从 $1.50 降至 $0.192；`kimi-k3.1-pro` 输出从 $8.10 微升至 $8.10 附近、输入从 $0.253 降至 $0.21。`deepseek/deepseek-v4-pro` prompt 从 $0.89 降至 $0.762、completion 从 $1.507 升至 $1.5625。Qwen 系列多数上涨（qwen3.6-27b 输入 $0.249→$0.32），仅 qwen3.8-27b 输入大幅下调至 $0.035。`openai/gpt-5.6-sol` 输入从 $5.5 降至 $5.0。</div>
+      <div class="item-app">💼 聚合平台的价差正在变成套利空间，你们是直接签上游还是走 OpenRouter 这类渠道？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">聚合平台的调价是上游厂商真实定价策略的镜像。Kimi 输出价翻倍说明长输出/推理型模型在重新定价，而 DeepSeek 和 Qwen 小模型在打价格战——中间层平台若不锁定合约价，毛利会被双向挤压。</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Google 新 Gemini Agent 登陆美、加、澳、韩四国，Gemini 4 Live 全球 70+ 语言铺开</div>
+      <div class='item-desc'>新 Agent 把提问、规划、后台任务合并进一段持续对话，接入 Google 全家桶应用，并会主动在每天早上汇报进展；Gemini 4 Live 则面向全球 70 多种语言同步上线。The Verge 直言这是在追赶 Meta 的 Muse，Google 此前用 Gemini Spark 抢跑但被锁在 AI Ultra 订阅档。</div>
+      <div class="item-app">💼 常驻 Agent 每天主动找你，这个交互你们敢不敢用在创作流程里？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Agent 的分发开始绑定订阅档位与国家名单，"主动汇报"这类常驻行为正在成为标配交互范式。对做创作工具的团队，这意味着用户对"Agent 在后台替我干活"的心理预期被大厂拉高了。</span>
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank">TechCrunch</a> · <a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank">The Verge</a> · <a href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 赛道深挖</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OiiOii 模型竞技场正式开放，定位"AI 视频模型界的大众点评"</div>
+      <div class='item-desc'>36Kr 报道，该竞技场面向 AI 视频模型做横向对比与评测，主打"让 AI 视频真正进入生产"。这是视频生成赛道里少见的"评测/分发层"产品——不自己做模型，而是做模型之间的比较与选择入口。</div>
+      <div class="item-app">💼 视频模型评测最大的坑是 prompt 不可复现，你们怎么保证横向对比公平？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">视频模型数量爆炸后，选型成本成了真实痛点。谁能定义"视频模型怎么比"，谁就掌握了流量入口和定价话语权——这对做 API 聚合与分发的平台是直接竞争，也是潜在合作位。</span>
+        <div class="item-sources"><a href="https://www.36kr.com/p/4112026000279043" target="_blank">36Kr AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">HeyGen 开源 AI 视频编辑器 hyperframes，单日 +1,923 star：写 HTML、渲染 MP4</div>
+      <div class='item-desc'>项目定位开源 AI 视频编辑器，可剪辑自有素材，也可用 Claude Code、Codex 或免费 Studio app 创建和重制任意视频，核心工作流是"写 HTML → 渲染 MP4"。由数字人视频公司 HeyGen 出品。</div>
+      <div class="item-app">💼 视频编辑变成 HTML 之后，专业剪辑软件还剩什么不可替代的？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">把视频编辑抽象成"代码生成 + 渲染"，意味着 Agent 可以直接产出视频而不只是素材。对视频生成 API 平台，这是新的调用场景（渲染管线）；对创作工具，这是把编辑器变成可编程层的信号。</span>
+        <div class="item-sources"><a href="https://github.com/heygen-com/hyperframes" target="_blank">GitHub Trending</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">即梦桌面端上线，联手英特尔、联想主打"告别卡顿与无效等待"</div>
+      <div class='item-desc'>字节系 AI 创作工具即梦推出桌面客户端，与英特尔、联想合作优化本地性能，面向短剧与影像创作场景，强调更顺畅的创作工作流、把重心留给故事与画面本身。</div>
+      <div class="item-app">💼 创作工具的下一波分发，是浏览器、桌面端，还是直接预装进硬件？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">C 端视频创作工具正从网页走向桌面端 + 硬件厂商预装，这是分发渠道的一次实质变化。对做海外 GTM 的平台，桌面端 + OEM 预装是绕开浏览器入口竞争的一条路，但也意味着要和硬件生态绑定。</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/517024.html" target="_blank">量子位</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent 前沿</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">OpenAI 发布 Skydive：ChatGPT macOS 桌面端通过持续实时视频流"看"屏幕，用语音/键入实时操作鼠标键盘，底层是 GPT-6.1 Terra</div>
+      <div class='item-desc'>官方称能在"人类所需时间的一小部分"内完成任务，用户可在其工作时随时介入引导。The Verge 称其为 ChatGPT 桌面端的重大升级；VentureBeat 称这是 OpenAI 迄今最激进的一步——把 PC 变成语音驱动的 AI 操作画布。</div>
+      <div class="item-app">💼 持续视频流意味着 token 消耗结构彻底变了，你们的成本模型算过这笔账吗？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Agent 的输入从"文本指令"升级为"持续视觉流 + 语音"，解决了"Agent 不知道屏幕上发生了什么"这个根本瓶颈。这会让 computer-use 类 Agent 从演示走向日常，也把延迟和实时多模态推成核心指标。</span>
+        <div class="item-sources"><a href="https://openai.com/index/meet-skydive" target="_blank">OpenAI</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" target="_blank">The Verge</a> · <a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime" target="_blank">VentureBeat</a> · <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank">TechCrunch</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenAI 取消独立"Work"模式，把 Agent 能力并入普通 ChatGPT 对话；ChatGPT 与 Codex 共用 token 额度</div>
+      <div class='item-desc'>复杂任务下 ChatGPT 会自动切换到更高推理档或建议切换。纯文本的 Instant 模式仍不限量，但更高推理档消耗共享额度。</div>
+      <div class="item-app">💼 把 Agent 藏进默认对话，用户还愿意为"更高推理档"单独付费吗？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是"Agent 不是独立产品形态，而是默认交互"的明确信号，同时用共享额度把推理成本显性化。对做 Agent 产品的团队，意味着用户对"自动升级推理"的接受度会被大厂教育出来。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangChain 把 LangSmith Chat 重构成 persistent agent，并给 Managed Deep Agents 加上定时、每次运行重配置、Slack 反应</div>
+      <div class='item-desc'>官方博客详述了如何处理持续进行的工作、身份、工具权限与 evals，并称这些模式可复用；Managed Deep Agents 新增能力包括 Agent 可安排后续跟进、每次运行重新配置自身、响应 Slack 消息。</div>
+      <div class="item-app">💼 持久 Agent 最难的不是记忆，是权限边界，你们怎么做的？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">持久化 Agent 的工程难题（身份、权限、评测、定时）正在被沉淀成可复用范式。对要进 Agent 方向的团队，这是一份现成的架构参考，而不是从零摸索。</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank">LangChain Blog</a> · <a href="https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ 快讯</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">亚马逊云科技推出 Greenlight，为 AI 智能体生成策略并完成形式化验证</div>
+      <div class='item-desc'>把 Agent 策略生成与形式化验证结合，指向"可证明安全"的 Agent 部署。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">AgentJam（YC W25）Launch HN：让你的 Agent 与网页上任意 Agent 对话</div>
+      <div class='item-desc'>做 Agent 之间的互通层，HN 37 分、21 条评论。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://agentjam.com" target="_blank">Hacker News</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">TRAE 上线 Agent Team，主打"告别 Session 牢笼"</div>
+      <div class='item-desc'>多 Agent 协作的产品化尝试，面向开发者工作流。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/517110.html" target="_blank">量子位</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">ByteDance Seed3D 3.0：4K 几何 + 8K 贴图生成 3D 物体，支持五档精度、可拆分编辑部件、输出机器人仿真模型</div>
+      <div class='item-desc'>3D 生成向可编辑、可仿真推进。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">ClickHouse 完成 5 亿美元 E 轮融资</div>
+      <div class='item-desc'>数据基础设施继续吸金，AI 应用背后的存储与分析层同步扩张。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://clickhouse.com/blog/clickhouse-raises-500-million-series-e" target="_blank">ClickHouse Blog</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">该筛选条件下没有内容。</div>
+      
+        <div class="observation">
+          <h2>💡 今日观察</h2>
+          <p>🎯 OpenAI 用 Skydive 把"语音操控整台电脑"做进 ChatGPT 桌面端，Agent 竞争从"能调用工具"升级为"接管操作系统"，而 DeepSeek 用 MIT 协议把这个能力开源、价格不动——闭源厂商的界面优势窗口正在被压缩。 今天最清晰的信号是 Agent 的"感官"和"手"同时被补齐：Skydive 让模型持续看屏幕、用语音操作电脑，DeepSeek 则把 computer use 以 MIT 协议免费放出，LangChain 把持久 Agent 的身份、权限、定时沉淀成范式。与此同时，OpenRouter 上 Kimi K3 输出价翻倍、DeepSeek 与 Qwen 小模型继续降价，说明推理型长输出在涨价、通用能力在贬值，中间层平台的毛利取决于能否锁定上游合约。视频侧，OiiOii 做评测入口、HeyGen 把编辑器变成 HTML 渲染管线，赛道竞争正从"谁的模型强"转向"谁定义选型和生产流程"。对做视频生成 API 的平台，这意味着价值正在向"可编程的生产管线 + 可信的选型入口"两端迁移，单纯的模型转发会越来越薄。</p>
+          <button class="speak-btn" data-label="🔊 朗读今日观察" data-stop="⏹ 停止" data-speak-lang="zh-CN" data-text="🎯 OpenAI 用 Skydive 把&quot;语音操控整台电脑&quot;做进 ChatGPT 桌面端，Agent 竞争从&quot;能调用工具&quot;升级为&quot;接管操作系统&quot;，而 DeepSeek 用 MIT 协议把这个能力开源、价格不动——闭源厂商的界面优势窗口正在被压缩。 今天最清晰的信号是 Agent 的&quot;感官&quot;和&quot;手&quot;同时被补齐：Skydive 让模型持续看屏幕、用语音操作电脑，DeepSeek 则把 computer use 以 MIT 协议免费放出，LangChain 把持久 Agent 的身份、权限、定时沉淀成范式。与此同时，OpenRouter 上 Kimi K3 输出价翻倍、DeepSeek 与 Qwen 小模型继续降价，说明推理型长输出在涨价、通用能力在贬值，中间层平台的毛利取决于能否锁定上游合约。视频侧，OiiOii 做评测入口、HeyGen 把编辑器变成 HTML 渲染管线，赛道竞争正从&quot;谁的模型强&quot;转向&quot;谁定义选型和生产流程&quot;。对做视频生成 API 的平台，这意味着价值正在向&quot;可编程的生产管线 + 可信的选型入口&quot;两端迁移，单纯的模型转发会越来越薄。">🔊 朗读今日观察</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 商业机会</h2>
+          <ul><li>面向海外短剧/广告工作室的"可编程视频渲染 API"：HeyGen 的 hyperframes 证明"写 HTML → 渲染 MP4"能被 Agent 直接驱动，而即梦桌面端说明创作团队要的是顺畅工作流而非单点模型。机会在于把视频生成模型封装成 Agent 可调用的渲染管线（分镜→素材→合成→输出），按成片时长计费而非按 token，依据是 hyperframes 单日 +1,923 star 的需求信号与即梦的桌面端策略。</li><li>视频模型选型与评测的数据服务：OiiOii 竞技场刚开放，说明"视频模型怎么比"尚无标准答案，而 OpenRouter 的频繁调价让选型成本进一步上升。可为海外 AI 视频创作平台提供可复现的横评数据 + 价格监控订阅，依据是 OiiOii 的上线定位与今日 OpenRouter 主力模型表的大幅重定价。</li></ul>
+        </div>
+    </div></div><div data-lang-content="en">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">All</span><span class="tab" data-cat="news">News</span>
+      <span class="star-toggle">★ Top picks (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 Market Landscape</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">DeepSeek-V4.1-Flash-1214 released as open source under the MIT license, Terminal-Bench 4.1 jumps from 39.2 to 61.1, API pricing unchanged</div>
+      <div class='item-desc'>Released on December 14, it is a mid-cycle upgrade to the V4.1-Flash series, adding desktop computer use and parallel tool calls, with open weights under the MIT License. Third-party evaluations also note: the benchmark scores rose sharply, but it still clearly trails the leading closed-source models, and the gap has widened slightly; however, its price remains far below Western competitors. On the same day, the model was listed on OpenRouter as `deepseek/deepseek-v4.1-flash-1214`, at $0.15 per million prompt tokens and $0.60 per million completion tokens; the MiniMax platform integrated it simultaneously, with separate peak and off-peak pricing for DeepSeek official hours (peak hours are UTC Monday–Friday 01:00–04:00 and 06:00–10:00, at $0.30/$1.20 during peak and $0.003 input during off-peak).</div>
+      <div class="item-app">💼 You could ask them—if computer use becomes a free capability under the MIT license, what moat is left for your Agent product?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Open weights + desktop control + unchanged pricing amounts to turning "an Agent that can operate a computer" from a closed-source premium feature into a public good. For platforms doing API distribution and video/multimodal applications, this means the upstream cost structure keeps shifting downward, but homogenization accelerates.</span>
+        <div class="item-sources"><a href="https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control" target="_blank">VentureBeat</a> · <a href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" target="_blank">MarkTechPost</a> · <a href="https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/" target="_blank">The Decoder</a> · <a href="https://platform.minimax.io/docs/guides/pricing" target="_blank">MiniMax Pricing Page</a> · <a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenRouter's main model table repriced across the board again: Kimi K3 output price more than doubles, DeepSeek V4 Pro input price drops 14%, most Qwen and Gemma models raised</div>
+      <div class='item-desc'>`moonshotai/kimi-k3` completion rose from $7.50 to $15.90 per million tokens (about 2.1x), while prompt dropped from $1.50 to $0.192; `kimi-k3.1-pro` output edged up from $8.10 to around $8.10, with input falling from $0.253 to $0.21. `deepseek/deepseek-v4-pro` prompt dropped from $0.89 to $0.762, and completion rose from $1.507 to $1.5625. Most Qwen series models went up (qwen3.6-27b input $0.249→$0.32), with only qwen3.8-27b input sharply cut to $0.035. `openai/gpt-5.6-sol` input dropped from $5.5 to $5.0.</div>
+      <div class="item-app">💼 The price spreads on aggregator platforms are turning into arbitrage opportunities—do you sign directly with upstream providers or go through channels like OpenRouter?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Price adjustments on aggregator platforms mirror upstream vendors' real pricing strategies. Kimi's output price doubling shows that long-output/reasoning models are being repriced, while DeepSeek and small Qwen models are waging a price war—if middle-layer platforms don't lock in contract prices, their gross margins will be squeezed from both sides.</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Google's new Gemini Agent launches in the US, Canada, Australia, and South Korea; Gemini 4 Live rolls out in 70+ languages globally</div>
+      <div class='item-desc'>The new Agent merges questions, planning, and background tasks into one continuous conversation, integrates with the full suite of Google apps, and proactively reports progress every morning; Gemini 4 Live launches simultaneously in more than 70 languages worldwide. The Verge says outright that this is chasing Meta's Muse; Google had previously jumped the gun with Gemini Spark but it was locked to the AI Ultra subscription tier.</div>
+      <div class="item-app">💼 A persistent Agent proactively reaches out to you every day—would you dare use this interaction in your creation workflow?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Agent distribution is starting to be tied to subscription tiers and country lists, and persistent behaviors like "proactive reporting" are becoming a standard interaction paradigm. For teams building creation tools, this means users' psychological expectations that "an Agent works in the background for me" have been raised by the big players.</span>
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" target="_blank">TechCrunch</a> · <a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" target="_blank">The Verge</a> · <a href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 Track Deep Dive</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OiiOii Model Arena officially opens, positioned as "the Dianping of AI video models"</div>
+      <div class='item-desc'>36Kr reports that the arena provides side-by-side comparison and evaluation of AI video models, with the tagline "let AI video truly enter production." This is a rare "evaluation/distribution layer" product in the video generation track—it doesn't build its own models, but instead serves as the entry point for comparing and choosing among models.</div>
+      <div class="item-app">💼 The biggest pitfall in video model evaluation is that prompts aren't reproducible—how do you ensure fair side-by-side comparisons?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">After the explosion in the number of video models, model selection cost has become a real pain point. Whoever defines "how video models are compared" controls the traffic gateway and pricing leverage—this is direct competition for platforms doing API aggregation and distribution, and also a potential partnership slot.</span>
+        <div class="item-sources"><a href="https://www.36kr.com/p/4112026000279043" target="_blank">36Kr AI</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">HeyGen open-sources AI video editor hyperframes, +1,923 stars in a single day: write HTML, render MP4</div>
+      <div class='item-desc'>The project is positioned as an open-source AI video editor that can edit your own footage, or create and remake any video with Claude Code, Codex, or the free Studio app; the core workflow is "write HTML → render MP4." It is produced by digital-human video company HeyGen.</div>
+      <div class="item-app">💼 Once video editing becomes HTML, what irreplaceable value do professional editing suites still have?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Abstracting video editing into "code generation + rendering" means Agents can directly produce videos rather than just raw material. For video generation API platforms, this is a new invocation scenario (rendering pipeline); for creation tools, it's a signal that the editor is becoming a programmable layer.</span>
+        <div class="item-sources"><a href="https://github.com/heygen-com/hyperframes" target="_blank">GitHub Trending</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Jimeng desktop client launches, teaming up with Intel and Lenovo under the banner "say goodbye to lag and wasted waiting"</div>
+      <div class='item-desc'>ByteDance's AI creation tool Jimeng has released a desktop client, optimized for local performance in partnership with Intel and Lenovo, targeting short-drama and video creation scenarios, emphasizing a smoother creation workflow and leaving the focus on the story and visuals themselves.</div>
+      <div class="item-app">💼 Is the next wave of distribution for creation tools the browser, the desktop, or direct preinstallation into hardware?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">Consumer video creation tools are moving from the web to desktop + hardware vendor preinstallation—a substantive change in distribution channels. For platforms pursuing overseas GTM, desktop + OEM preinstallation is a way to bypass competition for browser entry points, but it also means binding yourself to a hardware ecosystem.</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/517024.html" target="_blank">QbitAI</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent Frontier</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">OpenAI releases Skydive: the ChatGPT macOS desktop app "sees" the screen via a continuous real-time video stream and operates the mouse and keyboard in real time via voice/typing, powered underneath by GPT-6.1 Terra</div>
+      <div class='item-desc'>The company says it can complete tasks in "a fraction of the time a human would need," and users can step in to guide it at any time while it works. The Verge calls it a major upgrade to the ChatGPT desktop app; VentureBeat calls it OpenAI's most aggressive step yet—turning the PC into a voice-driven AI operation canvas.</div>
+      <div class="item-app">💼 A continuous video stream means the token consumption structure has completely changed—have you run the numbers on that cost model?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">The Agent's input has been upgraded from "text instructions" to "continuous visual stream + voice," solving the fundamental bottleneck of "the Agent doesn't know what's happening on screen." This will move computer-use Agents from demos into daily use, and also pushes latency and real-time multimodality to become core metrics.</span>
+        <div class="item-sources"><a href="https://openai.com/index/meet-skydive" target="_blank">OpenAI</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" target="_blank">The Verge</a> · <a href="https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime" target="_blank">VentureBeat</a> · <a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" target="_blank">TechCrunch</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">OpenAI cancels the standalone "Work" mode and folds Agent capabilities into regular ChatGPT conversations; ChatGPT and Codex share a token quota</div>
+      <div class='item-desc'>For complex tasks, ChatGPT automatically switches to a higher reasoning tier or suggests switching. The text-only Instant mode remains unlimited, but higher reasoning tiers consume the shared quota.</div>
+      <div class="item-app">💼 With the Agent hidden inside default conversations, will users still be willing to pay separately for a "higher reasoning tier"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is a clear signal that "the Agent is not a standalone product form but the default interaction," while shared quotas make inference costs explicit. For teams building Agent products, it means users' acceptance of "automatic reasoning upgrades" will be educated by the big players.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangChain rebuilds LangSmith Chat as a persistent agent and adds scheduling, per-run reconfiguration, and Slack reactions to Managed Deep Agents</div>
+      <div class='item-desc'>The official blog details how it handles ongoing work, identity, tool permissions, and evals, and says these patterns are reusable; the new capabilities of Managed Deep Agents include Agents being able to schedule follow-ups, reconfigure themselves on each run, and respond to Slack messages.</div>
+      <div class="item-app">💼 The hardest part of a persistent Agent isn't memory, it's permission boundaries—how do you handle it?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The engineering challenges of persistent Agents (identity, permissions, evals, scheduling) are being distilled into reusable paradigms. For teams heading into the Agent space, this is a ready-made architecture reference rather than something to figure out from scratch.</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent" target="_blank">LangChain Blog</a> · <a href="https://www.langchain.com/blog/managed-deep-agents-schedules-per-run-configuration-slack" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ Quick Hits</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">AWS launches Greenlight, generating policies for AI agents and completing formal verification</div>
+      <div class='item-desc'>combines agent policy generation with formal verification, pointing toward "provably safe" agent deployment.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">AgentJam (YC W25) Launch HN: let your agent talk to any agent on the web</div>
+      <div class='item-desc'>building an interop layer between agents; 37 points and 21 comments on HN.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://agentjam.com" target="_blank">Hacker News</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">TRAE launches Agent Team, pitching "goodbye to the Session cage"</div>
+      <div class='item-desc'>a productized attempt at multi-agent collaboration, aimed at developer workflows.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/517110.html" target="_blank">量子位</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">ByteDance Seed3D 3.0: 4K geometry + 8K textures to generate 3D objects, with five precision levels, editable part decomposition, and robot simulation model output</div>
+      <div class='item-desc'>3D generation advances toward editability and simulability.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">ClickHouse closes a $500M Series E</div>
+      <div class='item-desc'>data infrastructure keeps attracting capital, as the storage and analytics layer behind AI applications expands in tandem.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://clickhouse.com/blog/clickhouse-raises-500-million-series-e" target="_blank">ClickHouse Blog</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">No items match this filter.</div>
+      
+        <div class="observation">
+          <h2>💡 Today's Take</h2>
+          <p>🎯 OpenAI uses Skydive to bring "voice-controlled whole-computer operation" into the ChatGPT desktop app, escalating Agent competition from "can call tools" to "takes over the operating system," while DeepSeek open-sources this capability under the MIT license at an unchanged price—the interface advantage window for closed-source vendors is being compressed. The clearest signal today is that agents' "senses" and "hands" are being filled in at the same time: Skydive lets models continuously watch the screen and operate a computer by voice, DeepSeek releases computer use for free under the MIT license, and LangChain distills persistent agents' identity, permissions, and scheduling into a paradigm. Meanwhile, on OpenRouter, Kimi K3's output price doubles while DeepSeek and Qwen small models keep getting cheaper, showing that reasoning-style long outputs are rising in price while general capabilities are depreciating, and that the middle-layer platform's gross margin depends on whether it can lock in upstream contracts. On the video side, OiiOii builds an evaluation entry point and HeyGen turns its editor into an HTML rendering pipeline; competition in the track is shifting from "whose model is stronger" to "who defines model selection and the production process." For platforms building video generation APIs, this means value is migrating to both ends—"programmable production pipelines + trustworthy selection entry points"—and pure model forwarding will get thinner and thinner.</p>
+          <button class="speak-btn" data-label="🔊 Read aloud" data-stop="⏹ Stop" data-speak-lang="en-US" data-text="🎯 OpenAI uses Skydive to bring &quot;voice-controlled whole-computer operation&quot; into the ChatGPT desktop app, escalating Agent competition from &quot;can call tools&quot; to &quot;takes over the operating system,&quot; while DeepSeek open-sources this capability under the MIT license at an unchanged price—the interface advantage window for closed-source vendors is being compressed. The clearest signal today is that agents' &quot;senses&quot; and &quot;hands&quot; are being filled in at the same time: Skydive lets models continuously watch the screen and operate a computer by voice, DeepSeek releases computer use for free under the MIT license, and LangChain distills persistent agents' identity, permissions, and scheduling into a paradigm. Meanwhile, on OpenRouter, Kimi K3's output price doubles while DeepSeek and Qwen small models keep getting cheaper, showing that reasoning-style long outputs are rising in price while general capabilities are depreciating, and that the middle-layer platform's gross margin depends on whether it can lock in upstream contracts. On the video side, OiiOii builds an evaluation entry point and HeyGen turns its editor into an HTML rendering pipeline; competition in the track is shifting from &quot;whose model is stronger&quot; to &quot;who defines model selection and the production process.&quot; For platforms building video generation APIs, this means value is migrating to both ends—&quot;programmable production pipelines + trustworthy selection entry points&quot;—and pure model forwarding will get thinner and thinner.">🔊 Read aloud</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 Opportunities</h2>
+          <ul><li>A "programmable video rendering API" for overseas short-drama/ad studios: HeyGen's hyperframes proves that "write HTML → render MP4" can be driven directly by agents, while Jimeng's desktop client shows that creative teams want a smooth workflow rather than a single-point model. The opportunity lies in packaging video generation models into a rendering pipeline callable by agents (storyboard → assets → compositing → output), billed by finished-video duration rather than by token, based on the demand signal of hyperframes' +1,923 stars in a single day and Jimeng's desktop strategy.</li><li>Data services for video model selection and evaluation: OiiOii's arena has just opened, showing that "how to compare video models" still has no standard answer, while OpenRouter's frequent price changes push selection costs even higher. One could provide overseas AI video creation platforms with reproducible head-to-head comparison data + price monitoring subscriptions, based on OiiOii's launch positioning and today's major repricing in OpenRouter's flagship model table.</li></ul>
+        </div>
+    </div></div>
+      <div class="day-nav">
+        <a class="nav-btn" href="2026-12-14.html">← 2026-12-14</a>
+        <span></span>
+      </div>
+    </div>
+  
+<button id="backToTop" aria-label="回到顶部">↑</button>
+<footer class="site-footer">
+  <span data-lang-content="zh">© Andy 的 AI 早报 · 全自动采集 · DeepSeek 智能筛选 · 每日更新</span>
+  <span data-lang-content="en">© Andy's AI Daily · Auto-collected · Curated by DeepSeek · Updated daily</span>
+</footer>
+
+  <script>window.SITE_BASE="../";window.AVAILABLE_DATES=["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"];window.CURRENT_DATE="2026-12-15";window.PREV_DATE="2026-12-14";</script>
+  <script>
+(function () {
+  var BASE = window.SITE_BASE || "";
+  var DATES = window.AVAILABLE_DATES || [];
+
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // ── Date picker ──
+  var dp = document.getElementById('datePicker');
+  if (dp && DATES.length) {
+    dp.min = DATES[0];
+    dp.max = DATES[DATES.length - 1];
+    dp.value = window.CURRENT_DATE || DATES[DATES.length - 1];
+    dp.addEventListener('change', function () {
+      var v = dp.value;
+      if (DATES.indexOf(v) === -1) {
+        var earlier = DATES.filter(function (d) { return d <= v; });
+        v = earlier.length ? earlier[earlier.length - 1] : DATES[0];
+      }
+      window.location.href = BASE + 'daily/' + v + '.html';
+    });
+  }
+
+  // ── Search ──
+  var si = document.getElementById('searchInput');
+  var sr = document.getElementById('searchResults');
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetch(BASE + 'search-index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { INDEX = data; return data; });
+  }
+  if (si && sr) {
+    si.addEventListener('input', function () {
+      var q = si.value.trim().toLowerCase();
+      if (q.length < 2) { sr.classList.remove('active'); sr.innerHTML = ''; return; }
+      loadIndex().then(function (idx) {
+        var en = window.CUR_LANG === 'en';
+        function fTitle(h) { return (en && h.title_en) ? h.title_en : h.title; }
+        function fDesc(h) { return (en && h.desc_en) ? h.desc_en : h.desc; }
+        function fCat(h) { return (en && h.cat_en) ? h.cat_en : h.cat; }
+        var hits = idx.filter(function (it) {
+          return (fTitle(it) + ' ' + fDesc(it) + ' ' + it.title + ' ' + it.desc)
+            .toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 25);
+        if (!hits.length) {
+          sr.innerHTML = '<div class="sr-empty">' +
+            (en ? 'No matches' : '没有匹配结果') + '</div>';
+        } else {
+          sr.innerHTML = hits.map(function (h) {
+            return '<a class="sr-item" href="' + BASE + 'daily/' + h.date + '.html">' +
+                   '<span class="sr-date">' + h.date + ' · ' + esc(fCat(h)) + '</span>' +
+                   '<span class="sr-title">' + esc(fTitle(h)) + '</span></a>';
+          }).join('');
+        }
+        sr.classList.add('active');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box')) sr.classList.remove('active');
+    });
+  }
+
+  // ── Filters (category tabs + star toggle), scoped per digest ──
+  document.querySelectorAll('.filter-bar').forEach(function (bar) {
+    var scope = bar.closest('.digest-scope') || document;
+    var tabs = bar.querySelectorAll('.tab');
+    var starToggle = bar.querySelector('.star-toggle');
+    var curCat = 'all', starsOnly = false;
+
+    function apply() {
+      scope.querySelectorAll('.category').forEach(function (catEl) {
+        var ct = catEl.getAttribute('data-cat');
+        var catMatch = (curCat === 'all') || (ct === curCat);
+        var visible = 0;
+        catEl.querySelectorAll('.item-card').forEach(function (it) {
+          var stars = parseInt(it.getAttribute('data-stars') || '0', 10);
+          var show = catMatch && (!starsOnly || stars >= 4);
+          it.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        catEl.style.display = (catMatch && visible > 0) ? '' : 'none';
+      });
+      var anyVisible = Array.prototype.some.call(
+        scope.querySelectorAll('.category'),
+        function (c) { return c.style.display !== 'none'; }
+      );
+      var emptyMsg = scope.querySelector('.empty-filter');
+      if (emptyMsg) emptyMsg.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        curCat = t.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (starToggle) {
+      starToggle.addEventListener('click', function () {
+        starsOnly = !starsOnly;
+        starToggle.classList.toggle('active', starsOnly);
+        apply();
+      });
+    }
+  });
+
+  // ── Keyboard navigation (day pages) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && window.PREV_DATE) {
+      window.location.href = window.PREV_DATE + '.html';
+    } else if (e.key === 'ArrowRight' && window.NEXT_DATE) {
+      window.location.href = window.NEXT_DATE + '.html';
+    }
+  });
+
+  // ── Back to top ──
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function () {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    });
+    btt.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Reading progress ──
+  var pb = document.getElementById('progressBar');
+  if (pb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  }
+
+  // ── Theme toggle ──
+  var tt = document.getElementById('themeToggle');
+  function curTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function paintToggle() { if (tt) tt.textContent = curTheme() === 'light' ? '☀️' : '🌙'; }
+  paintToggle();
+  if (tt) {
+    tt.addEventListener('click', function () {
+      var next = curTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  // ── Language toggle ──
+  var PH = { zh: '搜索全部日报…', en: 'Search all digests…' };
+  function curLang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+  window.CUR_LANG = curLang();
+  var lt = document.getElementById('langToggle');
+  function applyLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    window.CUR_LANG = lang;
+    if (lt) lt.textContent = lang === 'en' ? '中' : 'EN';
+    if (si) si.setAttribute('placeholder', PH[lang]);
+  }
+  applyLang(curLang());
+  if (lt) {
+    lt.addEventListener('click', function () {
+      var next = curLang() === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
+  // ── Hot-word tags → search ──
+  document.querySelectorAll('.trend-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var term = tag.getAttribute('data-term');
+      if (si) {
+        si.value = term;
+        si.focus();
+        si.dispatchEvent(new Event('input', { bubbles: true }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Voice readout (Web Speech API) ──
+  var synth = window.speechSynthesis;
+  document.querySelectorAll('.speak-btn').forEach(function (btn) {
+    if (!synth) { btn.style.display = 'none'; return; }
+    var label = btn.getAttribute('data-label') || '🔊 朗读';
+    var stop = btn.getAttribute('data-stop') || '⏹ 停止';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) {
+        synth.cancel();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(btn.getAttribute('data-text') || '');
+      u.lang = btn.getAttribute('data-speak-lang') || 'zh-CN';
+      u.rate = 1.0;
+      u.onend = u.onerror = function () {
+        btn.classList.remove('playing');
+        btn.textContent = label;
+      };
+      btn.classList.add('playing');
+      btn.textContent = stop;
+      synth.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+
+  // ── Audio player: lock-screen / car metadata via MediaSession ──
+  document.querySelectorAll('.audio-player audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      if (!('mediaSession' in navigator)) return;
+      var date = audio.getAttribute('data-date') || '';
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Andy 的 AI 早报 · ' + date,
+          artist: 'Andy 的 AI 早报',
+          album: 'Andy 的 AI 早报',
+          artwork: [{ src: BASE + 'podcast-cover.png', sizes: '1400x1400', type: 'image/png' }]
+        });
+      } catch (e) {}
+    });
+  });
+
+  // ── Copy podcast feed URL ──
+  document.querySelectorAll('[data-copy-feed]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = el.getAttribute('data-copy-feed');
+      var done = function () {
+        var old = el.textContent;
+        el.textContent = (window.CUR_LANG === 'en' ? '✓ Copied!' : '✓ 已复制订阅链接');
+        setTimeout(function () { el.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); }
+      else { done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

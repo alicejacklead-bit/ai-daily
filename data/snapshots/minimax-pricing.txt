@@ -11,7 +11,8 @@ Billing Guides Payment Methods Pay-as-you-go Billing Package Usage Rules FAQ
 Pricing navigation
 Explore MiniMax model and tool pricing, choose an Audio Package, or learn about billing.
 LLM
-Recharge Now Model
+Recharge Now Official Models
+Model
 Input
 $ / M tokens
 Output
@@ -20,17 +21,28 @@ MiniMax-M4
 $0.80
 $3.10
 $0.05
+MiniMax-M4-Highspeed
+$1.60
+$6.20
+$0.10
 MiniMax-M3.1-Flash
 $0.15
 $0.60
 $0.015
-Note:
 The billing item is token count; the token-to-character ratio varies slightly depending on the usage scenario, subject to actual consumption
 Token to English word ratio (estimate): approximately 750 English words consume 1000 tokens
+Third-Party Models
+DeepSeek-Flash (Peak)
+$0.30
+$1.20
+$0.006
+DeepSeek-Flash (Off-peak)
+$0.003
+Current model version: DeepSeek-V4.1-Flash-1214
+DeepSeek-Flash follows DeepSeek’s official peak/off-peak schedule: Peak is 01:00–04:00 and 06:00–10:00 UTC Monday through Friday (excluding Chinese public holidays), and all other hours, weekends, and Chinese public holidays are Off-peak (50% off).
 Legacy Models
 Standard
 Priority*
-Model
 MiniMax-M3
 ≤ 512k input tokens
 Permanent 50% off
@@ -99,7 +111,6 @@ reference
 $0.12
 MiniMax-H3-MG
 Provider: MachGen
-$0.10
 Free
 MiniMax-H3-NC
 Provider: Nunchux AI
@@ -230,6 +241,7 @@ $60/M characters
 speech-2.6-hd / speech-02-hd
 $100/M characters
 MCP
+Recharge Now Model
 API-vlm
 $0.01 / request
 When API-vlm is called through M Plan, usage deducts from the included M Plan quota according to its pay-as-you-go price. If the included quota is exhausted and purchased Credits are available, additional usage can be automatically covered by purchased Credits.
