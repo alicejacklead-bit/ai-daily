@@ -23,12 +23,13 @@ DeepSeek-V4.1-Flash
 文档理解
 音频理解
 视频生成
-Doubao-Seedance-2.5 系列教程
+Doubao-Seedance-2.6 与 2.5 系列教程
 Doubao-Seedance-2.5 系列提示词指南
 Doubao-Seedance-2.0 系列教程
 Doubao-Seedance-2.0 系列提示词指南
 视频生成教程
 Doubao-Seedance 便利创作含肖像视频
+Doubao-Seedance-2.5 系列教程
 图片生成
 Doubao-Seedream-5.5 教程
 Seedream-5.5 OCR 支持字体
@@ -293,8 +294,8 @@ Doubao-Seed-2.0-pro 系列支持分段计费，即根据每次请求的输入及
 输入不含视频 ​
 输入包含视频 ​
 模型 ​
-Doubao-Seedance-2.5 ​
-480p、720p ​
+Doubao-Seedance-2.6 ​
+720p ​
 70.00 ​
 42.00 ​
 1080p ​
@@ -303,6 +304,11 @@ Doubao-Seedance-2.5 ​
 4K ​
 31.00 ​
 19.00 ​
+Doubao-Seedance-2.6-flash ​
+17.00 ​
+25.00 ​
+Doubao-Seedance-2.5 ​
+480p、720p ​
 Doubao-Seedance-2.5-flash ​
 Doubao-Seedance-2.0 ​
 51.00 ​
@@ -324,39 +330,44 @@ token 单价 根据 Step 1 是否包含输入视频确定 。 ​
 价格示例 ​
 基于 token 用量公式估算的视频单价，方便您直观了解不同规格的视频成本。更多价格示例请参见 火山方舟视频生成模型价格快查表 。 ​
 最低 token 用量限制说明 ​
-对于 Doubao-Seedance-2.0 系列、Doubao-Seedance-2.5 系列模型，当输入包含视频时，存在最低 token 用量限制： ​
+Doubao-Seedance-2.6 系列、Doubao-Seedance-2.5 系列和 Doubao-Seedance-2.0 系列在输入包含视频时均有最低 token 用量限制： ​
 如果估算 token 用量 ＜ 最低 token 用量，则按最低 token 用量计算视频价格。 ​
 最低 token 用量与分辨率、宽高比、视频输出时长有关，可查询 Doubao-Seedance-2.0 系列最低 token 用量表格（估算值） 、 Doubao-Seedance-2.5 系列最低 token 用量表格（估算值） 或使用 Seedance-2.0 系列价格计算器 、 Seedance-2.5 系列价格计算器 估算视频任务的最低 token 用量，准确用量以调用 API 后返回的 usage. completion_tokens 字段为准。 ​
-Doubao-Seedance-2.5 系列 ​
+Doubao-Seedance-2.6 系列 ​
 ​ 输入不含视频
 输入包含视频
 ​ 以下价格均按 16:9、输出视频时长 5 秒估算。 ​
 价格口径 ​
-480p ​
-720p ​
 视频单价 ​
 元/个 ​
-3.36 ​
 7.56 ​
 18.71 ​
 30.13 ​
 折合价格 ​
 元/秒 ​
-0.67 ​
 1.51 ​
 3.74 ​
 6.03 ​
-2.21 ​
-4.97 ​
+3.02 ​
+6.08 ​
 不支持 ​
-0.44 ​
-0.99 ​
+1.22 ​
 以下价格均按 16:9、输入视频时长 2～30 秒、输出视频时长 5 秒估算。价格下限对应输入 2～4 秒，价格上限对应输入 30 秒。 ​
 视频价格范围 ​
-3.63～14.12 ​
 8.16～31.75 ​
 20.12～78.25 ​
 33.24～129.28 ​
+3.30～12.85 ​
+6.56～25.52 ​
+Doubao-Seedance-2.5 系列 ​
+480p ​
+3.36 ​
+0.67 ​
+2.21 ​
+4.97 ​
+0.44 ​
+0.99 ​
+3.63～14.12 ​
 2.42～9.42 ​
 5.44～21.17 ​
 Doubao-Seedance-2.0 系列 ​
@@ -511,7 +522,6 @@ LoRA 精调 ​
 ​ 机型 ​
 机型 ​
 按购买时长后付费 ​
-25.00 ​
 包月预付费 ​
 16700.00 ​
 10400.00 ​

@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy 的 AI 早报 · 2026-12-19</title>
+  <meta name="description" content="AI领域2026-12-19每日简报，涵盖行业新闻、重要论文与开源项目。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+      try {
+        var lng = localStorage.getItem('lang');
+        if (!lng) lng = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lng);
+        if (lng === 'en') document.documentElement.setAttribute('lang', 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'zh'); }
+    })();
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-soft: #c9d1d9;
+  --card: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --header-bg: rgba(13,17,23,0.95);
+  --hover: #1c2230;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-soft: #3d444d;
+  --card: #f6f8fa;
+  --border: #d8dee4;
+  --border-strong: #d0d7de;
+  --header-bg: rgba(255,255,255,0.92);
+  --hover: #eaeef2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Reading progress bar ── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #58a6ff, #bc8cff);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .logo a { color: inherit; }
+.site-header .logo a:hover { text-decoration: none; }
+.site-header .logo span { color: #58a6ff; }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ── */
+.search-box { position: relative; }
+.search-box input {
+  width: 220px;
+  max-width: 50vw;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color .15s, width .15s;
+}
+.search-box input:focus { border-color: #58a6ff; width: 280px; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 150;
+}
+.search-results.active { display: block; }
+.sr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--hover); text-decoration: none; }
+.sr-date { font-size: 11px; color: var(--text-muted); }
+.sr-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+.sr-cat { font-size: 11px; color: #58a6ff; }
+.sr-empty, .sr-hint { padding: 14px; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* ── Date picker ── */
+.date-picker {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+.date-picker:focus { border-color: #58a6ff; }
+
+.site-header nav { display: flex; gap: 8px; }
+.site-header nav a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.site-header nav a:hover { background: var(--border); color: var(--text); text-decoration: none; }
+
+/* ── Theme / language toggle ── */
+.theme-toggle, .lang-toggle {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 15px;
+  height: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle { width: 34px; }
+.lang-toggle { padding: 0 12px; font-size: 13px; font-weight: 600; min-width: 42px; }
+.theme-toggle:hover, .lang-toggle:hover { border-color: #58a6ff; }
+
+/* ── Language content toggle ── */
+html[data-lang="en"] [data-lang-content="zh"] { display: none; }
+html[data-lang="zh"] [data-lang-content="en"] { display: none; }
+
+/* ── Hot words / trends ── */
+.trends {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 8px 0 8px;
+}
+.trends .trends-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 16px;
+}
+.trends .trends-head h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.trends .trends-head .sub { font-size: 12px; color: var(--text-muted); }
+.trend-tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trend-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, transform .15s, color .15s;
+  user-select: none;
+}
+.trend-tag:hover { border-color: #58a6ff; color: #58a6ff; transform: translateY(-1px); }
+.trend-tag .cnt {
+  font-size: 11px; color: #fff;
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-radius: 999px; padding: 1px 7px;
+}
+.trend-tag.s1 { font-size: 13px; }
+.trend-tag.s2 { font-size: 14px; }
+.trend-tag.s3 { font-size: 16px; font-weight: 600; }
+
+/* ── Audio player (voice broadcast) ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.25);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.audio-player .ap-label {
+  font-size: 14px; font-weight: 600; color: #58a6ff;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.audio-player .ap-sub { font-size: 12px; color: var(--text-muted); }
+.audio-player audio { flex: 1; min-width: 220px; height: 38px; }
+.audio-player .ap-text { display: flex; flex-direction: column; gap: 2px; }
+
+/* Subscribe-to-podcast button */
+.podcast-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.podcast-cta:hover { border-color: #58a6ff; transform: translateY(-1px); text-decoration: none; }
+.podcast-cta.primary {
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-color: transparent; color: #fff; font-weight: 600;
+  font-size: 14px; padding: 11px 24px;
+}
+.podcast-cta.primary:hover { border-color: transparent; filter: brightness(1.08); }
+.podcast-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.podcast-hint {
+  margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  word-break: break-all;
+}
+.podcast-hint code {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 6px; color: var(--text-soft);
+}
+.audio-badge { font-size: 13px; margin-left: 6px; }
+
+/* ── Speak (TTS) button ── */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(88,166,255,.35);
+  border-radius: 999px;
+  color: #58a6ff;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.speak-btn:hover { background: rgba(88,166,255,.1); }
+.speak-btn.playing { border-color: #f85149; color: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--text-muted); font-size: 16px; }
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 24px;
+}
+.hero .stat .num { font-size: 24px; font-weight: 700; color: var(--text); }
+.hero .stat .lbl { font-size: 12px; color: var(--text-muted); }
+
+/* ── Section heading ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 48px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Date grid (archive) ── */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.date-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color .2s, transform .2s;
+  display: block;
+  color: inherit;
+}
+.date-card:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.date-card .date-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.date-card .weekday { font-size: 12px; color: var(--text-muted); }
+.date-card .latest-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #1f6feb;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* ── Day hero ── */
+.day-hero { margin-bottom: 24px; }
+.day-hero .date-str {
+  font-size: 13px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.day-hero h1 { font-size: 28px; font-weight: 700; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-bar .tab {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .tab:hover { color: var(--text); border-color: #58a6ff; }
+.filter-bar .tab.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.filter-bar .star-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e3b341;
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .star-toggle:hover { border-color: #e3b341; }
+.filter-bar .star-toggle.active { background: rgba(227,179,65,.15); border-color: #e3b341; }
+
+/* ── Category section ── */
+.category { margin-bottom: 40px; }
+.category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.category-header h2 { font-size: 18px; font-weight: 700; }
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── Item card ── */
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.item-card:hover { border-color: var(--border-strong); }
+.item-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.item-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stars { font-size: 13px; color: #e3b341; letter-spacing: 1px; }
+.item-value {
+  font-size: 13px; color: #7ee787;
+  background: rgba(46,160,67,.1); padding: 2px 10px; border-radius: 999px;
+}
+.item-sources { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.item-sources a { color: #58a6ff; margin-left: 6px; }
+.item-sources a:first-child { margin-left: 0; }
+
+/* ── Observation box ── */
+.observation {
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.observation h2 { font-size: 16px; font-weight: 700; color: #58a6ff; margin-bottom: 12px; }
+.observation p { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+.item-app {
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
+  border-left: 3px solid #d29922; padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(210,153,34,.08); border-radius: 0 6px 6px 0;
+}
+.insight {
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 20px 24px; margin-top: 16px; background: var(--card);
+}
+.insight h2 { font-size: 16px; font-weight: 700; color: #d29922; margin-bottom: 10px; }
+.insight ul { padding-left: 20px; }
+.insight li { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin-bottom: 6px; }
+
+.empty-filter { display: none; color: var(--text-muted); font-size: 14px; text-align: center; padding: 32px; }
+
+/* ── Day nav ── */
+.day-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.nav-btn {
+  font-size: 14px; color: #58a6ff;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+  transition: background .15s;
+}
+.nav-btn:hover { background: var(--card); text-decoration: none; }
+
+/* ── Back to top ── */
+#backToTop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 120;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: translateY(-2px); }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center; padding: 24px;
+  color: #484f58; font-size: 13px; border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero h1 { font-size: 28px; }
+  .item-meta { flex-direction: column; align-items: flex-start; }
+  .item-sources { margin-left: 0; }
+  .site-header .logo { font-size: 15px; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 180px; }
+  .filter-bar .star-toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+  
+<div id="progressBar"></div>
+<header class="site-header">
+  <div class="logo"><a href="../index.html">⚡ AI <span>Daily</span> Digest</a></div>
+  <div class="header-tools">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索全部日报…" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <input id="datePicker" type="date" class="date-picker" aria-label="选择日期">
+    <button id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language">EN</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换浅色/深色">🌙</button>
+    <nav>
+      <a href="../index.html"><span data-lang-content="zh">归档</span><span data-lang-content="en">Archive</span></a>
+      <a href="https://github.com/alicejacklead-bit/ai-daily" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+  
+    <div class="container">
+      <div class="day-hero">
+        <div class="date-str"><span data-lang-content="zh">周六 · 2026-12-19</span><span data-lang-content="en">Saturday · 2026-12-19</span></div>
+        <h1><span data-lang-content="zh">Andy 的 AI 早报</span><span data-lang-content="en">Andy's AI Daily</span></h1>
+      </div>
+      
+    <div class="audio-player">
+      <div class="ap-text">
+        <span class="ap-label">🎧 <span data-lang-content="zh">语音播报</span><span data-lang-content="en">Listen</span></span>
+        <span class="ap-sub"><span data-lang-content="zh">通勤路上用耳朵看简报</span><span data-lang-content="en">Catch the digest on your commute</span></span>
+      </div>
+      <audio controls preload="none" src="../audio/2026-12-19.mp3" data-date="2026-12-19"></audio>
+    </div>
+      <div data-lang-content="zh">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">全部</span><span class="tab" data-cat="news">新闻</span>
+      <span class="star-toggle">★ 只看重点 (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 市场局势</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Google 发布 Gemini Helium，以三分之一成本对标 Claude Opus 5.5</div>
+      <div class='item-desc'>Google 推出主打速度与低价的 Gemini Helium，定价 $1.50/$7.50（每百万输入/输出 token），输出速度 251 tokens/秒；在最高推理档位上，其 Artificial Analysis 智能指数与 Claude Opus 5.5 持平，成本约为后者三分之一。OpenRouter 同步上线该模型，并给出 batch 半价档（$0.75/$3.75）。</div>
+      <div class="item-app">💼 当同档智能的价格被砍到三分之一，模型公司还靠什么留住 API 客户？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">头部闭源模型开始用"同智能、三分之一价格"打价格战，模型 API 的毛利空间被系统性压缩，聚合平台与转售商的价差套利窗口在收窄。</span>
+        <div class="item-sources"><a href="https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second" target="_blank">VentureBeat</a> · <a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/" target="_blank">The Decoder</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Google AI Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Mistral 5 Flash / Nano 发布，Flash 成为"中国以外最强开源模型"</div>
+      <div class='item-desc'>Mistral 以预览形式发布开放权重 MoE 模型 Mistral 5 Flash（422B 总参、24B 激活）与 Nano（95B 总参、6.7B 激活），支持 1M token 上下文，与 NVIDIA 联合预训练。Flash 在 Artificial Analysis 智能指数得 40 分，比自家旗舰 Large 4 高 14 分；Nano 可单卡运行。</div>
+      <div class="item-app">💼 欧洲开源模型追到 40 分，和头部闭源的差距还剩多少？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">开源权重模型的智能水位持续上移，自托管敏感工作负载的门槛下降，会分流一部分原本走闭源 API 的企业需求。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/" target="_blank">MarkTechPost</a> · <a href="https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/" target="_blank">The Decoder</a> · <a href="https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Google 将从 2027 年 1 月起禁止 AI Agent 访问其广告平台</div>
+      <div class='item-desc'>Google 宣布自 2027 年 1 月起，未经许可的 AI Agent 与自主浏览器不得访问其广告平台；使用第三方工具、云 VM 或自定义脚本操作 Ad Manager 网页界面的，必须迁移到官方 API。</div>
+      <div class="item-app">💼 当平台开始封杀浏览器 Agent，做 Agent 的公司该押 API 还是押自建浏览器？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是平台方第一次用"封禁 Agent"的方式划边界，Agent 产品依赖网页自动化的路径面临系统性风险，倒逼其转向官方 API 与授权接入。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 赛道深挖</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">火山方舟上线 Doubao-Seedance 2.6 系列，视频输入设最低 token 用量</div>
+      <div class='item-desc'>火山方舟价格页新增 Doubao-Seedance-2.6 与 2.6-flash 两个型号，并给出完整 token 阶梯价：17.00、3.02、6.08、1.22、3.30～12.85、6.56～25.52（页面按用量档位分列）。同时明确 2.6 / 2.5 / 2.0 三个系列在输入包含视频时均有最低 token 用量限制——此前该限制只适用于 2.0 与 2.5 系列。</div>
+      <div class="item-app">💼 视频输入设最低 token 消耗，是在为高并发视频理解定价，还是在给免费额度设闸？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">视频生成 API 的计费正从"按条/按秒"转向"按 token 分档"，最低用量限制意味着视频输入场景的账单下限被抬高，直接改变下游创作平台的成本模型与定价策略。</span>
+        <div class="item-sources"><a href="https://www.volcengine.com/docs/82379/1544106" target="_blank">火山方舟 模型价格</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">BytePlus ModelArk 调整 Seedance 计费条目，资源包与型号命名重构</div>
+      <div class='item-desc'>BytePlus ModelArk 价格页把"Dreamina-Seedance-2.0 与 2.5 系列"的资源包与开通/取消说明，替换为不区分版本的"Dreamina-Seedance models"；对应地，国内火山方舟侧已把型号推进到 2.6。海外平台与国内平台的型号版本出现错位。</div>
+      <div class="item-app">💼 海外平台比国内慢一个版本，是合规节奏问题还是市场优先级问题？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">海外 API 平台与国内母体在模型版本上不同步，做海外 GTM 的团队需要判断这是"海外延迟上线"还是"统一命名"的前奏，直接影响对外报价与能力宣称。</span>
+        <div class="item-sources"><a href="https://docs.byteplus.com/en/docs/ModelArk/model-service-pricing" target="_blank">BytePlus ModelArk 价格</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">MiniMax 海外定价页重排语音产品线，语音克隆 $1.5/voice</div>
+      <div class='item-desc'>MiniMax 海外平台把 ASR 与 TTS 从"API 端点"式描述重构为产品线：语音管理下 Voice Price 为 $3/voice、Preview Price 为 $30/百万字符，语音克隆（Voice Cloning）为 $1.5/voice；并明确语音在 TTS 中首次使用时计费，预览文本在创建时计费。</div>
+      <div class="item-app">💼 语音克隆降到 1.5 美元一个，多模态 API 的捆绑销售会怎么打？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">语音与视频同属多模态 API 的高频组合场景，MiniMax 把克隆单价压到 $1.5 并明确计费时点，是在用"低门槛定制音色"抢创作工具类客户的接入。</span>
+        <div class="item-sources"><a href="https://platform.minimax.io/docs/guides/pricing" target="_blank">MiniMax 定价</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent 前沿</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangChain 提出"Agent 异步化"：子 Agent 后台跑长任务，主线程保持响应</div>
+      <div class='item-desc'>LangChain 发布文章，讲 Deep Agents 中异步子 Agent 的编排方式——orchestrator 派发后台 worker 执行长任务，通过通知与审批机制回传结果，让 Agent 在等待期间仍可响应用户。</div>
+      <div class="item-app">💼 长任务 Agent 的瓶颈到底是模型能力还是编排架构？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">解决了长任务 Agent"卡住整个会话"的体验问题，是 Agent 从演示走向可用的关键工程模式，对做视频生成这类长耗时任务的平台尤其直接相关。</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangSmith Tool Gateway 公测：把 Agent 工具调用的凭证与权限收进网关</div>
+      <div class='item-desc'>LangSmith Tool Gateway 进入公开测试，统一处理每次 Agent 工具调用的凭证、身份与访问控制，支持策略、审批与链路追踪。</div>
+      <div class="item-app">💼 企业不上 Agent，卡在模型还是卡在权限治理？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Agent 调外部工具时的密钥管理与越权风险是企业落地的最大阻塞之一，网关化把"能不能调"变成可审计的策略问题。</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/langsmith-tool-gateway" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ 快讯</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI 为 ChatGPT 加入实时视频对话</div>
+      <div class='item-desc'>GPT-Live-1.2 取代 Advanced Voice Mode，可边看摄像头/共享屏幕边实时回应，新增 15 种音色，全双工视频能力同步开放 API。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/" target="_blank">TechCrunch</a> · <a href="https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Anthropic 悬赏最高 1 亿美元，请科学家验证 Claude 生成的生物学"猜想"</div>
+      <div class='item-desc'>Claude Agent 已产出数万条潜在发现，公司公开招募人类科学家做实验验证。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Perplexity 推出面向工程团队的编码 Agent</div>
+      <div class='item-desc'>以"模型无关"为卖点，直接对标 Claude Code 与 OpenAI Codex。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Nous Research 上线 Hermes 移动端</div>
+      <div class='item-desc'>支持 routines、语音对话与多 Agent 群聊，但 App Store 订阅价比网页端贵约 50%。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Scale Labs 发布 PSI Bench</div>
+      <div class='item-desc'>测试个人 Agent 处理日常任务，最强模型 GPT 6.3 Astra 在 85 项任务中仅解出约 52%，短板集中在社交感知与"先问再做"的纪律性。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">该筛选条件下没有内容。</div>
+      
+        <div class="observation">
+          <h2>💡 今日观察</h2>
+          <p>🎯 Seedance 2.6 在火山方舟上线并给出完整 token 阶梯价，视频生成 API 的竞争已从"能不能生成"转向"按 token 精细计费的工程化比拼"，这是海外平台定价必须跟进的信号。 今天最清晰的信号是"计费颗粒度"成为模型平台的核心竞争维度：Seedance 2.6 用 token 阶梯价加视频输入最低用量，Gemini Helium 用同智能三分之一价格，MiniMax 用 $1.5 的语音克隆单价，三家都在把定价从"模型档位"细化到"用量场景"。与此同时，Google 封禁 Agent 访问广告平台、LangChain 推工具网关，说明 Agent 的竞争焦点正从能力转向权限与治理。对视频生成 API 平台而言，海外市场的定价叙事必须从"每秒多少钱"升级为"分档 token 价 + 最低消费 + 并发策略"的组合，否则很难在 Gemini Helium 这类低价高智能模型面前解释溢价。</p>
+          <button class="speak-btn" data-label="🔊 朗读今日观察" data-stop="⏹ 停止" data-speak-lang="zh-CN" data-text="🎯 Seedance 2.6 在火山方舟上线并给出完整 token 阶梯价，视频生成 API 的竞争已从&quot;能不能生成&quot;转向&quot;按 token 精细计费的工程化比拼&quot;，这是海外平台定价必须跟进的信号。 今天最清晰的信号是&quot;计费颗粒度&quot;成为模型平台的核心竞争维度：Seedance 2.6 用 token 阶梯价加视频输入最低用量，Gemini Helium 用同智能三分之一价格，MiniMax 用 $1.5 的语音克隆单价，三家都在把定价从&quot;模型档位&quot;细化到&quot;用量场景&quot;。与此同时，Google 封禁 Agent 访问广告平台、LangChain 推工具网关，说明 Agent 的竞争焦点正从能力转向权限与治理。对视频生成 API 平台而言，海外市场的定价叙事必须从&quot;每秒多少钱&quot;升级为&quot;分档 token 价 + 最低消费 + 并发策略&quot;的组合，否则很难在 Gemini Helium 这类低价高智能模型面前解释溢价。">🔊 朗读今日观察</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 商业机会</h2>
+          <ul><li>面向视频创作 SaaS 的"成本可观测"中间层：Seedance 2.6 对视频输入设最低 token 用量、按档位计价，创作平台很难预估单条视频的真实成本；可做一层按调用预演成本、按项目归集的计费代理，依据是火山方舟今日的 token 阶梯价与最低用量限制。</li><li>Agent 工具权限网关的第三方托管：LangSmith Tool Gateway 刚进公测且绑定 LangSmith 生态，而 Google 已开始封禁未授权 Agent 访问平台；可面向使用多模型 API 的视频/内容团队提供独立的凭证与审批网关，依据是今日 Google 广告平台封禁政策与 LangChain 网关公测两条新闻。</li></ul>
+        </div>
+    </div></div><div data-lang-content="en">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">All</span><span class="tab" data-cat="news">News</span>
+      <span class="star-toggle">★ Top picks (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 Market Landscape</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Google releases Gemini Helium, taking on Claude Opus 5.5 at one-third the cost</div>
+      <div class='item-desc'>Google launches Gemini Helium, focused on speed and low price, priced at $1.50/$7.50 (per million input/output tokens), with an output speed of 251 tokens/sec; at its highest reasoning tier, its Artificial Analysis Intelligence Index matches Claude Opus 5.5, at about one-third the cost. OpenRouter has simultaneously put the model online and offers a half-price batch tier ($0.75/$3.75).</div>
+      <div class="item-app">💼 When the price for the same tier of intelligence is cut to one-third, what else can model companies rely on to retain API customers?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Leading closed-source models are starting a price war built on "same intelligence, one-third the price," systematically compressing the gross margin space of model APIs, while the price-gap arbitrage window for aggregator platforms and resellers is narrowing.</span>
+        <div class="item-sources"><a href="https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second" target="_blank">VentureBeat</a> · <a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/" target="_blank">The Decoder</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Google AI Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Mistral 5 Flash / Nano released, with Flash becoming the "strongest open-source model outside China"</div>
+      <div class='item-desc'>Mistral releases, in preview form, the open-weight MoE models Mistral 5 Flash (422B total parameters, 24B active) and Nano (95B total parameters, 6.7B active), supporting a 1M token context and pretrained jointly with NVIDIA. Flash scores 40 on the Artificial Analysis Intelligence Index, 14 points higher than its own flagship Large 4; Nano can run on a single GPU.</div>
+      <div class="item-app">💼 With European open-source models reaching a score of 40, how much of a gap remains versus the leading closed-source models?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The intelligence level of open-weight models keeps rising, lowering the barrier for self-hosting sensitive workloads and diverting some enterprise demand that would otherwise go to closed-source APIs.</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/" target="_blank">MarkTechPost</a> · <a href="https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/" target="_blank">The Decoder</a> · <a href="https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Google will ban AI Agents from accessing its ad platforms starting January 2027</div>
+      <div class='item-desc'>Google announces that starting January 2027, unauthorized AI Agents and autonomous browsers may not access its ad platforms; those using third-party tools, cloud VMs, or custom scripts to operate the Ad Manager web interface must migrate to the official API.</div>
+      <div class="item-app">💼 When platforms start banning browser Agents, should Agent companies bet on APIs or on building their own browsers?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is the first time a platform has drawn boundaries by "banning Agents," putting Agent products that rely on web automation at systemic risk and forcing them toward official APIs and authorized access.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 Track Deep Dive</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Volcano Ark launches the Doubao-Seedance 2.6 series, sets a minimum token usage for video input</div>
+      <div class='item-desc'>The Volcano Ark pricing page adds two new models, Doubao-Seedance-2.6 and 2.6-flash, and provides the full token tiered pricing: 17.00, 3.02, 6.08, 1.22, 3.30–12.85, 6.56–25.52 (the page lists them by usage tier). It also clarifies that all three series—2.6, 2.5, and 2.0—have a minimum token usage requirement when the input contains video; previously this restriction applied only to the 2.0 and 2.5 series.</div>
+      <div class="item-app">💼 Is setting a minimum token consumption for video input about pricing high-concurrency video understanding, or about putting a gate on free quota?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Billing for video generation APIs is shifting from "per clip/per second" to "tiered by token," and a minimum usage requirement means the billing floor for video-input scenarios is being raised—directly changing the cost models and pricing strategies of downstream creation platforms.</span>
+        <div class="item-sources"><a href="https://www.volcengine.com/docs/82379/1544106" target="_blank">Volcano Ark Model Pricing</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">BytePlus ModelArk adjusts Seedance billing items, restructuring resource packs and model naming</div>
+      <div class='item-desc'>The BytePlus ModelArk pricing page replaces the resource packs and activation/cancellation notes for "Dreamina-Seedance-2.0 and 2.5 series" with a version-agnostic "Dreamina-Seedance models"; correspondingly, on the domestic Volcano Ark side, the model has already advanced to 2.6. Model versions on the overseas platform and the domestic platform are now out of sync.</div>
+      <div class="item-app">💼 Is the overseas platform being one version behind domestic a compliance-cadence issue or a market-priority issue?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The overseas API platform and its domestic parent are not synchronized on model versions, so teams doing overseas GTM need to judge whether this is "delayed overseas launch" or a prelude to "unified naming"—directly affecting external quotes and capability claims.</span>
+        <div class="item-sources"><a href="https://docs.byteplus.com/en/docs/ModelArk/model-service-pricing" target="_blank">BytePlus ModelArk Pricing</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">MiniMax overseas pricing page reorganizes its voice product line, voice cloning at $1.5/voice</div>
+      <div class='item-desc'>The MiniMax overseas platform restructures ASR and TTS from "API endpoint"-style descriptions into product lines: under voice management, Voice Price is $3/voice, Preview Price is $30 per million characters, and Voice Cloning is $1.5/voice; it also clarifies that voice is billed on first use in TTS, and preview text is billed at creation.</div>
+      <div class="item-app">💼 With voice cloning down to $1.5 apiece, how will bundling plays in multimodal APIs unfold?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">Voice and video are both high-frequency combined scenarios for multimodal APIs, and by pushing the cloning unit price down to $1.5 and clarifying billing timing, MiniMax is using "low-barrier custom voice" to win over creation-tool customers.</span>
+        <div class="item-sources"><a href="https://platform.minimax.io/docs/guides/pricing" target="_blank">MiniMax Pricing</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent Frontier</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangChain proposes "Agent asynchronization": sub-agents run long tasks in the background while the main thread stays responsive</div>
+      <div class='item-desc'>LangChain published an article explaining how asynchronous sub-agents are orchestrated in Deep Agents—the orchestrator dispatches background workers to execute long tasks and returns results through notification and approval mechanisms, so the Agent can still respond to users while waiting.</div>
+      <div class="item-app">💼 Is the bottleneck for long-task Agents model capability or orchestration architecture?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">It solves the experience problem of long-task Agents "blocking the entire session," and is a key engineering pattern for Agents moving from demos to usability—especially directly relevant to platforms doing long-running tasks such as video generation.</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">LangSmith Tool Gateway public beta: bringing credentials and permissions for Agent tool calls into a gateway</div>
+      <div class='item-desc'>LangSmith Tool Gateway enters public beta, uniformly handling credentials, identity, and access control for each Agent tool call, with support for policies, approvals, and tracing.</div>
+      <div class="item-app">💼 When enterprises don't adopt Agents, are they blocked by models or by permission governance?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">Key management and privilege-escalation risks when Agents call external tools are among the biggest blockers to enterprise adoption; gatewaying turns "whether it can call" into an auditable policy question.</span>
+        <div class="item-sources"><a href="https://www.langchain.com/blog/langsmith-tool-gateway" target="_blank">LangChain Blog</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ Quick Hits</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI adds live video chat to ChatGPT</div>
+      <div class='item-desc'>GPT-Live-1.2 replaces Advanced Voice Mode, enabling real-time responses while viewing the camera or shared screen; 15 new voices are added, and full-duplex video capabilities are also opened up via API.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/" target="_blank">TechCrunch</a> · <a href="https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Anthropic offers up to $100 million for scientists to verify biology "conjectures" generated by Claude</div>
+      <div class='item-desc'>Claude Agent has produced tens of thousands of potential findings, and the company is publicly recruiting human scientists to conduct experimental verification.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Perplexity launches a coding Agent for engineering teams</div>
+      <div class='item-desc'>It touts "model-agnostic" as its selling point and directly targets Claude Code and OpenAI Codex.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Nous Research launches Hermes mobile</div>
+      <div class='item-desc'>It supports routines, voice conversations, and multi-Agent group chats, but App Store subscriptions cost about 50% more than on the web.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Scale Labs releases PSI Bench</div>
+      <div class='item-desc'>It tests personal Agents on everyday tasks; the strongest model, GPT 6.3 Astra, solved only about 52% of 85 tasks, with weaknesses concentrated in social awareness and the discipline of "ask before acting."</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">No items match this filter.</div>
+      
+        <div class="observation">
+          <h2>💡 Today's Take</h2>
+          <p>🎯 Seedance 2.6 has launched on Volcano Ark with a complete token tiered pricing structure, and competition in video generation APIs has shifted from "can it generate" to "an engineering contest over fine-grained per-token billing"—a signal that overseas platforms' pricing must follow suit. The clearest signal today is that "billing granularity" has become a core competitive dimension for model platforms: Seedance 2.6 uses tiered token pricing plus minimum usage for video input, Gemini Helium uses one-third the price for the same intelligence, and MiniMax uses a $1.5 unit price for voice cloning—all three are refining pricing from "model tiers" to "usage scenarios." At the same time, Google's ban on Agent access to its ads platform and LangChain's launch of a tool gateway show that the competitive focus for Agents is shifting from capability to permissions and governance. For video generation API platforms, the pricing narrative in overseas markets must upgrade from "how much per second" to a combination of "tiered token pricing + minimum spend + concurrency strategy"; otherwise, it will be hard to justify a premium in front of low-cost, high-intelligence models like Gemini Helium.</p>
+          <button class="speak-btn" data-label="🔊 Read aloud" data-stop="⏹ Stop" data-speak-lang="en-US" data-text="🎯 Seedance 2.6 has launched on Volcano Ark with a complete token tiered pricing structure, and competition in video generation APIs has shifted from &quot;can it generate&quot; to &quot;an engineering contest over fine-grained per-token billing&quot;—a signal that overseas platforms' pricing must follow suit. The clearest signal today is that &quot;billing granularity&quot; has become a core competitive dimension for model platforms: Seedance 2.6 uses tiered token pricing plus minimum usage for video input, Gemini Helium uses one-third the price for the same intelligence, and MiniMax uses a $1.5 unit price for voice cloning—all three are refining pricing from &quot;model tiers&quot; to &quot;usage scenarios.&quot; At the same time, Google's ban on Agent access to its ads platform and LangChain's launch of a tool gateway show that the competitive focus for Agents is shifting from capability to permissions and governance. For video generation API platforms, the pricing narrative in overseas markets must upgrade from &quot;how much per second&quot; to a combination of &quot;tiered token pricing + minimum spend + concurrency strategy&quot;; otherwise, it will be hard to justify a premium in front of low-cost, high-intelligence models like Gemini Helium.">🔊 Read aloud</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 Opportunities</h2>
+          <ul><li>A "cost observability" middleware layer for video creation SaaS: Seedance 2.6 sets a minimum token usage for video input and prices by tier, making it hard for creation platforms to estimate the true cost of a single video; a billing proxy layer could be built to preview costs per call and aggregate them by project, based on Volcano Ark's tiered token pricing and minimum usage limits today.</li><li>Third-party hosting for an Agent tool permission gateway: LangSmith Tool Gateway has just entered public beta and is tied to the LangSmith ecosystem, while Google has begun blocking unauthorized Agent access to its platform; an independent credential and approval gateway could be offered to video/content teams using multi-model APIs, based on today's two news items: Google's ads platform ban policy and LangChain's gateway public beta.</li></ul>
+        </div>
+    </div></div>
+      <div class="day-nav">
+        <a class="nav-btn" href="2026-12-18.html">← 2026-12-18</a>
+        <span></span>
+      </div>
+    </div>
+  
+<button id="backToTop" aria-label="回到顶部">↑</button>
+<footer class="site-footer">
+  <span data-lang-content="zh">© Andy 的 AI 早报 · 全自动采集 · DeepSeek 智能筛选 · 每日更新</span>
+  <span data-lang-content="en">© Andy's AI Daily · Auto-collected · Curated by DeepSeek · Updated daily</span>
+</footer>
+
+  <script>window.SITE_BASE="../";window.AVAILABLE_DATES=["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"];window.CURRENT_DATE="2026-12-19";window.PREV_DATE="2026-12-18";</script>
+  <script>
+(function () {
+  var BASE = window.SITE_BASE || "";
+  var DATES = window.AVAILABLE_DATES || [];
+
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // ── Date picker ──
+  var dp = document.getElementById('datePicker');
+  if (dp && DATES.length) {
+    dp.min = DATES[0];
+    dp.max = DATES[DATES.length - 1];
+    dp.value = window.CURRENT_DATE || DATES[DATES.length - 1];
+    dp.addEventListener('change', function () {
+      var v = dp.value;
+      if (DATES.indexOf(v) === -1) {
+        var earlier = DATES.filter(function (d) { return d <= v; });
+        v = earlier.length ? earlier[earlier.length - 1] : DATES[0];
+      }
+      window.location.href = BASE + 'daily/' + v + '.html';
+    });
+  }
+
+  // ── Search ──
+  var si = document.getElementById('searchInput');
+  var sr = document.getElementById('searchResults');
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetch(BASE + 'search-index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { INDEX = data; return data; });
+  }
+  if (si && sr) {
+    si.addEventListener('input', function () {
+      var q = si.value.trim().toLowerCase();
+      if (q.length < 2) { sr.classList.remove('active'); sr.innerHTML = ''; return; }
+      loadIndex().then(function (idx) {
+        var en = window.CUR_LANG === 'en';
+        function fTitle(h) { return (en && h.title_en) ? h.title_en : h.title; }
+        function fDesc(h) { return (en && h.desc_en) ? h.desc_en : h.desc; }
+        function fCat(h) { return (en && h.cat_en) ? h.cat_en : h.cat; }
+        var hits = idx.filter(function (it) {
+          return (fTitle(it) + ' ' + fDesc(it) + ' ' + it.title + ' ' + it.desc)
+            .toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 25);
+        if (!hits.length) {
+          sr.innerHTML = '<div class="sr-empty">' +
+            (en ? 'No matches' : '没有匹配结果') + '</div>';
+        } else {
+          sr.innerHTML = hits.map(function (h) {
+            return '<a class="sr-item" href="' + BASE + 'daily/' + h.date + '.html">' +
+                   '<span class="sr-date">' + h.date + ' · ' + esc(fCat(h)) + '</span>' +
+                   '<span class="sr-title">' + esc(fTitle(h)) + '</span></a>';
+          }).join('');
+        }
+        sr.classList.add('active');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box')) sr.classList.remove('active');
+    });
+  }
+
+  // ── Filters (category tabs + star toggle), scoped per digest ──
+  document.querySelectorAll('.filter-bar').forEach(function (bar) {
+    var scope = bar.closest('.digest-scope') || document;
+    var tabs = bar.querySelectorAll('.tab');
+    var starToggle = bar.querySelector('.star-toggle');
+    var curCat = 'all', starsOnly = false;
+
+    function apply() {
+      scope.querySelectorAll('.category').forEach(function (catEl) {
+        var ct = catEl.getAttribute('data-cat');
+        var catMatch = (curCat === 'all') || (ct === curCat);
+        var visible = 0;
+        catEl.querySelectorAll('.item-card').forEach(function (it) {
+          var stars = parseInt(it.getAttribute('data-stars') || '0', 10);
+          var show = catMatch && (!starsOnly || stars >= 4);
+          it.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        catEl.style.display = (catMatch && visible > 0) ? '' : 'none';
+      });
+      var anyVisible = Array.prototype.some.call(
+        scope.querySelectorAll('.category'),
+        function (c) { return c.style.display !== 'none'; }
+      );
+      var emptyMsg = scope.querySelector('.empty-filter');
+      if (emptyMsg) emptyMsg.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        curCat = t.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (starToggle) {
+      starToggle.addEventListener('click', function () {
+        starsOnly = !starsOnly;
+        starToggle.classList.toggle('active', starsOnly);
+        apply();
+      });
+    }
+  });
+
+  // ── Keyboard navigation (day pages) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && window.PREV_DATE) {
+      window.location.href = window.PREV_DATE + '.html';
+    } else if (e.key === 'ArrowRight' && window.NEXT_DATE) {
+      window.location.href = window.NEXT_DATE + '.html';
+    }
+  });
+
+  // ── Back to top ──
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function () {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    });
+    btt.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Reading progress ──
+  var pb = document.getElementById('progressBar');
+  if (pb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  }
+
+  // ── Theme toggle ──
+  var tt = document.getElementById('themeToggle');
+  function curTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function paintToggle() { if (tt) tt.textContent = curTheme() === 'light' ? '☀️' : '🌙'; }
+  paintToggle();
+  if (tt) {
+    tt.addEventListener('click', function () {
+      var next = curTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  // ── Language toggle ──
+  var PH = { zh: '搜索全部日报…', en: 'Search all digests…' };
+  function curLang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+  window.CUR_LANG = curLang();
+  var lt = document.getElementById('langToggle');
+  function applyLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    window.CUR_LANG = lang;
+    if (lt) lt.textContent = lang === 'en' ? '中' : 'EN';
+    if (si) si.setAttribute('placeholder', PH[lang]);
+  }
+  applyLang(curLang());
+  if (lt) {
+    lt.addEventListener('click', function () {
+      var next = curLang() === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
+  // ── Hot-word tags → search ──
+  document.querySelectorAll('.trend-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var term = tag.getAttribute('data-term');
+      if (si) {
+        si.value = term;
+        si.focus();
+        si.dispatchEvent(new Event('input', { bubbles: true }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Voice readout (Web Speech API) ──
+  var synth = window.speechSynthesis;
+  document.querySelectorAll('.speak-btn').forEach(function (btn) {
+    if (!synth) { btn.style.display = 'none'; return; }
+    var label = btn.getAttribute('data-label') || '🔊 朗读';
+    var stop = btn.getAttribute('data-stop') || '⏹ 停止';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) {
+        synth.cancel();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(btn.getAttribute('data-text') || '');
+      u.lang = btn.getAttribute('data-speak-lang') || 'zh-CN';
+      u.rate = 1.0;
+      u.onend = u.onerror = function () {
+        btn.classList.remove('playing');
+        btn.textContent = label;
+      };
+      btn.classList.add('playing');
+      btn.textContent = stop;
+      synth.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+
+  // ── Audio player: lock-screen / car metadata via MediaSession ──
+  document.querySelectorAll('.audio-player audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      if (!('mediaSession' in navigator)) return;
+      var date = audio.getAttribute('data-date') || '';
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Andy 的 AI 早报 · ' + date,
+          artist: 'Andy 的 AI 早报',
+          album: 'Andy 的 AI 早报',
+          artwork: [{ src: BASE + 'podcast-cover.png', sizes: '1400x1400', type: 'image/png' }]
+        });
+      } catch (e) {}
+    });
+  });
+
+  // ── Copy podcast feed URL ──
+  document.querySelectorAll('[data-copy-feed]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = el.getAttribute('data-copy-feed');
+      var done = function () {
+        var old = el.textContent;
+        el.textContent = (window.CUR_LANG === 'en' ? '✓ Copied!' : '✓ 已复制订阅链接');
+        setTimeout(function () { el.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); }
+      else { done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

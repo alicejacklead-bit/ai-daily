@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-19">Andy 的 AI 早报 · 2026-12-19 周六</span>
+    <button class="cbtn" data-copy="t-2026-12-19">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-19.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-19.mp3" download="2026-12-19.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-19">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-19">Andy 的 AI 早报 · 2026-12-19 周六
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· Google 发布 Gemini Helium，以三分之一成本对标 Claude Opus 5.5：Google 推出主打速度与低价的 Gemini Helium，定价 $1.50/$7.50（每百万输入/输出 token），输出速度 251 tokens/秒；在最高推理档位上，其 Artificial Analysis 智能指数与 Claude Opus 5.5 持平，成本约为后者三分之一。OpenRouter 同步上线该模型，并给出 batch 半价档（$0.75/$3.75）。
+  来源：https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second / https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/ / https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+· Mistral 5 Flash / Nano 发布，Flash 成为&quot;中国以外最强开源模型&quot;：Mistral 以预览形式发布开放权重 MoE 模型 Mistral 5 Flash（422B 总参、24B 激活）与 Nano（95B 总参、6.7B 激活），支持 1M token 上下文，与 NVIDIA 联合预训练。Flash 在 Artificial Analysis 智能指数得 40 分，比自家旗舰 Large 4 高 14 分；Nano 可单卡运行。
+  来源：https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/ / https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/ / https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu
+· Google 将从 2027 年 1 月起禁止 AI Agent 访问其广告平台：Google 宣布自 2027 年 1 月起，未经许可的 AI Agent 与自主浏览器不得访问其广告平台；使用第三方工具、云 VM 或自定义脚本操作 Ad Manager 网页界面的，必须迁移到官方 API。
+  来源：https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/
+
+🎬 赛道深挖
+· 火山方舟上线 Doubao-Seedance 2.6 系列，视频输入设最低 token 用量：火山方舟价格页新增 Doubao-Seedance-2.6 与 2.6-flash 两个型号，并给出完整 token 阶梯价：17.00、3.02、6.08、1.22、3.30～12.85、6.56～25.52（页面按用量档位分列）。同时明确 2.6 / 2.5 / 2.0 三个系列在输入包含视频时均有最低 token 用量限制——此前该限制只适用于 2.0 与 2.5 系列。
+  来源：https://www.volcengine.com/docs/82379/1544106
+· BytePlus ModelArk 调整 Seedance 计费条目，资源包与型号命名重构：BytePlus ModelArk 价格页把&quot;Dreamina-Seedance-2.0 与 2.5 系列&quot;的资源包与开通/取消说明，替换为不区分版本的&quot;Dreamina-Seedance models&quot;；对应地，国内火山方舟侧已把型号推进到 2.6。海外平台与国内平台的型号版本出现错位。
+  来源：https://docs.byteplus.com/en/docs/ModelArk/model-service-pricing
+· MiniMax 海外定价页重排语音产品线，语音克隆 $1.5/voice：MiniMax 海外平台把 ASR 与 TTS 从&quot;API 端点&quot;式描述重构为产品线：语音管理下 Voice Price 为 $3/voice、Preview Price 为 $30/百万字符，语音克隆（Voice Cloning）为 $1.5/voice；并明确语音在 TTS 中首次使用时计费，预览文本在创建时计费。
+  来源：https://platform.minimax.io/docs/guides/pricing
+
+🤖 Agent 前沿
+· LangChain 提出&quot;Agent 异步化&quot;：子 Agent 后台跑长任务，主线程保持响应：LangChain 发布文章，讲 Deep Agents 中异步子 Agent 的编排方式——orchestrator 派发后台 worker 执行长任务，通过通知与审批机制回传结果，让 Agent 在等待期间仍可响应用户。
+  来源：https://www.langchain.com/blog/agents-are-going-async
+· LangSmith Tool Gateway 公测：把 Agent 工具调用的凭证与权限收进网关：LangSmith Tool Gateway 进入公开测试，统一处理每次 Agent 工具调用的凭证、身份与访问控制，支持策略、审批与链路追踪。
+  来源：https://www.langchain.com/blog/langsmith-tool-gateway
+
+⚡ 快讯
+· OpenAI 为 ChatGPT 加入实时视频对话：GPT-Live-1.2 取代 Advanced Voice Mode，可边看摄像头/共享屏幕边实时回应，新增 15 种音色，全双工视频能力同步开放 API。
+  来源：https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/ / https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/
+· Anthropic 悬赏最高 1 亿美元，请科学家验证 Claude 生成的生物学&quot;猜想&quot;：Claude Agent 已产出数万条潜在发现，公司公开招募人类科学家做实验验证。
+  来源：https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses
+· Perplexity 推出面向工程团队的编码 Agent：以&quot;模型无关&quot;为卖点，直接对标 Claude Code 与 OpenAI Codex。
+  来源：https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/
+· Nous Research 上线 Hermes 移动端：支持 routines、语音对话与多 Agent 群聊，但 App Store 订阅价比网页端贵约 50%。
+  来源：https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/
+· Scale Labs 发布 PSI Bench：测试个人 Agent 处理日常任务，最强模型 GPT 6.3 Astra 在 85 项任务中仅解出约 52%，短板集中在社交感知与&quot;先问再做&quot;的纪律性。
+  来源：https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/
+
+💡 今日观察
+🎯 Seedance 2.6 在火山方舟上线并给出完整 token 阶梯价，视频生成 API 的竞争已从&quot;能不能生成&quot;转向&quot;按 token 精细计费的工程化比拼&quot;，这是海外平台定价必须跟进的信号。 今天最清晰的信号是&quot;计费颗粒度&quot;成为模型平台的核心竞争维度：Seedance 2.6 用 token 阶梯价加视频输入最低用量，Gemini Helium 用同智能三分之一价格，MiniMax 用 $1.5 的语音克隆单价，三家都在把定价从&quot;模型档位&quot;细化到&quot;用量场景&quot;。与此同时，Google 封禁 Agent 访问广告平台、LangChain 推工具网关，说明 Agent 的竞争焦点正从能力转向权限与治理。对视频生成 API 平台而言，海外市场的定价叙事必须从&quot;每秒多少钱&quot;升级为&quot;分档 token 价 + 最低消费 + 并发策略&quot;的组合，否则很难在 Gemini Helium 这类低价高智能模型面前解释溢价。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-18">Andy 的 AI 早报 · 2026-12-18 周五</span>
     <button class="cbtn" data-copy="t-2026-12-18">📋 复制标题</button>
   </div>

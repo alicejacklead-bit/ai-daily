@@ -220,35 +220,30 @@ image-01
 image-01-live
 $0.0035 per image
 Audio
-Recharge Now Automatic Speech Recognition (ASR) API
-Endpoint
-Description
-Speech Recognition
-Speech-to-Text
-Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.
+Recharge Now Automatic Speech Recognition
+API
+Speech to Text
+asr-1.0
 $0.38 / hour
-Text-to-Speech (TTS) API
-T2A (Sync)
+Text to Speech
+Synchronous Text to Speech
 speech-2.8-hd
-Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio.
 $100 / M characters
 speech-2.8-turbo
-Same capabilities as hd, optimized for speed and cost.
 $60 / M characters
-T2A Async
-Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously.
-Voice Management API
+Async Text to Speech
+Voice Management
+Voice Price
+Preview Price
 Notes
 Voice Design
-Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.
-$3 per voice
-Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $30 / M characters.
-Rapid Voice Cloning
-LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.
-$1.5 per voice
-Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.
-API
-T2A / T2A Async
+$3 / voice
+$30 / M characters
+Voice is charged on first use in Text to Speech ; preview text is charged at creation.
+Voice Cloning
+$1.5 / voice
+Selected model’s rate
+Voice is charged on first use in Text to Speech ; optional preview text is charged at cloning.
 speech-2.6-hd / speech-02-hd / speech-01-hd
 speech-2.6-turbo / speech-02-turbo / speech-01-turbo
 MCP
@@ -258,6 +253,7 @@ $0.01 / request
 When API-vlm is called through M Plan, usage deducts from the included M Plan quota according to its pay-as-you-go price. If the included quota is exhausted and purchased Credits are available, additional usage can be automatically covered by purchased Credits.
 Server Tools
 Recharge Now Server Tool
+Description
 web_search
 Web search; the model runs the search on the server and answers based on the results. See Server Tools .
 Purchase Now Category
