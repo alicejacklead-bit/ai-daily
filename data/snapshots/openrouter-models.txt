@@ -49,7 +49,7 @@ deepseek/deepseek-v4.1-flash | prompt 0.00000005 | completion 0.00000048 | image
 deepseek/deepseek-v4.1-flash-1017 | prompt 0.0000001 | completion 0.0000004 | image None
 deepseek/deepseek-v4.1-flash-1017:batch | prompt 0.000000035 | completion 0.000000149 | image None
 deepseek/deepseek-v4.1-flash-1017:tee | prompt 0.0000003 | completion 0.0000012 | image None
-deepseek/deepseek-v4.1-flash-1214 | prompt 0.000000034 | completion 0.0000006 | image None
+deepseek/deepseek-v4.1-flash-1214 | prompt 0.000000019 | completion 0.000000095 | image None
 deepseek/deepseek-v4.1-flash-1214:batch | prompt 0.00000005 | completion 0.00000015 | image None
 deepseek/deepseek-v4.1-flash-1214:tee | prompt 0.00000055 | completion 0.0000014 | image None
 deepseek/deepseek-v4.1-flash:batch | prompt 0.00000005 | completion 0.00000015 | image None
@@ -99,12 +99,12 @@ google/gemma-2-27b-it | prompt 0.00000065 | completion 0.00000065 | image None
 google/gemma-3-12b-it | prompt 0.00000005 | completion 0.00000015 | image None
 google/gemma-3-27b-it | prompt 0.00000008 | completion 0.00000016 | image None
 google/gemma-3-4b-it | prompt 0.00000005 | completion 0.0000001 | image None
-google/gemma-4-26b-a4b-it | prompt 0.000000032878 | completion 0.000000120553 | image None
+google/gemma-4-26b-a4b-it | prompt 0.00000005625 | completion 0.00000016875 | image None
 google/gemma-4-26b-a4b-it:free | prompt 0 | completion 0 | image None
-google/gemma-4-26b-a4b-it:tee | prompt 0.00000004 | completion 0.000000146 | image None
+google/gemma-4-26b-a4b-it:tee | prompt 0.000000032 | completion 0.000000117 | image None
 google/gemma-4-31b-it | prompt 0.0000002 | completion 0.0000004 | image None
 google/gemma-4-31b-it:free | prompt 0 | completion 0 | image None
-google/gemma-4-31b-it:tee | prompt 0.00000012 | completion 0.00000037 | image None
+google/gemma-4-31b-it:tee | prompt 0.000000096 | completion 0.000000296 | image None
 google/lyria-3-clip-preview | prompt 0 | completion 0 | image None
 google/lyria-3-pro-preview | prompt 0 | completion 0 | image None
 google/lyria-4 | prompt 0 | completion 0 | image None
@@ -121,6 +121,7 @@ moonshotai/kimi-k3 | prompt 0.000000192 | completion 0.0000159 | image None
 moonshotai/kimi-k3.1-pro | prompt 0.000000207 | completion 0.0000081 | image None
 moonshotai/kimi-k3.1-pro:batch | prompt 0.000000372 | completion 0.000005583 | image None
 moonshotai/kimi-k3:batch | prompt 0.00000228 | completion 0.0000114 | image None
+moonshotai/kimi-k3:tee | prompt 0.00000185 | completion 0.0000095 | image None
 openai/gpt-4.1 | prompt 0.000002 | completion 0.000008 | image None
 openai/gpt-4.1-mini | prompt 0.0000004 | completion 0.0000016 | image None
 openai/gpt-4.1-mini:batch | prompt 0.0000002 | completion 0.0000008 | image None
@@ -208,7 +209,7 @@ openai/gpt-6.3-astra:batch | prompt 0.000004 | completion 0.00002 | image None
 openai/gpt-audio | prompt 0.0000025 | completion 0.00001 | image None
 openai/gpt-audio-mini | prompt 0.0000006 | completion 0.0000024 | image None
 openai/gpt-chat-latest | prompt 0.000005 | completion 0.00003 | image None
-openai/gpt-oss-120b | prompt 0.00000009 | completion 0.00000036 | image None
+openai/gpt-oss-120b | prompt 0.000000037 | completion 0.00000017 | image None
 openai/gpt-oss-120b:batch | prompt 0.0000000296 | completion 0.000000136 | image None
 openai/gpt-oss-20b | prompt 0.00000003 | completion 0.00000013 | image None
 openai/gpt-oss-20b:batch | prompt 0.000000024 | completion 0.000000112 | image None
@@ -235,7 +236,7 @@ qwen/qwen3.5-27b | prompt 0.00000026 | completion 0.0000026 | image None
 qwen/qwen3.5-27b:tee | prompt 0.000000225 | completion 0.00000188 | image None
 qwen/qwen3.5-35b-a3b | prompt 0.000000065 | completion 0.00000075 | image None
 qwen/qwen3.5-397b-a17b | prompt 0.00000045 | completion 0.000003 | image None
-qwen/qwen3.5-9b | prompt 0.000000061 | completion 0.00000009 | image None
+qwen/qwen3.5-9b | prompt 0.00000006 | completion 0.000000088 | image None
 qwen/qwen3.5-flash-02-23 | prompt 0.000000065 | completion 0.00000026 | image None
 qwen/qwen3.5-plus-02-15 | prompt 0.00000026 | completion 0.00000156 | image None
 qwen/qwen3.5-plus-20260420 | prompt 0.0000003 | completion 0.0000018 | image None
@@ -249,7 +250,7 @@ qwen/qwen3.7-max | prompt 0.000001475 | completion 0.000004425 | image None
 qwen/qwen3.7-plus | prompt 0.00000032 | completion 0.00000128 | image None
 qwen/qwen3.7-plus:batch | prompt 0.00000023 | completion 0.00000092 | image None
 qwen/qwen3.8-2.4t-a95b | prompt 0.000002 | completion 0.000006 | image None
-qwen/qwen3.8-27b | prompt 0.00000004 | completion 0.00000135 | image None
+qwen/qwen3.8-27b | prompt 0.00000006 | completion 0.00000196 | image None
 qwen/qwen3.8-27b:batch | prompt 0.00000016 | completion 0.000002 | image None
 qwen/qwen3.8-27b:tee | prompt 0.000000075 | completion 0.00000156 | image None
 qwen/qwen3.8-flash | prompt 0.00000015 | completion 0.00000047 | image None
@@ -257,8 +258,9 @@ qwen/qwen3.8-max-0902 | prompt 0.000002 | completion 0.000006 | image None
 qwen/qwen3.8-max-0902:batch | prompt 0.00000115 | completion 0.00000345 | image None
 qwen/qwen3.8-max-prime | prompt 0.000004 | completion 0.000012 | image None
 qwen/qwen3.8-omni-flash | prompt 0.00000015 | completion 0.00000047 | image None
-qwen/qwen4-35b-a3b | prompt 0.00000006 | completion 0.00000036 | image None
-qwen/qwen4-35b-a3b:tee | prompt 0.000000036 | completion 0.00000022 | image None
+qwen/qwen4-35b-a3b | prompt 0.00000002 | completion 0.00000015 | image None
+qwen/qwen4-35b-a3b:batch | prompt 0.00000003 | completion 0.00000018 | image None
+qwen/qwen4-35b-a3b:tee | prompt 0.000000029 | completion 0.000000175 | image None
 qwen/qwen4-max | prompt 0.000001425 | completion 0.000004275 | image None
 x-ai/grok-4.20 | prompt 0.00000125 | completion 0.0000025 | image None
 x-ai/grok-4.20-multi-agent | prompt 0.00000125 | completion 0.0000025 | image None
