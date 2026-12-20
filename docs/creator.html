@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-21">Andy 的 AI 早报 · 2026-12-21 周一</span>
+    <button class="cbtn" data-copy="t-2026-12-21">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-21.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-21.mp3" download="2026-12-21.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-21">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-21">Andy 的 AI 早报 · 2026-12-21 周一
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· OpenAI 五年期贷款被拒，贷方要求三年期并&quot;租约到期前还清全款&quot;：据 The Decoder 与 FT 报道，贷方要求 OpenAI 改借三年期贷款、并在租约到期时全额偿清债务；由于没有大评级机构的信用评级，OpenAI 仍被挡在债券市场之外。报道称其 2026 与 2027 两年合计烧钱约 850 亿美元，一位投资人直言&quot;当前状态无法持续&quot;。
+  来源：https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/ / https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f
+· Anthropic 对&quot;外人&quot;限速：下一代 Opus 禁止外部用于预训练研究，自家实验室不受限：量子位与 TechCrunch 报道，Anthropic 从下一代 Opus 起禁止外部客户用其模型做预训练研究，但内部实验室不受此限；公司自己承认&quot;这个做法预计不受欢迎&quot;。同期 HN 上出现&quot;Block Anthropic traffic from your websites&quot;的仓库，一天 1215 分。
+  来源：https://www.qbitai.com/2026/12/518018.html / https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/ / https://github.com/LEXUGE/robotic
+· 中国&quot;世界 AI 合作组织&quot;在上海正式运作，承诺帮成员国训模型、建语料库、做开源生态：The Decoder 报道，该组织在上海启动，约 300 名代表出席；北京承诺为成员国提供模型训练、语言数据库建设和开源生态支持。
+  来源：https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/
+
+🎬 赛道深挖
+· 页面变动] OpenRouter 主力模型表同日双向调价：DeepSeek V4.1 Flash 输出价先降至约 1/6、又回调至约 6 倍，Qwen3.6-35B-A3B 与 Gemma 3 系列同步重定价：快照对比显示，deepseek-v4.1-flash-1214 的 prompt 从 0.000000019 变为 0.000000034、completion 从 0.000000095 变为 0.0000006（每 token 计价）；batch 版 completion 从 0.00000015 变为 0.0000002；deepseek-v4.1-flash-1017 的 completion 从 0.0000004 降至 0.000000294。同期 qwen/qwen3.6-35b-a3b 的 completion 从 0.0000009 降至 0.000000878，google/gemma-3-27b-it 的 completion 从 0.00000016 涨至 0.00000045，gemma-3-4b-it 的 completion 从 0.0000001 降至 0.00000005。
+  来源：https://openrouter.ai/api/v1/models
+· Meta 把 Muse AI 对话变成 Instagram / Facebook 个性化广告，默认开启：The Decoder 报道，Meta 新的 Interests 功能把 Muse agent 从对话中总结出的偏好接入广告系统，新用户的这项数据共享默认开启、可手动关闭；个性化广告最早 3 月 31 日才开始展示。
+  来源：https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/
+· cinetic 单日 +1368 star：用代码生成电影级发布片与动效，由 coding agent 执导：GitHub Trending 显示该项目今日新增 1368 star，定位是&quot;cinematic launch films and motion design from code, directed by your coding agent&quot;。
+  来源：https://github.com/Leonxlnx/cinetic
+
+🤖 Agent 前沿
+· 剑桥 + Google Cloud AI Research 实测：优化过的单 Agent 追平或打败多 Agent 团队，成本最低仅三分之一、速度快至三倍：The Decoder 报道，研究者在 Claude Sonnet 5 与 Gemini 3.8 Flash 上测试，优化后的单 agent 在全部被测团队配置上持平或更优，成本有时低至三分之一，速度最高快三倍；结论是开发者应先压榨单 agent 的上限。
+  来源：https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/
+· Anthropic 研究：简单 Agent 在找软件逻辑 bug 上超过传统分析工具，并在 macOS、Linux 内核、Rust 编译器、Caliptra 芯片安全模块中发现此前未知漏洞：The Decoder 报道，基于 Claude 的简单 agent 显著优于传统分析工具，挖出多处此前未知漏洞。
+  来源：https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/
+
+⚡ 快讯
+· OpenAI 称内部模型给出 BSD 猜想弱形式的证明：称已产出 Lean 形式化与自然语言证明并放在 GitHub，尚未经同行评审。
+  来源：https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/ / https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem / https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026
+· OpenAI 模型 28 小时为 Etched 芯片写出训练数据中不存在的架构的推理代码：单一算子达预估性能上限的 97%，配合 DeepSeek-V3.1 输出生成最高加速 116%。
+  来源：https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/
+· 斯坦福分析 3 万余份条款：限制独立测试的产品协议占比 2019–2026 年上升约 70%：在年收入超 10 亿美元的软件公司中尤为普遍。
+  来源：https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests/
+· Satya Nadella 称 AI 更利于攻击方，呼吁实验室按算力成本价提供防御能力：他认同 Dimon&quot;向纵火犯买灭火器&quot;的比喻，并提到 DeepSeek 等免费中国模型正成为黑客的低成本工具。
+  来源：https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/
+· Google Research 发布 Model Specializer：在 SFT 与 prompt 优化之间自动路由、审计每项指标，76% 的模拟运行中提升留出集表现。
+  来源：https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/
+
+💡 今日观察
+🎯 OpenRouter 上 DeepSeek V4.1 Flash 一天之内输出价先砍到约 1/6、再涨回约 6 倍——聚合层的价格战已经变成高频重定价，靠&quot;最低价&quot;做卖点的 API 平台正在失去定价锚。 今天最强的信号是&quot;约束&quot;二字同时落在三个层面：OpenAI 被贷方按租约期限约束债务，Anthropic 用 ToS 约束模型的用途，剑桥的研究则约束了 Agent 架构的复杂度冲动。与此同时 OpenRouter 的价格表在同一天内双向大幅调整，说明聚合层的价格已经不再是稳定信号，而是各方博弈的即时投影。对做视频生成 API 的平台，结论是双向的：上游模型价格越不稳定，&quot;自建定价与配额体系&quot;越值钱；下游客户越被单 Agent 的效率说服，token 消耗就越集中在少数强模型上，中间层的议价空间被两头挤压。Agent 侧的进展也在收敛到同一个方向——能力来自模型与工具接口，不来自编排层数。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-20">Andy 的 AI 早报 · 2026-12-20 周日</span>
     <button class="cbtn" data-copy="t-2026-12-20">📋 复制标题</button>
   </div>

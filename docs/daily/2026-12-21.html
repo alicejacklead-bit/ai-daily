@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy 的 AI 早报 · 2026-12-21</title>
+  <meta name="description" content="AI领域2026-12-21每日简报，涵盖行业新闻、重要论文与开源项目。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+      try {
+        var lng = localStorage.getItem('lang');
+        if (!lng) lng = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lng);
+        if (lng === 'en') document.documentElement.setAttribute('lang', 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'zh'); }
+    })();
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-soft: #c9d1d9;
+  --card: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --header-bg: rgba(13,17,23,0.95);
+  --hover: #1c2230;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-soft: #3d444d;
+  --card: #f6f8fa;
+  --border: #d8dee4;
+  --border-strong: #d0d7de;
+  --header-bg: rgba(255,255,255,0.92);
+  --hover: #eaeef2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Reading progress bar ── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #58a6ff, #bc8cff);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .logo a { color: inherit; }
+.site-header .logo a:hover { text-decoration: none; }
+.site-header .logo span { color: #58a6ff; }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ── */
+.search-box { position: relative; }
+.search-box input {
+  width: 220px;
+  max-width: 50vw;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color .15s, width .15s;
+}
+.search-box input:focus { border-color: #58a6ff; width: 280px; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 150;
+}
+.search-results.active { display: block; }
+.sr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--hover); text-decoration: none; }
+.sr-date { font-size: 11px; color: var(--text-muted); }
+.sr-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+.sr-cat { font-size: 11px; color: #58a6ff; }
+.sr-empty, .sr-hint { padding: 14px; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* ── Date picker ── */
+.date-picker {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+.date-picker:focus { border-color: #58a6ff; }
+
+.site-header nav { display: flex; gap: 8px; }
+.site-header nav a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.site-header nav a:hover { background: var(--border); color: var(--text); text-decoration: none; }
+
+/* ── Theme / language toggle ── */
+.theme-toggle, .lang-toggle {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 15px;
+  height: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle { width: 34px; }
+.lang-toggle { padding: 0 12px; font-size: 13px; font-weight: 600; min-width: 42px; }
+.theme-toggle:hover, .lang-toggle:hover { border-color: #58a6ff; }
+
+/* ── Language content toggle ── */
+html[data-lang="en"] [data-lang-content="zh"] { display: none; }
+html[data-lang="zh"] [data-lang-content="en"] { display: none; }
+
+/* ── Hot words / trends ── */
+.trends {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 8px 0 8px;
+}
+.trends .trends-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 16px;
+}
+.trends .trends-head h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.trends .trends-head .sub { font-size: 12px; color: var(--text-muted); }
+.trend-tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trend-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, transform .15s, color .15s;
+  user-select: none;
+}
+.trend-tag:hover { border-color: #58a6ff; color: #58a6ff; transform: translateY(-1px); }
+.trend-tag .cnt {
+  font-size: 11px; color: #fff;
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-radius: 999px; padding: 1px 7px;
+}
+.trend-tag.s1 { font-size: 13px; }
+.trend-tag.s2 { font-size: 14px; }
+.trend-tag.s3 { font-size: 16px; font-weight: 600; }
+
+/* ── Audio player (voice broadcast) ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.25);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.audio-player .ap-label {
+  font-size: 14px; font-weight: 600; color: #58a6ff;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.audio-player .ap-sub { font-size: 12px; color: var(--text-muted); }
+.audio-player audio { flex: 1; min-width: 220px; height: 38px; }
+.audio-player .ap-text { display: flex; flex-direction: column; gap: 2px; }
+
+/* Subscribe-to-podcast button */
+.podcast-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.podcast-cta:hover { border-color: #58a6ff; transform: translateY(-1px); text-decoration: none; }
+.podcast-cta.primary {
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-color: transparent; color: #fff; font-weight: 600;
+  font-size: 14px; padding: 11px 24px;
+}
+.podcast-cta.primary:hover { border-color: transparent; filter: brightness(1.08); }
+.podcast-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.podcast-hint {
+  margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  word-break: break-all;
+}
+.podcast-hint code {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 6px; color: var(--text-soft);
+}
+.audio-badge { font-size: 13px; margin-left: 6px; }
+
+/* ── Speak (TTS) button ── */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(88,166,255,.35);
+  border-radius: 999px;
+  color: #58a6ff;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.speak-btn:hover { background: rgba(88,166,255,.1); }
+.speak-btn.playing { border-color: #f85149; color: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--text-muted); font-size: 16px; }
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 24px;
+}
+.hero .stat .num { font-size: 24px; font-weight: 700; color: var(--text); }
+.hero .stat .lbl { font-size: 12px; color: var(--text-muted); }
+
+/* ── Section heading ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 48px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Date grid (archive) ── */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.date-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color .2s, transform .2s;
+  display: block;
+  color: inherit;
+}
+.date-card:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.date-card .date-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.date-card .weekday { font-size: 12px; color: var(--text-muted); }
+.date-card .latest-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #1f6feb;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* ── Day hero ── */
+.day-hero { margin-bottom: 24px; }
+.day-hero .date-str {
+  font-size: 13px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.day-hero h1 { font-size: 28px; font-weight: 700; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-bar .tab {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .tab:hover { color: var(--text); border-color: #58a6ff; }
+.filter-bar .tab.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.filter-bar .star-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e3b341;
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .star-toggle:hover { border-color: #e3b341; }
+.filter-bar .star-toggle.active { background: rgba(227,179,65,.15); border-color: #e3b341; }
+
+/* ── Category section ── */
+.category { margin-bottom: 40px; }
+.category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.category-header h2 { font-size: 18px; font-weight: 700; }
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── Item card ── */
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.item-card:hover { border-color: var(--border-strong); }
+.item-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.item-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stars { font-size: 13px; color: #e3b341; letter-spacing: 1px; }
+.item-value {
+  font-size: 13px; color: #7ee787;
+  background: rgba(46,160,67,.1); padding: 2px 10px; border-radius: 999px;
+}
+.item-sources { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.item-sources a { color: #58a6ff; margin-left: 6px; }
+.item-sources a:first-child { margin-left: 0; }
+
+/* ── Observation box ── */
+.observation {
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.observation h2 { font-size: 16px; font-weight: 700; color: #58a6ff; margin-bottom: 12px; }
+.observation p { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+.item-app {
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
+  border-left: 3px solid #d29922; padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(210,153,34,.08); border-radius: 0 6px 6px 0;
+}
+.insight {
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 20px 24px; margin-top: 16px; background: var(--card);
+}
+.insight h2 { font-size: 16px; font-weight: 700; color: #d29922; margin-bottom: 10px; }
+.insight ul { padding-left: 20px; }
+.insight li { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin-bottom: 6px; }
+
+.empty-filter { display: none; color: var(--text-muted); font-size: 14px; text-align: center; padding: 32px; }
+
+/* ── Day nav ── */
+.day-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.nav-btn {
+  font-size: 14px; color: #58a6ff;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+  transition: background .15s;
+}
+.nav-btn:hover { background: var(--card); text-decoration: none; }
+
+/* ── Back to top ── */
+#backToTop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 120;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: translateY(-2px); }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center; padding: 24px;
+  color: #484f58; font-size: 13px; border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero h1 { font-size: 28px; }
+  .item-meta { flex-direction: column; align-items: flex-start; }
+  .item-sources { margin-left: 0; }
+  .site-header .logo { font-size: 15px; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 180px; }
+  .filter-bar .star-toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+  
+<div id="progressBar"></div>
+<header class="site-header">
+  <div class="logo"><a href="../index.html">⚡ AI <span>Daily</span> Digest</a></div>
+  <div class="header-tools">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索全部日报…" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <input id="datePicker" type="date" class="date-picker" aria-label="选择日期">
+    <button id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language">EN</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换浅色/深色">🌙</button>
+    <nav>
+      <a href="../index.html"><span data-lang-content="zh">归档</span><span data-lang-content="en">Archive</span></a>
+      <a href="https://github.com/alicejacklead-bit/ai-daily" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+  
+    <div class="container">
+      <div class="day-hero">
+        <div class="date-str"><span data-lang-content="zh">周一 · 2026-12-21</span><span data-lang-content="en">Monday · 2026-12-21</span></div>
+        <h1><span data-lang-content="zh">Andy 的 AI 早报</span><span data-lang-content="en">Andy's AI Daily</span></h1>
+      </div>
+      
+    <div class="audio-player">
+      <div class="ap-text">
+        <span class="ap-label">🎧 <span data-lang-content="zh">语音播报</span><span data-lang-content="en">Listen</span></span>
+        <span class="ap-sub"><span data-lang-content="zh">通勤路上用耳朵看简报</span><span data-lang-content="en">Catch the digest on your commute</span></span>
+      </div>
+      <audio controls preload="none" src="../audio/2026-12-21.mp3" data-date="2026-12-21"></audio>
+    </div>
+      <div data-lang-content="zh">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">全部</span><span class="tab" data-cat="news">新闻</span>
+      <span class="star-toggle">★ 只看重点 (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 市场局势</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">OpenAI 五年期贷款被拒，贷方要求三年期并"租约到期前还清全款"</div>
+      <div class='item-desc'>据 The Decoder 与 FT 报道，贷方要求 OpenAI 改借三年期贷款、并在租约到期时全额偿清债务；由于没有大评级机构的信用评级，OpenAI 仍被挡在债券市场之外。报道称其 2026 与 2027 两年合计烧钱约 850 亿美元，一位投资人直言"当前状态无法持续"。</div>
+      <div class="item-app">💼 当模型公司开始被按租约期限而非估值来定价，谁还敢承诺长期低价 API？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">头部厂商的融资结构从"股权输血"转向"债务约束"，意味着算力采购和 API 补贴的节奏会被现金流反向牵制。对整个行业，这是从"增长叙事定价"转向"信用定价"的信号。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/" target="_blank">The Decoder</a> · <a href="https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f" target="_blank">FT</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic 对"外人"限速：下一代 Opus 禁止外部用于预训练研究，自家实验室不受限</div>
+      <div class='item-desc'>量子位与 TechCrunch 报道，Anthropic 从下一代 Opus 起禁止外部客户用其模型做预训练研究，但内部实验室不受此限；公司自己承认"这个做法预计不受欢迎"。同期 HN 上出现"Block Anthropic traffic from your websites"的仓库，一天 1215 分。</div>
+      <div class="item-app">💼 如果预训练用途被单独禁掉，模型 API 的"用途分层定价"是不是下一个必然？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">模型能力的"研究用途"正在被单独切出来定价和管制。对 API 平台而言，ToS 里的用途限制会变成比价格更硬的分销门槛——转售商必须开始审查下游用途，而不只是转卖 token。</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/518018.html" target="_blank">量子位</a> · <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank">TechCrunch</a> · <a href="https://github.com/LEXUGE/robotic" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">中国"世界 AI 合作组织"在上海正式运作，承诺帮成员国训模型、建语料库、做开源生态</div>
+      <div class='item-desc'>The Decoder 报道，该组织在上海启动，约 300 名代表出席；北京承诺为成员国提供模型训练、语言数据库建设和开源生态支持。</div>
+      <div class="item-app">💼 当国家层面开始批量"送模型能力"，商业 API 平台在新兴市场的差异化还剩什么？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">AI 治理开始出现"以开源和训练能力为筹码"的阵营化供给。对做海外 GTM 的模型平台，这意味着新兴市场的渠道可能先被国家级合作框架占位，商业平台要打的是第二层。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 赛道深挖</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">页面变动] OpenRouter 主力模型表同日双向调价：DeepSeek V4.1 Flash 输出价先降至约 1/6、又回调至约 6 倍，Qwen3.6-35B-A3B 与 Gemma 3 系列同步重定价</div>
+      <div class='item-desc'>快照对比显示，deepseek-v4.1-flash-1214 的 prompt 从 0.000000019 变为 0.000000034、completion 从 0.000000095 变为 0.0000006（每 token 计价）；batch 版 completion 从 0.00000015 变为 0.0000002；deepseek-v4.1-flash-1017 的 completion 从 0.0000004 降至 0.000000294。同期 qwen/qwen3.6-35b-a3b 的 completion 从 0.0000009 降至 0.000000878，google/gemma-3-27b-it 的 completion 从 0.00000016 涨至 0.00000045，gemma-3-4b-it 的 completion 从 0.0000001 降至 0.00000005。</div>
+      <div class="item-app">💼 聚合层的价格一天能变两次，你们现在拿什么做对外报价的锚？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">聚合平台的价格表已进入"日内多次重定价"状态，且不同版本、batch 与非 batch 之间出现倒挂。对视频/图像 API 平台的含义是：拿聚合层最低价做对外报价基准，风险极高；定价权要握在自己手里。</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Meta 把 Muse AI 对话变成 Instagram / Facebook 个性化广告，默认开启</div>
+      <div class='item-desc'>The Decoder 报道，Meta 新的 Interests 功能把 Muse agent 从对话中总结出的偏好接入广告系统，新用户的这项数据共享默认开启、可手动关闭；个性化广告最早 3 月 31 日才开始展示。</div>
+      <div class="item-app">💼 C 端 AI 产品的第二增长曲线，会不会都是把对话变成画像？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">C 端 AI 助手的变现路径第一次被明确为"对话→画像→广告"，而不是订阅。这对做 C 端创作工具的平台是个参照：生成内容的用户偏好数据本身可能比订阅更值钱，但也意味着隐私合规成本前置。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">cinetic 单日 +1368 star：用代码生成电影级发布片与动效，由 coding agent 执导</div>
+      <div class='item-desc'>GitHub Trending 显示该项目今日新增 1368 star，定位是"cinematic launch films and motion design from code, directed by your coding agent"。</div>
+      <div class="item-app">💼 客户要的到底是"生成一段视频"，还是"能进 CI 的视频生产管线"？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">视频生成的竞争正在从"模型出片质量"分叉出一条"代码驱动的确定性动效"路线——可复现、可版本管理、可批量。对视频 API 平台，这意味着客户里会多出一类"要确定性不要创意随机性"的工程型买家。</span>
+        <div class="item-sources"><a href="https://github.com/Leonxlnx/cinetic" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent 前沿</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">剑桥 + Google Cloud AI Research 实测：优化过的单 Agent 追平或打败多 Agent 团队，成本最低仅三分之一、速度快至三倍</div>
+      <div class='item-desc'>The Decoder 报道，研究者在 Claude Sonnet 5 与 Gemini 3.8 Flash 上测试，优化后的单 agent 在全部被测团队配置上持平或更优，成本有时低至三分之一，速度最高快三倍；结论是开发者应先压榨单 agent 的上限。</div>
+      <div class="item-app">💼 你们的 Agent 架构里，有几个 agent 是真的必要，有几个只是看起来专业？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">直接冲击"多 Agent 编排=更先进"的默认假设，也解释了此前 Anthropic 内部多 Agent 打爆共享 API 配额的"官僚病"。对平台的含义：客户可能从买"多 Agent 框架"回退到买"更强的单模型 + 更好的 prompt/工具"，token 消耗结构会变。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic 研究：简单 Agent 在找软件逻辑 bug 上超过传统分析工具，并在 macOS、Linux 内核、Rust 编译器、Caliptra 芯片安全模块中发现此前未知漏洞</div>
+      <div class='item-desc'>The Decoder 报道，基于 Claude 的简单 agent 显著优于传统分析工具，挖出多处此前未知漏洞。</div>
+      <div class="item-app">💼 如果简单 agent 就能挖出内核漏洞，专用静态分析工具的市场还剩多少？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是"简单 agent + 强模型"在真实高价值任务上跑赢专用工具链的又一实证，和上一条形成互证：能力增量来自模型与工具接口，而非编排复杂度。对平台，安全审计类 agent 是可预期的高 token 消耗场景。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ 快讯</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI 称内部模型给出 BSD 猜想弱形式的证明</div>
+      <div class='item-desc'>称已产出 Lean 形式化与自然语言证明并放在 GitHub，尚未经同行评审。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/" target="_blank">The Decoder</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank">The Verge</a> · <a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI 模型 28 小时为 Etched 芯片写出训练数据中不存在的架构的推理代码</div>
+      <div class='item-desc'>单一算子达预估性能上限的 97%，配合 DeepSeek-V3.1 输出生成最高加速 116%。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">斯坦福分析 3 万余份条款：限制独立测试的产品协议占比 2019–2026 年上升约 70%</div>
+      <div class='item-desc'>在年收入超 10 亿美元的软件公司中尤为普遍。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Satya Nadella 称 AI 更利于攻击方，呼吁实验室按算力成本价提供防御能力</div>
+      <div class='item-desc'>他认同 Dimon"向纵火犯买灭火器"的比喻，并提到 DeepSeek 等免费中国模型正成为黑客的低成本工具。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google Research 发布 Model Specializer</div>
+      <div class='item-desc'>在 SFT 与 prompt 优化之间自动路由、审计每项指标，76% 的模拟运行中提升留出集表现。</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">该筛选条件下没有内容。</div>
+      
+        <div class="observation">
+          <h2>💡 今日观察</h2>
+          <p>🎯 OpenRouter 上 DeepSeek V4.1 Flash 一天之内输出价先砍到约 1/6、再涨回约 6 倍——聚合层的价格战已经变成高频重定价，靠"最低价"做卖点的 API 平台正在失去定价锚。 今天最强的信号是"约束"二字同时落在三个层面：OpenAI 被贷方按租约期限约束债务，Anthropic 用 ToS 约束模型的用途，剑桥的研究则约束了 Agent 架构的复杂度冲动。与此同时 OpenRouter 的价格表在同一天内双向大幅调整，说明聚合层的价格已经不再是稳定信号，而是各方博弈的即时投影。对做视频生成 API 的平台，结论是双向的：上游模型价格越不稳定，"自建定价与配额体系"越值钱；下游客户越被单 Agent 的效率说服，token 消耗就越集中在少数强模型上，中间层的议价空间被两头挤压。Agent 侧的进展也在收敛到同一个方向——能力来自模型与工具接口，不来自编排层数。</p>
+          <button class="speak-btn" data-label="🔊 朗读今日观察" data-stop="⏹ 停止" data-speak-lang="zh-CN" data-text="🎯 OpenRouter 上 DeepSeek V4.1 Flash 一天之内输出价先砍到约 1/6、再涨回约 6 倍——聚合层的价格战已经变成高频重定价，靠&quot;最低价&quot;做卖点的 API 平台正在失去定价锚。 今天最强的信号是&quot;约束&quot;二字同时落在三个层面：OpenAI 被贷方按租约期限约束债务，Anthropic 用 ToS 约束模型的用途，剑桥的研究则约束了 Agent 架构的复杂度冲动。与此同时 OpenRouter 的价格表在同一天内双向大幅调整，说明聚合层的价格已经不再是稳定信号，而是各方博弈的即时投影。对做视频生成 API 的平台，结论是双向的：上游模型价格越不稳定，&quot;自建定价与配额体系&quot;越值钱；下游客户越被单 Agent 的效率说服，token 消耗就越集中在少数强模型上，中间层的议价空间被两头挤压。Agent 侧的进展也在收敛到同一个方向——能力来自模型与工具接口，不来自编排层数。">🔊 朗读今日观察</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 商业机会</h2>
+          <ul><li>面向海外中小型 AI 视频/图像创作平台做"模型价格与用途变更"的托管层：这类团队既拿不到 OpenRouter 的日内调价信息，也无力逐条审查上游 ToS 的用途限制（如 Anthropic 禁止外部预训练研究）。依据：今日 OpenRouter 同日双向调价 + Anthropic 用途限制两条新闻，说明"价格波动 + 合规用途"正在成为需要专门有人盯的运营职能。</li><li>把"单 Agent 优先"做成可交付的评估与调优服务，卖给正在搭 Agent 的海外团队：依据剑桥/Google Cloud 的单 Agent 对比研究和 Anthropic 的漏洞挖掘研究——客户真正需要的是先判断"我的任务到底需不需要多 Agent"，这是一个可标准化、可按次收费的诊断环节，且直接决定后续 token 消耗结构。</li></ul>
+        </div>
+    </div></div><div data-lang-content="en">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">All</span><span class="tab" data-cat="news">News</span>
+      <span class="star-toggle">★ Top picks (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 Market Landscape</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">OpenAI's five-year loan rejected; lenders demand a three-year term and "full repayment before the lease expires"</div>
+      <div class='item-desc'>According to The Decoder and FT, lenders are requiring OpenAI to switch to a three-year loan and repay the debt in full when the lease expires; lacking a credit rating from a major agency, OpenAI remains shut out of the bond market. The reports say it will burn roughly $85 billion combined across 2026 and 2027, and one investor said bluntly that "the current state is unsustainable."</div>
+      <div class="item-app">💼 When model companies start being priced by lease terms rather than valuation, who would still dare to promise long-term low-price APIs?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">The financing structure of leading vendors is shifting from "equity funding" to "debt constraints," meaning the pace of compute procurement and API subsidies will be pulled back by cash flow. For the whole industry, this is a signal of a shift from "growth-narrative pricing" to "credit pricing."</span>
+        <div class="item-sources"><a href="https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/" target="_blank">The Decoder</a> · <a href="https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f" target="_blank">FT</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic rate-limits "outsiders": next-gen Opus barred from external pre-training research, its own lab exempt</div>
+      <div class='item-desc'>QbitAI and TechCrunch report that starting with the next-generation Opus, Anthropic prohibits external customers from using its models for pre-training research, while its internal lab is exempt; the company itself admits "this approach is expected to be unpopular." Meanwhile, a "Block Anthropic traffic from your websites" repo appeared on HN, hitting 1,215 points in a day.</div>
+      <div class="item-app">💼 If pre-training use is banned separately, is "use-tiered pricing" for model APIs the next inevitability?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The "research use" of model capabilities is being carved out separately for pricing and control. For API platforms, use restrictions in the ToS will become a harder distribution barrier than price—resellers must start vetting downstream use, not just reselling tokens.</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/518018.html" target="_blank">QbitAI</a> · <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank">TechCrunch</a> · <a href="https://github.com/LEXUGE/robotic" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">China's "World AI Cooperation Organization" officially begins operations in Shanghai, pledging to help member states train models, build corpora, and develop open-source ecosystems</div>
+      <div class='item-desc'>The Decoder reports that the organization launched in Shanghai with about 300 delegates in attendance; Beijing pledged to provide member states with model training, language database construction, and open-source ecosystem support.</div>
+      <div class="item-app">💼 When the state level starts handing out "model capabilities" at scale, what differentiation is left for commercial API platforms in emerging markets?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">AI governance is beginning to see bloc-based supply using "open source and training capability as leverage." For model platforms doing overseas GTM, this means channels in emerging markets may first be occupied by national-level cooperation frameworks, and commercial platforms will be fighting for the second layer.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🎬 Track Deep Dive</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Page Changes] OpenRouter's flagship model table sees two-way repricing on the same day: DeepSeek V4.1 Flash output price first drops to about 1/6, then is revised back up to about 6x, while Qwen3.6-35B-A3B and the Gemma 3 series are repriced in sync</div>
+      <div class='item-desc'>Snapshot comparison shows that for deepseek-v4.1-flash-1214, prompt went from 0.000000019 to 0.000000034 and completion from 0.000000095 to 0.0000006 (priced per token); the batch version's completion went from 0.00000015 to 0.0000002; deepseek-v4.1-flash-1017's completion dropped from 0.0000004 to 0.000000294. Over the same period, qwen/qwen3.6-35b-a3b's completion fell from 0.0000009 to 0.000000878, google/gemma-3-27b-it's completion rose from 0.00000016 to 0.00000045, and gemma-3-4b-it's completion dropped from 0.0000001 to 0.00000005.</div>
+      <div class="item-app">💼 The aggregator layer's prices can change twice in a single day—what are you using now as the anchor for your external quotes?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">The price tables of aggregation platforms have entered a state of "multiple repricings within a day," and inversions are appearing between different versions and between batch and non-batch. The implication for video/image API platforms is: using the aggregator layer's lowest price as the benchmark for external quotes is extremely risky; pricing power must stay in your own hands.</span>
+        <div class="item-sources"><a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Meta turns Muse AI conversations into personalized Instagram / Facebook ads, enabled by default</div>
+      <div class='item-desc'>The Decoder reports that Meta's new Interests feature feeds preferences summarized by the Muse agent from conversations into the ad system; for new users this data sharing is on by default and can be manually turned off; personalized ads will not begin showing until March 31 at the earliest.</div>
+      <div class="item-app">💼 Could the second growth curve for consumer AI products all be about turning conversations into profiles?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">For the first time, the monetization path for consumer AI assistants is clearly defined as "conversation → profile → ads" rather than subscriptions. For platforms building consumer creation tools, this is a reference point: users' preference data from generated content may itself be more valuable than subscriptions, but it also means privacy compliance costs move to the front.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">cinetic gains +1368 stars in a single day: generating cinematic launch films and motion design from code, directed by a coding agent</div>
+      <div class='item-desc'>GitHub Trending shows the project added 1368 stars today, positioned as "cinematic launch films and motion design from code, directed by your coding agent."</div>
+      <div class="item-app">💼 What do customers actually want—"generate a video," or "a video production pipeline that can go into CI"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">Competition in video generation is branching off from "model output quality" into a "code-driven deterministic motion design" route—reproducible, version-controllable, and batchable. For video API platforms, this means a new type of engineering-minded buyer will emerge among customers: one who wants determinism, not creative randomness.</span>
+        <div class="item-sources"><a href="https://github.com/Leonxlnx/cinetic" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent Frontier</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Cambridge + Google Cloud AI Research tested: an optimized single Agent matches or beats multi-Agent teams, at as little as one-third the cost and up to three times the speed</div>
+      <div class='item-desc'>The Decoder reports that researchers tested on Claude Sonnet 5 and Gemini 3.8 Flash; the optimized single agent matched or outperformed every tested team configuration, at times costing as little as one-third and running up to three times faster; the conclusion is that developers should first squeeze out the upper limit of a single agent.</div>
+      <div class="item-app">💼 In your Agent architecture, how many agents are truly necessary, and how many just look professional?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">It directly undercuts the default assumption that "multi-Agent orchestration = more advanced," and also explains the earlier "bureaucratic disease" inside Anthropic where multi-Agent setups blew through shared API quotas. Implication for platforms: customers may retreat from buying "multi-Agent frameworks" to buying "a stronger single model + better prompts/tools," and the token consumption structure will change.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Anthropic research: a simple Agent surpasses traditional analysis tools at finding software logic bugs, and discovered previously unknown vulnerabilities in macOS, the Linux kernel, the Rust compiler, and the Caliptra chip security module</div>
+      <div class='item-desc'>The Decoder reports that a simple Claude-based agent significantly outperformed traditional analysis tools and unearthed multiple previously unknown vulnerabilities.</div>
+      <div class="item-app">💼 If a simple agent can unearth kernel vulnerabilities, how much market is left for specialized static analysis tools?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is another empirical demonstration of "simple agent + strong model" beating specialized toolchains on real, high-value tasks, and it corroborates the previous item: capability gains come from the model and tool interfaces, not from orchestration complexity. For platforms, security-audit agents are a predictable high-token-consumption scenario.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>⚡ Quick Hits</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="0">
+      <div class="item-title">OpenAI says its internal model produced a proof of a weak form of the BSD conjecture</div>
+      <div class='item-desc'>It says it has produced both a Lean formalization and a natural-language proof and posted them on GitHub; not yet peer-reviewed.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics/" target="_blank">The Decoder</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank">The Verge</a> · <a href="https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026" target="_blank">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">An OpenAI model wrote inference code in 28 hours for an architecture not present in the training data of Etched's chip</div>
+      <div class='item-desc'>A single operator reached 97% of the estimated performance ceiling, and combined with DeepSeek-V3.1 output generation it achieved up to 116% speedup.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/openai-shows-the-ai-self-optimization-potential-anthropic-warned-about/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Stanford analyzed 30,000+ terms: the share of product agreements restricting independent testing rose about 70% from 2019 to 2026</div>
+      <div class='item-desc'>It is especially common among software companies with annual revenue above $1 billion.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Satya Nadella says AI favors attackers more, and calls on labs to provide defensive capabilities at compute cost</div>
+      <div class='item-desc'>He agrees with Dimon's metaphor of "buying fire extinguishers from the arsonist," and notes that free Chinese models such as DeepSeek are becoming low-cost tools for hackers.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="0">
+      <div class="item-title">Google Research releases Model Specializer</div>
+      <div class='item-desc'>It automatically routes between SFT and prompt optimization, audits each metric, and improves held-out set performance in 76% of simulated runs.</div>
+      
+      <div class="item-meta">
+        
+        
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">No items match this filter.</div>
+      
+        <div class="observation">
+          <h2>💡 Today's Take</h2>
+          <p>🎯 On OpenRouter, DeepSeek V4.1 Flash's output price was first cut to about 1/6 within a single day, then raised back to about 6x — the price war at the aggregator layer has turned into high-frequency repricing, and API platforms that use "lowest price" as their selling point are losing their pricing anchor. The strongest signal today is the word "constraint," which lands on three levels at once: OpenAI is constrained by lenders through lease terms on its debt, Anthropic constrains model use through its ToS, and the Cambridge study constrains the impulse toward complexity in agent architectures. At the same time, OpenRouter's price sheet swung sharply in both directions on the same day, showing that pricing at the aggregation layer is no longer a stable signal but an immediate projection of bargaining among all parties. For platforms building video-generation APIs, the conclusion cuts both ways: the more unstable upstream model pricing becomes, the more valuable "building your own pricing and quota system" is; and the more downstream customers are convinced by the efficiency of a single agent, the more token consumption concentrates on a few strong models, squeezing the middle layer's bargaining room from both ends. Progress on the agent side is also converging in the same direction—capability comes from models and tool interfaces, not from the number of orchestration layers.</p>
+          <button class="speak-btn" data-label="🔊 Read aloud" data-stop="⏹ Stop" data-speak-lang="en-US" data-text="🎯 On OpenRouter, DeepSeek V4.1 Flash's output price was first cut to about 1/6 within a single day, then raised back to about 6x — the price war at the aggregator layer has turned into high-frequency repricing, and API platforms that use &quot;lowest price&quot; as their selling point are losing their pricing anchor. The strongest signal today is the word &quot;constraint,&quot; which lands on three levels at once: OpenAI is constrained by lenders through lease terms on its debt, Anthropic constrains model use through its ToS, and the Cambridge study constrains the impulse toward complexity in agent architectures. At the same time, OpenRouter's price sheet swung sharply in both directions on the same day, showing that pricing at the aggregation layer is no longer a stable signal but an immediate projection of bargaining among all parties. For platforms building video-generation APIs, the conclusion cuts both ways: the more unstable upstream model pricing becomes, the more valuable &quot;building your own pricing and quota system&quot; is; and the more downstream customers are convinced by the efficiency of a single agent, the more token consumption concentrates on a few strong models, squeezing the middle layer's bargaining room from both ends. Progress on the agent side is also converging in the same direction—capability comes from models and tool interfaces, not from the number of orchestration layers.">🔊 Read aloud</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 Opportunities</h2>
+          <ul><li>Build a managed layer for "model price and usage-change" tracking aimed at overseas small and midsize AI video/image creation platforms: These teams neither have access to OpenRouter's intraday price adjustments nor the capacity to review upstream ToS usage restrictions item by item (for example, Anthropic's ban on external pretraining research). Basis: today's two news items—OpenRouter's same-day two-way price changes and Anthropic's usage restrictions—show that "price volatility + compliant use" is becoming an operations function that needs dedicated attention.</li><li>Package "single-agent first" as a deliverable evaluation and tuning service, sold to overseas teams currently building agents: Basis: the Cambridge/Google Cloud single-agent comparison study and Anthropic's vulnerability-discovery research—what clients really need is first to determine "whether my task actually needs multi-agent at all." This is a diagnostic step that can be standardized and charged per engagement, and it directly determines the subsequent token consumption structure.</li></ul>
+        </div>
+    </div></div>
+      <div class="day-nav">
+        <a class="nav-btn" href="2026-12-20.html">← 2026-12-20</a>
+        <span></span>
+      </div>
+    </div>
+  
+<button id="backToTop" aria-label="回到顶部">↑</button>
+<footer class="site-footer">
+  <span data-lang-content="zh">© Andy 的 AI 早报 · 全自动采集 · DeepSeek 智能筛选 · 每日更新</span>
+  <span data-lang-content="en">© Andy's AI Daily · Auto-collected · Curated by DeepSeek · Updated daily</span>
+</footer>
+
+  <script>window.SITE_BASE="../";window.AVAILABLE_DATES=["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"];window.CURRENT_DATE="2026-12-21";window.PREV_DATE="2026-12-20";</script>
+  <script>
+(function () {
+  var BASE = window.SITE_BASE || "";
+  var DATES = window.AVAILABLE_DATES || [];
+
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // ── Date picker ──
+  var dp = document.getElementById('datePicker');
+  if (dp && DATES.length) {
+    dp.min = DATES[0];
+    dp.max = DATES[DATES.length - 1];
+    dp.value = window.CURRENT_DATE || DATES[DATES.length - 1];
+    dp.addEventListener('change', function () {
+      var v = dp.value;
+      if (DATES.indexOf(v) === -1) {
+        var earlier = DATES.filter(function (d) { return d <= v; });
+        v = earlier.length ? earlier[earlier.length - 1] : DATES[0];
+      }
+      window.location.href = BASE + 'daily/' + v + '.html';
+    });
+  }
+
+  // ── Search ──
+  var si = document.getElementById('searchInput');
+  var sr = document.getElementById('searchResults');
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetch(BASE + 'search-index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { INDEX = data; return data; });
+  }
+  if (si && sr) {
+    si.addEventListener('input', function () {
+      var q = si.value.trim().toLowerCase();
+      if (q.length < 2) { sr.classList.remove('active'); sr.innerHTML = ''; return; }
+      loadIndex().then(function (idx) {
+        var en = window.CUR_LANG === 'en';
+        function fTitle(h) { return (en && h.title_en) ? h.title_en : h.title; }
+        function fDesc(h) { return (en && h.desc_en) ? h.desc_en : h.desc; }
+        function fCat(h) { return (en && h.cat_en) ? h.cat_en : h.cat; }
+        var hits = idx.filter(function (it) {
+          return (fTitle(it) + ' ' + fDesc(it) + ' ' + it.title + ' ' + it.desc)
+            .toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 25);
+        if (!hits.length) {
+          sr.innerHTML = '<div class="sr-empty">' +
+            (en ? 'No matches' : '没有匹配结果') + '</div>';
+        } else {
+          sr.innerHTML = hits.map(function (h) {
+            return '<a class="sr-item" href="' + BASE + 'daily/' + h.date + '.html">' +
+                   '<span class="sr-date">' + h.date + ' · ' + esc(fCat(h)) + '</span>' +
+                   '<span class="sr-title">' + esc(fTitle(h)) + '</span></a>';
+          }).join('');
+        }
+        sr.classList.add('active');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box')) sr.classList.remove('active');
+    });
+  }
+
+  // ── Filters (category tabs + star toggle), scoped per digest ──
+  document.querySelectorAll('.filter-bar').forEach(function (bar) {
+    var scope = bar.closest('.digest-scope') || document;
+    var tabs = bar.querySelectorAll('.tab');
+    var starToggle = bar.querySelector('.star-toggle');
+    var curCat = 'all', starsOnly = false;
+
+    function apply() {
+      scope.querySelectorAll('.category').forEach(function (catEl) {
+        var ct = catEl.getAttribute('data-cat');
+        var catMatch = (curCat === 'all') || (ct === curCat);
+        var visible = 0;
+        catEl.querySelectorAll('.item-card').forEach(function (it) {
+          var stars = parseInt(it.getAttribute('data-stars') || '0', 10);
+          var show = catMatch && (!starsOnly || stars >= 4);
+          it.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        catEl.style.display = (catMatch && visible > 0) ? '' : 'none';
+      });
+      var anyVisible = Array.prototype.some.call(
+        scope.querySelectorAll('.category'),
+        function (c) { return c.style.display !== 'none'; }
+      );
+      var emptyMsg = scope.querySelector('.empty-filter');
+      if (emptyMsg) emptyMsg.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        curCat = t.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (starToggle) {
+      starToggle.addEventListener('click', function () {
+        starsOnly = !starsOnly;
+        starToggle.classList.toggle('active', starsOnly);
+        apply();
+      });
+    }
+  });
+
+  // ── Keyboard navigation (day pages) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && window.PREV_DATE) {
+      window.location.href = window.PREV_DATE + '.html';
+    } else if (e.key === 'ArrowRight' && window.NEXT_DATE) {
+      window.location.href = window.NEXT_DATE + '.html';
+    }
+  });
+
+  // ── Back to top ──
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function () {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    });
+    btt.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Reading progress ──
+  var pb = document.getElementById('progressBar');
+  if (pb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  }
+
+  // ── Theme toggle ──
+  var tt = document.getElementById('themeToggle');
+  function curTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function paintToggle() { if (tt) tt.textContent = curTheme() === 'light' ? '☀️' : '🌙'; }
+  paintToggle();
+  if (tt) {
+    tt.addEventListener('click', function () {
+      var next = curTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  // ── Language toggle ──
+  var PH = { zh: '搜索全部日报…', en: 'Search all digests…' };
+  function curLang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+  window.CUR_LANG = curLang();
+  var lt = document.getElementById('langToggle');
+  function applyLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    window.CUR_LANG = lang;
+    if (lt) lt.textContent = lang === 'en' ? '中' : 'EN';
+    if (si) si.setAttribute('placeholder', PH[lang]);
+  }
+  applyLang(curLang());
+  if (lt) {
+    lt.addEventListener('click', function () {
+      var next = curLang() === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
+  // ── Hot-word tags → search ──
+  document.querySelectorAll('.trend-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var term = tag.getAttribute('data-term');
+      if (si) {
+        si.value = term;
+        si.focus();
+        si.dispatchEvent(new Event('input', { bubbles: true }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Voice readout (Web Speech API) ──
+  var synth = window.speechSynthesis;
+  document.querySelectorAll('.speak-btn').forEach(function (btn) {
+    if (!synth) { btn.style.display = 'none'; return; }
+    var label = btn.getAttribute('data-label') || '🔊 朗读';
+    var stop = btn.getAttribute('data-stop') || '⏹ 停止';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) {
+        synth.cancel();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(btn.getAttribute('data-text') || '');
+      u.lang = btn.getAttribute('data-speak-lang') || 'zh-CN';
+      u.rate = 1.0;
+      u.onend = u.onerror = function () {
+        btn.classList.remove('playing');
+        btn.textContent = label;
+      };
+      btn.classList.add('playing');
+      btn.textContent = stop;
+      synth.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+
+  // ── Audio player: lock-screen / car metadata via MediaSession ──
+  document.querySelectorAll('.audio-player audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      if (!('mediaSession' in navigator)) return;
+      var date = audio.getAttribute('data-date') || '';
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Andy 的 AI 早报 · ' + date,
+          artist: 'Andy 的 AI 早报',
+          album: 'Andy 的 AI 早报',
+          artwork: [{ src: BASE + 'podcast-cover.png', sizes: '1400x1400', type: 'image/png' }]
+        });
+      } catch (e) {}
+    });
+  });
+
+  // ── Copy podcast feed URL ──
+  document.querySelectorAll('[data-copy-feed]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = el.getAttribute('data-copy-feed');
+      var done = function () {
+        var old = el.textContent;
+        el.textContent = (window.CUR_LANG === 'en' ? '✓ Copied!' : '✓ 已复制订阅链接');
+        setTimeout(function () { el.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); }
+      else { done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
