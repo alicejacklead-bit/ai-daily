@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-23">Andy 的 AI 早报 · 2026-12-23 周三</span>
+    <button class="cbtn" data-copy="t-2026-12-23">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-23.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-23.mp3" download="2026-12-23.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-23">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-23">Andy 的 AI 早报 · 2026-12-23 周三
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· Opus 5.6 登顶 Intelligence Index，但&quot;信任赤字&quot;同步扩大
+  来源：https://simonwillison.net/2026/Dec/21/claude-5-6/ / https://simonwillison.net/2026/Dec/21/artificial-analysis/ / https://latent.space/p/ainews-claude-opus-sonnet-5-6/ / https://news.ycombinator.com/item?id=51010557 / https://news.ycombinator.com/item?id=51010756 / https://claude.com/changelog/claude-opus-5-6-data-retention / https://www.36kr.com/p/4123331972747272 / https://www.infoq.cn/article/v697jzVFC2VAusJpOJRf?utm_source=rss&amp;utm_medium=article
+· Anthropic 自曝：Agent 已承担约一半 AI 研究工作量，并主动&quot;限速&quot;下一代训练
+  来源：https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work/ / https://www.anthropic.com/news
+· AI 巨头抢在国会变天前游说美国规则
+  来源：https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/ / https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia
+
+🎬 赛道深挖
+· fal 定价页把 Veo 3.1 Fast 拆成三条独立条目
+  来源：https://fal.ai/pricing
+· OpenRouter 主力模型表大洗牌：DeepSeek V4.1 Flash 输出价约 6 倍回调，Claude 5.6 批量档入场
+  来源：https://openrouter.ai/api/v1/models
+· 阿里云百炼 Wan 模型列表：happyoyster-1.5-adventure 替换 1.0
+  来源：https://help.aliyun.com/zh/model-studio/models
+
+🤖 Agent 前沿
+· Meta 给 Muse Agent 开&quot;互相对话&quot;能力：Muse Network
+  来源：https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/ / https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces / https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/
+· LangChain 开源 raven-1：以 450 倍更低成本评估百万 token 级 Agent 轨迹
+  来源：https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories / https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories / https://www.langchain.com/blog/building-a-cli-for-coding-agents
+
+⚡ 快讯
+· Cognition 把编码 Agent Devin 搬上 iPhone 与 iPad：开发者可在移动端派活、审 PR、合并代码，不必坐回电脑前。
+  来源：https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/
+· 约 9,100 个恶意 skill 混入 Agent 技能目录 skills.sh：JFrog 称攻击者用虚假安装量冲上热榜，安装即植入 Windows 恶意程序，窃取浏览器密码、cookie 与钱包数据，平台安全检查未能拦截。
+  来源：https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/
+· OpenAI 发布 GPT-6.2 Cyber 并扩大 Daybreak 安全计划：该模型在 ExploitBench Plus 得 82.7%，领先 Gemini Titanium 与 Mythos 5.2，可在几乎无人类指导下发现并修复编译软件与设备固件漏洞，目前仅限选定企业使用。
+  来源：https://the-decoder.com/vibe-hacking-let-gpt-6-2-cyber-crack-a-routers-firmware-with-almost-no-human-help/ / https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/
+· Google DeepMind 发布面向 AI Agent 的实时安全监督：公布内置安全监督 Agent 的早期评估结果。
+  来源：https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+· Moonshot Kimi K3.2 Flash 跑分追平 Pro，但 token 消耗惊人：Intelligence Index 得 43 分与 Pro 持平，输入定价仅 $0.30/百万 token，但每任务平均生成 27.7 万输出 token，侵蚀成本优势。
+  来源：https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/
+
+💡 今日观察
+🎯 Anthropic 一边用 Opus 5.6 把&quot;智能的单位成本&quot;再砍一半、一边把自家研究外包给 Agent——但开发者对&quot;限制&quot;的反弹，正让最强模型变成最难留人的模型。 今天最值得记的不是 Opus 5.6 的跑分，而是它暴露的结构性矛盾：能力领先（指数第一、成本腰斩）与用户信任（数据保留默认开启、预训练限制）正在脱钩，最强模型未必是留得住的模型。与此同时，Agent 侧出现两条清晰的工程化信号——Meta 把 Agent 通信推向消费级、LangChain 把 Agent 评估成本压到 1/450，说明 Agent 正从&quot;能演示&quot;进入&quot;能规模化运营&quot;的阶段。定价层面，OpenRouter 的分层调价与 fal 的条目拆分共同指向：视频与模型 API 的竞争已从&quot;谁更便宜&quot;转向&quot;谁的计价颗粒度更细&quot;。对做海外 GTM 的平台，合规与计价结构可能比模型本身更早决定胜负。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-22">Andy 的 AI 早报 · 2026-12-22 周二</span>
     <button class="cbtn" data-copy="t-2026-12-22">📋 复制标题</button>
   </div>
