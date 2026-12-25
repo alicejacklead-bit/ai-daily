@@ -36,6 +36,58 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-26">Andy 的 AI 早报 · 2026-12-26 周六</span>
+    <button class="cbtn" data-copy="t-2026-12-26">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-26.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-26.mp3" download="2026-12-26.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-26">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-26">Andy 的 AI 早报 · 2026-12-26 周六
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· DeepSeek V4.1 Flash 在 OpenRouter 上再度调价，批量档首次出现&quot;输入价低于缓存价&quot;的极端低位：OpenRouter 主力模型表今日更新，deepseek-v4.1-flash 由 prompt $0.00000013 / completion $0.00000059 调整为 $0.00000005 / $0.00000024，输出价降幅约 60%；批量档 deepseek-v4.1-flash-1214:batch 报 prompt $0.000000027 / completion $0.000000159。同表 Kimi K3.2 Flash 以 $0.0000003 / $0.0000012 入场，Gemma 4 两个型号（26B-A4B、31B）同步上架并调价。
+  来源：https://openrouter.ai/api/v1/models
+· 荷兰法院命令 Meta 立即停售 AI 智能眼镜，并禁止其用录制内容训练 AI，最高罚 1000 万欧元：法院认定该眼镜的隐蔽设计使人更容易在不知情下被拍摄，Meta 的行为违反 GDPR。
+  来源：https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/
+
+🎬 赛道深挖
+· 阿里云百炼 Wan 模型列表新增&quot;音乐生成&quot;品类，首个模型 happyshrimp-2.0：页面新增&quot;音乐生成&quot;入口及 happyshrimp-2.0 音乐生成模型，描述为&quot;通过提示词描述情绪、故事或曲风生成完整歌曲，支持文生音乐、参考生音乐和音乐编辑&quot;三种模式。页面未披露价格。
+  来源：https://help.aliyun.com/zh/model-studio/models
+· fal 定价页重新上架 Hunyuan 3D 系列，Image-to-3D 报 $0.30/次：新增 Hunyuan 3D Pro Image to 3D、Hunyuan 3D Pro Text to 3D、Hunyuan 3D Rapid Image to 3D 三条，其中标价条目为 $0.30 · 1 generation · no pbr，另有&quot;3.33 generations · no pbr&quot;的换算表述。
+  来源：https://fal.ai/pricing
+· Nvidia 开源 nano-code2video：把代码变成 Blender 里可编辑的 3D 场景：Nvidia 的 Nanolize 团队开源了这一 code-to-video agent，产出的是可在 Blender 中编辑的 3D 场景而非成品视频。官方演示的一段拉力赛车片段（含轮胎物理）动用了 515 个 agent、耗时 33 小时、成本约 $4,500，团队同时推出&quot;nano-skill&quot;试图压低这一成本。
+  来源：https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/
+
+🤖 Agent 前沿
+· Google DeepMind 发布 MultiVerse 基准：最强 Agent 成功率约 70%，近 30% 失败源于&quot;不主动问&quot;：该基准在 Gmail、Slack 等 33 个服务的复刻环境中测试 12 个模型执行日常任务，GPT-6 Astra 以约 70% 成功率领先。研究指出近三成失败并非能力不足，而是 Agent 在信息缺失时不去向用户提问。
+  来源：https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/
+· 阿里研究者用 Omni-CoWork 测试&quot;看会议视频改文件&quot;：最强模型几乎全败，人类大多完成：测试任务是让 Agent 观看会议录像，自主把与会者讨论的修改落到文件上。结果显示即便最好的模型也几乎每次都失败，研究者结论是 Agent 距离可靠的日常办公仍很远。
+  来源：https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/
+
+⚡ 快讯
+· CMU 开源 FlashCUA：把开放模型变成可实时操作电脑的 Agent，无需专门训练，Qwen4-35B-A3B 在单张 B300 上每步约 100 毫秒，约为 OpenAI Skydive 的两倍速度。
+  来源：https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/
+· RSIBench 论文追问&quot;Agent 能否改进自己的 harness&quot;：新基准专门测试 Agent 自我改造工具链的能力及其泛化性，直指递归自我改进的可行性边界。
+  来源：https://huggingface.co/papers/2612.41450
+· 腾讯云 AI 网关新版本：模型、MCP、Agent 三大网关合一：，把云原生服务治理能力延伸到 Agent 时代。
+  来源：https://www.qbitai.com/2026/12/519436.html
+· 教皇利奥圣诞文告点名 AI：，称需要一场&quot;警醒&quot;，AI 治理议题进入宗教领袖的公共发言。
+  来源：https://www.cnn.com/2026/12/25/world/pope-leo-christmas-message-ai-intl
+· 腾讯云联合 MiniMax 完成 20 余项沙箱优化：，为大模型强化学习训练提速。
+  来源：https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&amp;utm_medium=article
+
+💡 今日观察
+🎯 阿里云百炼上线音乐生成、fal 重新上架 Hunyuan 3D——大厂正在把&quot;生成能力&quot;从视频单点扩成多模态货架，API 平台的竞争从&quot;有没有模型&quot;转向&quot;货架够不够宽&quot;。 今天最值得注意的不是某个模型变强，而是&quot;生成能力&quot;正在被拆成货架条目：百炼加音乐、fal 回补 3D，平台竞争从单模型性能转向品类覆盖。与此同时，OpenRouter 上 DeepSeek 批量档把价格压到每百万 token 个位数美元，开源模型的边际价格还在往下走，纯做 API 转售的价差空间被持续挤压。Agent 侧的两份评测（MultiVerse、Omni-CoWork）指向同一个结论：能力不是主要瓶颈，&quot;该问不问&quot;和&quot;多模态到执行&quot;的断层才是——这恰好是视频类能力最容易被高估的地方。Nvidia 的 code2video 则提示了一条反向路径：不追求像素级生成，而是先产出可编辑的 3D 中间态。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-25">Andy 的 AI 早报 · 2026-12-25 周五</span>
     <button class="cbtn" data-copy="t-2026-12-25">📋 复制标题</button>
   </div>
