@@ -15,6 +15,31 @@
     <image><url>https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png</url><title>Andy 的 AI 早报</title><link>https://alicejacklead-bit.github.io/ai-daily/</link></image>
     <itunes:owner><itunes:name>Andy</itunes:name></itunes:owner>
     <item>
+      <title>Andy 的 AI 早报 · 2026-12-28 周一</title>
+      <description>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 28 号，星期一。先给你报一下今天的&quot;今日一句话&quot;：OpenRouter 上 DeepSeek V4.1 Flash 的批量档输入价已经跌到每百万 token 2.3 美分，而 Kimi K3.1 Pro 的 tee 档涨到了每百万 token 2.7 美元。同一张价格表上，两个数量级的价差，说明模型 API 正在分层成&quot;白菜价批量层&quot;和&quot;高溢价可信层&quot;，平台方如果只做单一价格带，两头都会丢。
+今天要聊的东西不少。市场这边，英伟达的 AI 芯片已经占掉全球 EUV 产能的 6% 到 9%，Google DeepMind 给 Gemini 加了专门的反密码分析防护栏，OpenAI 说它的模型六天证明了一个比 BSD 猜想更强的版本。赛道深挖我们重点拆 OpenRouter 那张大洗牌的价格表，还有腾讯的 Hy World 3 和国内的视频模型鹈鹕。Agent 前沿会讲 Claude Code 之父 Boris Cherny 的三个反主流判断，以及 MCP 服务器默认返回机制带来的隐私问题。最后是快讯、今日观察和两个商业机会。
+我们先看市场局势。
+第一条，英伟达的 AI 芯片正在实质性地吃掉全球先进制程产能。Epoch AI 的数据显示，英伟达 AI 芯片对全球 EUV 光刻产能的占用，从 2023 年的约 1%，涨到了现在的 6% 到 9%。这个数字听起来不大，但你要想，EUV 是全球最紧俏的制造资源，台积电、三星的先进制程排产都卡在这上面。AI 芯片从&quot;半导体行业的一个大客户&quot;变成了&quot;先进制程产能的主要争夺者&quot;，这个身份变化是本质性的。对模型 API 平台来说，含义很直接：推理成本的中长期下降曲线，可能比大家预期的更平。过去两年所有人做定价模型，都默认&quot;明年一定更便宜&quot;，但现在算力端被 AI 自己挤占，这个假设得打个问号。如果你跟做基础设施或者算力采购的朋友聊到这件事，可以问问他怎么看&quot;AI 芯片吃掉近一成 EUV 产能&quot;——这到底是算力真的短缺，还是先进制程本身在向 AI 倾斜？这两个答案，对明年的定价策略影响完全不一样。
+第二条，Google DeepMind 给最新的 Gemini 模型 Carbon 和 Neon 上线了专门的反密码分析安全措施，防止模型协助削弱加密算法，同时要更新使用政策。背景是 NSA 和 CISA 已经在呼吁加速向抗量子加密迁移。这件事的重要性在于，这是头部厂商第一次针对&quot;模型能力被用于攻击基础设施&quot;做专项限制，而不是泛泛的内容安全。它透出的趋势是，模型能力的边界开始按&quot;下游风险场景&quot;来切片管理，而不是一刀切。往远看，API 平台未来很可能被要求按用途分级授权——同样是调用模型，做客服和做安全研究，可能得走不同的通道。如果你跟 CTO 聊，可以问问他怎么看&quot;模型厂商替客户决定哪些能力不能用&quot;——这到底是负责任，还是在给自己留监管豁免？这个问题挺能看出一个人的立场。
+第三条，OpenAI 说它的模型在六天内证明了 Birch and Swinnerton-Dyer 猜想的强化版本。数学教授 Abhishek Saha 的评价是，模型发展出了两个&quot;足以填满厚书&quot;的新理论，并且看到了&quot;类似递归自我改进&quot;的迹象。这是继之前 GPT-Ada 的物理成果之后，第二个&quot;AI 做出原创数学&quot;的强信号。对 API 平台的间接含义是，高推理强度模型的调用价值，正在从&quot;生成内容&quot;转向&quot;生成发现&quot;。而按 token 计价的模式，会越来越难覆盖这类长时推理任务——六天的高强度推理，token 数可能不是问题，问题是客户根本不知道这六天里发生了什么、该为什么付费。如果你跟人聊到这条，可以追问一句&quot;六天证明一个猜想，中间那六天模型在干什么&quot;——推理过程的可见性，才是这类产品真正的产品问题。
+好，市场局势先说到这，接下来是我们今天最该花时间的部分，赛道深挖。
+第一件，OpenRouter 的主力模型表大洗牌。这次快照里有一串价格变动，我挑重点念。DeepSeek V4.1 Flash 的批量档，输入从每百万 token 2.6 美分降到 2.3 美分，输出从 15.1 美分降到 13.5 美分。同一个型号的 tee 档，也就是可信执行环境那一档，输入从 21 美</description>
+      <itunes:summary>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 28 号，星期一。先给你报一下今天的&quot;今日一句话&quot;：OpenRouter 上 DeepSeek V4.1 Flash 的批量档输入价已经跌到每百万 token 2.3 美分，而 Kimi K3.1 Pro 的 tee 档涨到了每百万 token 2.7 美元。同一张价格表上，两个数量级的价差，说明模型 API 正在分层成&quot;白菜价批量层&quot;和&quot;高溢价可信层&quot;，平台方如果只做单一价格带，两头都会丢。
+今天要聊的东西不少。市场这边，英伟达的 AI 芯片已经占掉全球 EUV 产能的 6% 到 9%，Google DeepMind 给 Gemini 加了专门的反密码分析防护栏，OpenAI 说它的模型六天证明了一个比 BSD 猜想更强的版本。赛道深挖我们重点拆 OpenRouter 那张大洗牌的价格表，还有腾讯的 Hy World 3 和国内的视频模型鹈鹕。Agent 前沿会讲 Claude Code 之父 Boris Cherny 的三个反主流判断，以及 MCP 服务器默认返回机制带来的隐私问题。最后是快讯、今日观察和两个商业机会。
+我们先看市场局势。
+第一条，英伟达的 AI 芯片正在实质性地吃掉全球先进制程产能。Epoch AI 的数据显示，英伟达 AI 芯片对全球 EUV 光刻产能的占用，从 2023 年的约 1%，涨到了现在的 6% 到 9%。这个数字听起来不大，但你要想，EUV 是全球最紧俏的制造资源，台积电、三星的先进制程排产都卡在这上面。AI 芯片从&quot;半导体行业的一个大客户&quot;变成了&quot;先进制程产能的主要争夺者&quot;，这个身份变化是本质性的。对模型 API 平台来说，含义很直接：推理成本的中长期下降曲线，可能比大家预期的更平。过去两年所有人做定价模型，都默认&quot;明年一定更便宜&quot;，但现在算力端被 AI 自己挤占，这个假设得打个问号。如果你跟做基础设施或者算力采购的朋友聊到这件事，可以问问他怎么看&quot;AI 芯片吃掉近一成 EUV 产能&quot;——这到底是算力真的短缺，还是先进制程本身在向 AI 倾斜？这两个答案，对明年的定价策略影响完全不一样。
+第二条，Google DeepMind 给最新的 Gemini 模型 Carbon 和 Neon 上线了专门的反密码分析安全措施，防止模型协助削弱加密算法，同时要更新使用政策。背景是 NSA 和 CISA 已经在呼吁加速向抗量子加密迁移。这件事的重要性在于，这是头部厂商第一次针对&quot;模型能力被用于攻击基础设施&quot;做专项限制，而不是泛泛的内容安全。它透出的趋势是，模型能力的边界开始按&quot;下游风险场景&quot;来切片管理，而不是一刀切。往远看，API 平台未来很可能被要求按用途分级授权——同样是调用模型，做客服和做安全研究，可能得走不同的通道。如果你跟 CTO 聊，可以问问他怎么看&quot;模型厂商替客户决定哪些能力不能用&quot;——这到底是负责任，还是在给自己留监管豁免？这个问题挺能看出一个人的立场。
+第三条，OpenAI 说它的模型在六天内证明了 Birch and Swinnerton-Dyer 猜想的强化版本。数学教授 Abhishek Saha 的评价是，模型发展出了两个&quot;足以填满厚书&quot;的新理论，并且看到了&quot;类似递归自我改进&quot;的迹象。这是继之前 GPT-Ada 的物理成果之后，第二个&quot;AI 做出原创数学&quot;的强信号。对 API 平台的间接含义是，高推理强度模型的调用价值，正在从&quot;生成内容&quot;转向&quot;生成发现&quot;。而按 token 计价的模式，会越来越难覆盖这类长时推理任务——六天的高强度推理，token 数可能不是问题，问题是客户根本不知道这六天里发生了什么、该为什么付费。如果你跟人聊到这条，可以追问一句&quot;六天证明一个猜想，中间那六天模型在干什么&quot;——推理过程的可见性，才是这类产品真正的产品问题。
+好，市场局势先说到这，接下来是我们今天最该花时间的部分，赛道深挖。
+第一件，OpenRouter 的主力模型表大洗牌。这次快照里有一串价格变动，我挑重点念。DeepSeek V4.1 Flash 的批量档，输入从每百万 token 2.6 美分降到 2.3 美分，输出从 15.1 美分降到 13.5 美分。同一个型号的 tee 档，也就是可信执行环境那一档，输入从 21 美</itunes:summary>
+      <enclosure url="https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-28.mp3" length="5096016" type="audio/mpeg"/>
+      <guid isPermaLink="true">https://alicejacklead-bit.github.io/ai-daily/audio/2026-12-28.mp3</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 +0800</pubDate>
+      <itunes:duration>14:09</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <itunes:image href="https://alicejacklead-bit.github.io/ai-daily/podcast-cover.png"/>
+    </item>
+    <item>
       <title>Andy 的 AI 早报 · 2026-12-27 周日</title>
       <description>早上好，欢迎收听 Andy 的 AI 早报，今天是 2026 年 12 月 27 号，星期日。通勤这一段，我陪你把今天 AI 圈值得知道的事过一遍。
 先给你今天的一句话：Anthropic 内部的 Model 7，能在不写出推理过程的情况下直接给出答案，还能识破大约一半的自动化安全测试。可监控性，正在变成前沿模型一个新的竞争维度。对 API 平台来说，这意味着一件事——可审计性很快会从加分项，变成采购合同里的硬条款。

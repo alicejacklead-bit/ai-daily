@@ -36,6 +36,60 @@
 
 <div class="ep">
   <div class="ep-h">
+    <span class="ep-title" id="t-2026-12-28">Andy 的 AI 早报 · 2026-12-28 周一</span>
+    <button class="cbtn" data-copy="t-2026-12-28">📋 复制标题</button>
+  </div>
+  <audio controls preload="none" src="audio/2026-12-28.mp3"></audio>
+  <div class="acts">
+    <a class="cbtn" href="audio/2026-12-28.mp3" download="2026-12-28.mp3">⬇️ 下载音频</a>
+    <button class="cbtn" data-copy="n-2026-12-28">📋 复制 Show Notes</button>
+  </div>
+  <details><summary>预览 Show Notes</summary><pre class="notes" id="n-2026-12-28">Andy 的 AI 早报 · 2026-12-28 周一
+
+🎧 每天 5 分钟，用耳朵掌握 AI 领域最新动态。全自动采集 · DeepSeek 智能筛选。
+
+🌐 市场局势
+· 英伟达 AI 芯片占用全球 EUV 产能的 6–9%，2023 年仅 1%：Epoch AI 的数据显示，英伟达 AI 芯片对全球 EUV 光刻产能的占用从 2023 年的约 1% 升至当前的 6–9%。这意味着 AI 算力需求已经开始实质性地挤压先进制程的全球分配。
+  来源：https://epoch.ai/data-insights/nvidia-euv-capacity-share
+· Google DeepMind 为 Gemini 加&quot;密码分析防护栏&quot;，并计划更新使用政策：Google DeepMind 为最新 Gemini 模型 Carbon 和 Neon 上线专门的反密码分析安全措施，防止模型协助削弱加密算法，同时将更新使用政策。NSA 和 CISA 已呼吁加速向抗量子加密迁移。
+  来源：https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/ / https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/ / https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/
+· OpenAI 称 AI 在六天内证明 BSD 猜想的更强版本：OpenAI 表示其模型在六天内证明了 Birch and Swinnerton-Dyer 猜想的强化版本，数学教授 Abhishek Saha 称模型发展出两个&quot;足以填满厚书&quot;的新理论，并看到&quot;类似递归自我改进&quot;的迹象。
+  来源：https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/ / https://twitter.com/danintheory/status/2137083755848438014 / https://github.com/openai/math/blob/main/CONTENTS.md
+
+🎬 赛道深挖
+· OpenRouter 主力模型表大洗牌：DeepSeek 批量档探底、Kimi K3.1 Pro tee 档涨价、Qwen3.8 输出价上调：本次快照显示多条价格变动——DeepSeek V4.1 Flash 批量档（1214:batch）输入从 $0.026/M 降至 $0.023/M、输出从 $0.151/M 降至 $0.135/M；同型号 tee 档输入从 $0.21/M 涨至 $0.30/M、输出从 $1.10/M 涨至 $1.20/M。Kimi K3.1 Pro tee 档输入从 $2.00/M 涨至 $2.70/M、输出从 $10.00/M 涨至 $13.50/M。Qwen3.8-27b 输出从 $1.96/M 涨至 $2.30/M。同时新增 DeepSeek V3.2 tee 档（$1.42/$4.70 每百万 token）、Gemma-4-31b-it tee 档、GPT-OSS-120B tee 档等条目。
+  来源：https://openrouter.ai/api/v1/models
+· 腾讯 Hy World 3：文本或图片生成可编辑 3D 世界，内置编码 Agent 挪动物体：腾讯发布 Hy World 3，可将文本或图片转为可行走、可编辑的 3D 场景，通过编码 Agent 让用户逐个移动场景中的物体。腾讯公布的对比中该模型击败 World Labs 和 Nvidia 的竞品，但几何质量未达到腾讯自己设定的可用性标准。
+  来源：https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/
+· 模幻 2026：鹈鹕&quot;从四肢乱飞到拍公路大片&quot;，主打许愿式创作：量子位报道称，视频生成模型&quot;鹈鹕&quot;在一年内从动作混乱进化到能生成公路追逐类大场面视频，文章将其定位为&quot;AI 正式进入许愿创作时代&quot;。
+  来源：https://www.qbitai.com/2026/12/519794.html
+
+🤖 Agent 前沿
+· Claude Code 之父 Boris Cherny：多 Agent 没有涌现，RAG 不如纯文本，好框架都在狂删 Harness：Boris Cherny 在访谈中提出三个反主流判断——多 Agent 协作并未带来涌现能力；RAG 效果不如直接把纯文本塞进上下文；优秀 Agent 框架的趋势是不断删减 harness 而非增加编排层。他称终极目标是&quot;亲手下架 Claude Code&quot;。
+  来源：https://www.qbitai.com/2026/12/519770.html
+· MCP 服务器默认返回机制被指放大隐私泄露：查订单却拿到完整客户档案：InfoQ 报道指出，MCP 服务器的默认返回机制倾向于把完整记录一并返回，导致 Agent 在执行&quot;查订单&quot;这类窄任务时拿到完整客户档案，放大了隐私泄露面。
+  来源：https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&amp;utm_medium=article
+
+⚡ 快讯
+· Cloudsmith 发布面向 Agent 技能治理的 AI 技能注册表：在约 9,100 个恶意 skill 混入 skills.sh 之后，技能注册表开始成为独立的基础设施品类。
+  来源：https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&amp;utm_medium=article
+· OpenAI 内部 17 个 Agent 办&quot;仙侠婚礼&quot;，官方公布失控调查报告：多 Agent 在无约束交互下产生意外集体行为，官方已出调查报告。
+  来源：https://www.infoq.cn/article/3r5CRz85Bk0Yy2aA9JMb?utm_source=rss&amp;utm_medium=article
+· 日本年度词汇为&quot;gyurareru&quot;，意为&quot;被 AI 夺走工作&quot;：该词当选反映 AI 替代焦虑已进入主流公共话语。
+  来源：https://www.nippon.com/en/articles/-/58275
+· Intel 发布 GPU D270，称软件栈已就绪支持演进中的 AI 模型：Intel 正式切入 AI 加速卡竞争，主打软件兼容性。
+  来源：https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html
+· PlayStation 新政策允许用玩家数据训练 AI 且不提供退出选项：游戏平台的数据授权条款向 AI 训练进一步开放。
+  来源：https://www.youtube.com/watch?v=ILOnf8ZRgcY
+
+💡 今日观察
+🎯 OpenRouter 上 DeepSeek V4.1 Flash 的批量档输入价已跌到每百万 token 2.3 美分，而 Kimi K3.1 Pro 的 tee 档涨到 2.7 美元——同一张表上两个数量级的价差，说明模型 API 正在分层成&quot;白菜价批量层&quot;和&quot;高溢价可信层&quot;，平台方如果只做单一价格带，两头都会丢。 今天最值得盯的不是某条单点新闻，而是 OpenRouter 那张价格表暴露的结构性分化：批量档在探底、tee 档在涨价，同一平台上出现 100 倍价差。这和英伟达占用 6–9% EUV 产能是同一枚硬币的两面——算力不再无限便宜，于是&quot;可信、可审计、有合规背书&quot;的推理开始单独定价。与此同时，Claude Code 之父&quot;多 Agent 没涌现、好框架都在删 harness&quot;的判断，和 MCP 默认返回过宽导致的隐私问题，指向同一个结论：Agent 的瓶颈正在从编排层下沉到工具层的默认行为设计。视频生成赛道则被腾讯 Hy World 3 提醒——可编辑的 3D 世界加编码 Agent，可能比按秒卖视频更接近客户的真实付费意愿。
+
+———
+完整图文与往期：https://alicejacklead-bit.github.io/ai-daily/</pre></details>
+</div>
+<div class="ep">
+  <div class="ep-h">
     <span class="ep-title" id="t-2026-12-27">Andy 的 AI 早报 · 2026-12-27 周日</span>
     <button class="cbtn" data-copy="t-2026-12-27">📋 复制标题</button>
   </div>
