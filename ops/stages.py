@@ -105,13 +105,15 @@ def quality(log) -> dict:
     cfg = _cfg()
     q = cfg["quality"]
     date = C.today()
+    from scripts.editorial_v2 import COLUMNS, START
+    v2 = date >= START
     problems: list[str] = []
 
     md, md_en, page = _md(date), _md_en(date), _page(date)
     for path, label in ((md, "中文版"), (md_en, "英文版")):
         if not path.exists():
             problems.append(f"{label}缺失 ({path.name})")
-        elif len(path.read_text(encoding="utf-8")) < q["min_md_chars"]:
+        elif not v2 and len(path.read_text(encoding="utf-8")) < q["min_md_chars"]:
             problems.append(f"{label}过短 ({path.stat().st_size} B)")
 
     if not page.exists():
@@ -121,7 +123,7 @@ def quality(log) -> dict:
         size = len(html.encode())
         if size < q["min_html_bytes"]:
             problems.append(f"网页过小 ({size} B)")
-        for marker in ("市场局势", "赛道深挖", "今日观察"):
+        for marker in (("今日观察",) if v2 else ("市场局势", "赛道深挖", "今日观察")):
             if marker not in html:
                 problems.append(f"网页缺少分区 {marker}")
 
@@ -130,7 +132,22 @@ def quality(log) -> dict:
 
     text = md.read_text(encoding="utf-8")
     titles = _titles(text)
-    if len(titles) < 6:
+    if v2:
+        headings = re.findall(r"^## [^\s]+ (.+)$", text, re.M)
+        if headings != [zh for _, _, zh, _, _ in COLUMNS]:
+            problems.append("综合版六类栏目缺失、重复或顺序不符")
+        else:
+            from scripts.editorial_v2 import EMPTY
+            blocks = re.split(r"^## .+$", text, flags=re.M)[1:]
+            for heading, block in zip(headings, blocks):
+                entries = re.split(r"^- \*\*", block.split("\n### ", 1)[0], flags=re.M)[1:]
+                if not entries and EMPTY not in block:
+                    problems.append(f"{heading}缺少内容或留空说明")
+                for entry in entries:
+                    if not all(re.search(rf"^\s+- {key}[：:]\s*\S", entry, re.M) for key in ("重要性", "为什么重要", "谈资角度", "来源")):
+                        problems.append(f"{heading}有条目缺星级、分析、切入点或来源")
+                        break
+    if len(titles) < (1 if v2 else 6):
         problems.append(f"资讯条目过少 ({len(titles)})")
 
     # cross-day dedupe against the previous 5 editions

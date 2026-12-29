@@ -53,7 +53,7 @@ Doubao-Seed-World-1.0 接入教程
 Image Process（图像处理）
 私域知识库搜索 Knowledge Search
 Apply Patch（代码补丁工具）
-云部署 MCP / Remote MCP
+云部署 MCP（Remote MCP）
 Function Calling（函数调用）
 进阶使用
 深度思考
@@ -213,6 +213,11 @@ GLM-5.3-Flash ​
 0.23 ​
 2.80 ​
 GLM-5.2 ​
+Kimi-K3.2-Flash ​
+缓存写入（5min） ​
+2.00 元/M token ​
+缓存写入（1h） ​
+4.00 元/M token ​
 Kimi-K3.1-Pro ​
 13.00 ​
 1.30 ​
@@ -242,6 +247,7 @@ DeepSeek-V4-Flash正式版 ​
 + 缓存命中(音频)单价 * 缓存命中(音频)token # 音频缓存命中费用 ​
 + 缓存存储单价 * 缓存存储token * 时长 # 缓存存储费用 ​
 + 输出单价 * 输出token # 输出费用 ​
+Kimi-K3.2-Flash 的在线推理费用还包括缓存写入费，按成功写入的 token 数和所选有效期档位的单价计算，不按存储时长累计。档位说明见 设置缓存有效期 。 ​
 分段计费：部分模型适用，不同输入长度（和输出长度），token 单价不同： ​
 举例：请求输入 200K tokens，输出 14K tokens，满足 输入长度 (128, 256] 条件，模型输入输出 token 按照：输入 2.4 元/M token，输出 24 元/M token 单价计费。 ​
 常见问题： 如何查看历史调用的输入输出长度的区间分布？ ​
@@ -439,9 +445,9 @@ Doubao-Seed-World-1.0 目前处于邀测阶段，如需调用 API，请联系您
 单价 ​
 Doubao-Seed-World-1.0 ​
 世界初始化 ​
-XX 元/次 ​
+** 元/次 ​
 实时交互 ​
-XX 元/M token ​
+** 元/M token ​
 总费用 = 世界初始化费用 + 实时交互费用。 ​
 实时交互 token 用量 ≈ 视频时长（秒）× 宽度（像素）× 高度（像素）× 帧率（fps）÷ 1024。 ​
 例如，在分辨率为 1280 × 720、帧率为 24 fps 时，1 秒实时交互产生约 21,600 个 token。 ​

@@ -998,7 +998,7 @@ def parse_digest(text: str) -> dict:
     observation = " ".join(observation_lines)
     if headline:
         observation = f"🎯 {headline} {observation}".strip()
-    return {"categories": categories, "observation": observation,
+    return {"categories": categories, "observation": observation, "headline": headline,
             "insights": insights}
 
 
@@ -1672,6 +1672,17 @@ def generate_site(root: Path | None = None) -> None:
                               en_digest=parsed_by_date_en.get(date_str),
                               has_audio=date_str in audio_dates)
         (docs_daily_dir / f"{date_str}.html").write_text(html, encoding="utf-8")
+
+    # The C reading preview consumes the newest structured Global edition.
+    if dates:
+        from editorial_v2 import START, reader_payload
+        latest = dates[-1]
+        payload = reader_payload(parsed_by_date[latest], latest, latest in audio_dates) if latest >= START else None
+        if payload is not None:
+            target = docs_dir / "global-reader.json"
+            tmp = target.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(target)
 
     # Index with latest digest inline + trending hot words
     latest_digest = parsed_by_date[dates[-1]] if dates else {}

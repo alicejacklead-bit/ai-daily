@@ -12,6 +12,8 @@ import re
 import requests
 
 
+from editorial_v2 import COLUMNS, EMPTY, START, routine_price
+
 SYSTEM_PROMPT = """你是一位资深 AI 行业分析师，为一位 AI 模型 API 平台（以视频生成模型为主）的海外 GTM 负责人写每日简报。
 他读简报有四个目的：
 1. 看懂市场局势：头部厂商和模型竞争、价格走势、资本流向、政策变化；
@@ -80,6 +82,7 @@ TRANSLATE_PROMPT = """You translate one section of a Chinese AI news digest into
 Rules:
 1. Faithful, item-for-item translation: same number of items, same order, same star ratings, same URLs (copy every URL exactly).
 2. Headings keep their emoji and map exactly: "## 🌐 市场局势" -> "## 🌐 Market Landscape"; "## 🎬 赛道深挖" -> "## 🎬 Track Deep Dive"; "## 🤖 Agent 前沿" -> "## 🤖 Agent Frontier"; "## ⚡ 快讯" -> "## ⚡ Quick Hits"; "### 今日观察" -> "### Today's Take"; "### 商业机会" -> "### Opportunities".
+For the six-column edition use these exact heading mappings: {new_heading_map}. Preserve empty-column notes.
 3. The opening line "> 🎯 今日一句话：..." becomes "> 🎯 One-liner: ...".
 4. Item field labels map exactly: 重要性 -> Importance; 为什么重要 -> Why it matters; 谈资角度 -> Talking point; 来源 -> Source. Keep the same indentation and bullet shape:
 - **[Title]**: what happened.
@@ -89,6 +92,40 @@ Rules:
   - Source: [Source Name](URL)
 5. Keep proper nouns as they are. Output only the translated Markdown, nothing before or after it.
 """
+
+
+def editorial_prompt(edition):
+    if edition < START:
+        return SYSTEM_PROMPT
+    weights = "\n".join(f"- {zh}：{weight}%" for _, _, zh, _, weight in COLUMNS)
+    headings = "\n".join(f"## {emoji} {zh}" for _, emoji, zh, _, _ in COLUMNS)
+    return f"""你是 Andy 的 AI 早报（综合行业版）主编。面向 AI 从业者、创业者及关注职业成长的读者。
+以下权重是跨期的选题方向，不是配额；按证据、实质变化和读者价值取舍，宁缺毋滥：
+{weights}
+行业关注模型重大发布、政策、竞争和市场变化；产品关注具体使用场景、落地和用户反馈；创业关注商业模式、定价策略、分发与可复核实践；Agent 关注可复用工作流、自动化与限制；成长关注 AI 带来的职业、技能与学习方法变化，不收鸡汤；技术关注真正有产业影响的基础技术和研究，说明证据和局限。
+例行 API 报价、模型调价、套餐小改、表格监控默认不入选；仅在能说明显著行业或用户影响时作为例外，同一期至多一条纯报价事件。不要把所有栏目都写成 API 视角。重大模型发布即使涉及定价也不应因此遗漏。
+同一事件只进一个栏目；近期已报的仅收实质新进展。每条讲清事实与推断的区别，勿编数字；来源 URL 必须逐字复制输入。不能把社区自述当已证实事实。
+先写 > 🎯 今日一句话：...，再原样依次输出以下六个二级标题：
+{headings}
+栏目没有合格条目时只写「{EMPTY}」，不凑数。每条都严格按格式（禁止将星级、分析、切入点或来源省略）：
+- **标题**：发生了什么，写清主体、变化和必要上下文。
+  - 重要性：★★★★☆ / 5（按实际重要度给 1–5 星，不照抄示例）
+  - 为什么重要：说明行业、产品或职业影响，区分事实与推断。
+  - 谈资角度：一个适合商务交流的具体问题或切入点，不提客户或内部业务。
+  - 来源：[来源名](原始URL)
+最后是 ### 今日观察 和 ### 商业机会，内容基于本期事实推断，不承诺结论。不输出其他栏目或说明。"""
+
+
+def prioritize_global_candidates(data):
+    news = data.get("news", [])
+    ordinary = [item for item in news if not routine_price(item)]
+    pricing = sorted((item for item in news if routine_price(item)),
+                     key=lambda item: -item.get("importance_hint", 3))
+    return {**data, "news": ordinary + pricing[:3]}
+
+
+TRANSLATE_PROMPT = TRANSLATE_PROMPT.replace("{new_heading_map}", "; ".join(
+    f"## {emoji} {zh} -> ## {emoji} {en}" for _, emoji, zh, en, _ in COLUMNS))
 
 
 def _chat(system, user, max_tokens=8192, temperature=0.7):
@@ -256,7 +293,7 @@ def summarize(data, date_str, recent_titles=None):
     """
     model = os.environ.get("API_MODEL", "deepseek-chat")
 
-    raw_content = format_raw_content(data)
+    raw_content = format_raw_content(prioritize_global_candidates(data) if date_str >= START else data)
     if not raw_content.strip():
         return (
             f"# AI Daily Digest - {date_str}\n\n> No content fetched today.\n",
@@ -266,7 +303,7 @@ def summarize(data, date_str, recent_titles=None):
     user_prompt = f"""今天是 {date_str}。
 
 以下是今天收集到的 AI 领域原始资讯，请整理成每日简报。
-按系统提示里的四个分区筛选，宁少勿凑：
+按系统提示里的分区筛选，宁少勿凑：
 
 {raw_content}"""
     if recent_titles:
@@ -274,7 +311,7 @@ def summarize(data, date_str, recent_titles=None):
             f"- {t}" for t in recent_titles)
 
     print(f"Calling {model} for the Chinese digest...")
-    zh_text, reason = _chat(SYSTEM_PROMPT, user_prompt)
+    zh_text, reason = _chat(editorial_prompt(date_str), user_prompt)
     zh_text = _trim_partial(zh_text, reason, "Chinese digest")
     zh_text, report = verify_sources(zh_text, data)
     print(f"[verify] dropped {len(report['links_dropped'])} unverified links, "

@@ -11,6 +11,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import feedparser
 import requests
 
+from editorial_v2 import routine_price
+
 
 AI_KEYWORDS = [
     "ai", "ml", "llm", "gpt", "transformer", "neural", "deep-learning",
@@ -22,7 +24,7 @@ AI_KEYWORDS = [
 HIGH_SIGNAL_KEYWORDS = [
     "release", "launch", "open source", "benchmark", "state-of-the-art",
     "sota", "reasoning", "inference", "agent", "multimodal", "model",
-    "api", "eval", "safety", "chip", "funding", "acquisition",
+    "eval", "safety", "chip", "funding", "acquisition",
     "发布", "开源", "融资", "收购", "基准", "推理", "模型", "智能体",
     "多模态", "安全", "芯片",
 ]
@@ -35,9 +37,9 @@ FOCUS_KEYWORDS = [
     "视频生成", "文生视频", "图生视频", "视频模型", "ai视频", "ai 视频",
     # 图像生成
     "image generation", "text-to-image", "image model", "图像生成", "文生图", "生图",
-    # 模型 API 与定价
-    "api pricing", "price cut", "pricing", "per token", "rate limit", "inference cost",
-    "api", "定价", "降价", "价格", "调用", "推理成本",
+    # 产品落地、创业实践和技能变化
+    "case study", "product launch", "startup", "go-to-market", "customer adoption",
+    "workplace", "upskilling", "career", "产品落地", "用户案例", "创业", "职业发展", "技能学习",
     # AI Agent
     "agent", "agentic", "智能体",
     # AI 创作工具
@@ -108,6 +110,8 @@ def estimate_importance(category, title, summary, source):
     if is_focus(title, summary):
         score += 1
 
+    if routine_price({"title": title, "source": source}):
+        score -= 2
     return max(1, min(5, score))
 
 
@@ -291,6 +295,11 @@ def fetch_rss_feed(feed_url, source_name, max_items=10, cutoff_hours=24):
             else:
                 # 没有发布时间就无法核实是否在时间窗内，宁缺毋滥
                 continue
+            if source_name == "Lenny’s Newsletter" and not re.search(
+                r"\b(?:AI|LLM|agentic|ChatGPT|Claude|Gemini|generative AI)\b",
+                entry.get("title", "") + " " + clean_text(entry.get("summary", "")), re.I
+            ):
+                continue
             items.append(make_item(
                 category="news",
                 title=entry.get("title", ""),
@@ -437,6 +446,11 @@ RSS_SOURCES = [
     # ── 社区（best-effort，云端 IP 可能被限流，失败自动跳过）─────────────────
     ("https://www.reddit.com/r/LocalLLaMA/top/.rss?t=day",           "r/LocalLLaMA",      6, NEWS_H),
     ("https://www.reddit.com/r/aivideo/top/.rss?t=day",              "r/aivideo",         6, NEWS_H),
+
+    # ── 产品案例、创业方法及 AI 职业实践（低频源）
+    (rsshub("/36kr/search/articles/AI创业"), "36Kr AI 创业", 5, SLOW_H),
+    (rsshub("/36kr/search/articles/AI职业"), "36Kr AI 职业", 5, SLOW_H),
+    ("https://www.lennysnewsletter.com/feed", "Lenny’s Newsletter", 4, SLOW_H),
 
     # ── Agent 前沿（周更为主，72 小时）───────────────────────────────────────
     ("https://www.latent.space/feed",                                "Latent Space",      4, SLOW_H),
