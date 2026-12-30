@@ -31,7 +31,7 @@ decision-model 结构化决策
 视觉
 图像与视频生成
 通过文本或图片生成图像与视频，支持编辑、参考与高分辨率输出
-qwen-image-3.0-pro 图像生成
+qwen-image-3.5 图像生成、持续编辑与透明背景输出
 wan2.7-image-pro 图像生成
 happywan 视频生成
 happywan-prime 视频生成
@@ -48,13 +48,12 @@ happyoyster-1.0-acting 角色演绎 邀测
 语音识别
 将语音转换为文本，覆盖实时语音输入、持续转写和录音文件识别等场景
 qwen-audio-3.1-asr-flash-message 实时语音识别
-qwen-audio-3.1-asr-flash-streaming 实时语音识别
-qwen-audio-3.1-asr-flash 非实时语音识别
+qwen-audio-4-asr-streaming 实时语音识别
+qwen-audio-4-asr 非实时语音识别
 qwen-audio-3.1-asr-flash-filetrans 非实时语音识别
 语音合成
 适用于有声阅读、语音播报、虚拟人等场景
-qwen-audio-3.1-tts-plus 实时、非实时
-qwen-audio-3.1-tts-flash 实时、非实时
+qwen-audio-4-tts 实时、非实时
 音频理解
 通过提示词分析语音、环境声和音乐内容。
 qwen-audio-3.1-understanding 音频转写、描述与问答
@@ -66,7 +65,7 @@ qwen-audio-3.1-captioner 语音、音效和背景声标注
 qwen-audio-3.1-tts-next 完整场景声音生成
 语音转语音
 端到端语音对话，无需分别调用 ASR 和 TTS
-qwen-audio-3.1-live 实时双工语音对话，支持委派后台任务
+qwen-audio-4-live 全双工语音对话，支持双向打断和任务委派
 qwen-audio-3.1-realtime-plus 语音转语音
 qwen3.5-omni-plus 语音转语音
 qwen3.8-omni-flash-realtime 语音转语音

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andy 的 AI 早报 · 2026-12-31</title>
+  <meta name="description" content="AI领域2026-12-31每日简报，涵盖行业新闻、重要论文与开源项目。">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      } catch (e) {}
+      try {
+        var lng = localStorage.getItem('lang');
+        if (!lng) lng = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', lng);
+        if (lng === 'en') document.documentElement.setAttribute('lang', 'en');
+      } catch (e) { document.documentElement.setAttribute('data-lang', 'zh'); }
+    })();
+  </script>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-soft: #c9d1d9;
+  --card: #161b22;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --header-bg: rgba(13,17,23,0.95);
+  --hover: #1c2230;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1f2328;
+  --text-muted: #656d76;
+  --text-soft: #3d444d;
+  --card: #f6f8fa;
+  --border: #d8dee4;
+  --border-strong: #d0d7de;
+  --header-bg: rgba(255,255,255,0.92);
+  --hover: #eaeef2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background .2s, color .2s;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Reading progress bar ── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #58a6ff, #bc8cff);
+  z-index: 200;
+  transition: width .1s linear;
+}
+
+/* ── Header ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+.site-header .logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.site-header .logo a { color: inherit; }
+.site-header .logo a:hover { text-decoration: none; }
+.site-header .logo span { color: #58a6ff; }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Search ── */
+.search-box { position: relative; }
+.search-box input {
+  width: 220px;
+  max-width: 50vw;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color .15s, width .15s;
+}
+.search-box input:focus { border-color: #58a6ff; width: 280px; }
+.search-results {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  width: 360px;
+  max-width: 80vw;
+  max-height: 420px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 150;
+}
+.search-results.active { display: block; }
+.sr-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--hover); text-decoration: none; }
+.sr-date { font-size: 11px; color: var(--text-muted); }
+.sr-title { font-size: 13px; color: var(--text); line-height: 1.4; }
+.sr-cat { font-size: 11px; color: #58a6ff; }
+.sr-empty, .sr-hint { padding: 14px; font-size: 13px; color: var(--text-muted); text-align: center; }
+
+/* ── Date picker ── */
+.date-picker {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px 10px;
+  outline: none;
+  cursor: pointer;
+}
+.date-picker:focus { border-color: #58a6ff; }
+
+.site-header nav { display: flex; gap: 8px; }
+.site-header nav a {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.site-header nav a:hover { background: var(--border); color: var(--text); text-decoration: none; }
+
+/* ── Theme / language toggle ── */
+.theme-toggle, .lang-toggle {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 15px;
+  height: 34px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle { width: 34px; }
+.lang-toggle { padding: 0 12px; font-size: 13px; font-weight: 600; min-width: 42px; }
+.theme-toggle:hover, .lang-toggle:hover { border-color: #58a6ff; }
+
+/* ── Language content toggle ── */
+html[data-lang="en"] [data-lang-content="zh"] { display: none; }
+html[data-lang="zh"] [data-lang-content="en"] { display: none; }
+
+/* ── Hot words / trends ── */
+.trends {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin: 8px 0 8px;
+}
+.trends .trends-head {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 16px;
+}
+.trends .trends-head h2 { font-size: 15px; font-weight: 700; color: var(--text); }
+.trends .trends-head .sub { font-size: 12px; color: var(--text-muted); }
+.trend-tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.trend-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, transform .15s, color .15s;
+  user-select: none;
+}
+.trend-tag:hover { border-color: #58a6ff; color: #58a6ff; transform: translateY(-1px); }
+.trend-tag .cnt {
+  font-size: 11px; color: #fff;
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-radius: 999px; padding: 1px 7px;
+}
+.trend-tag.s1 { font-size: 13px; }
+.trend-tag.s2 { font-size: 14px; }
+.trend-tag.s3 { font-size: 16px; font-weight: 600; }
+
+/* ── Audio player (voice broadcast) ── */
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.25);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 0 0 28px;
+}
+.audio-player .ap-label {
+  font-size: 14px; font-weight: 600; color: #58a6ff;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.audio-player .ap-sub { font-size: 12px; color: var(--text-muted); }
+.audio-player audio { flex: 1; min-width: 220px; height: 38px; }
+.audio-player .ap-text { display: flex; flex-direction: column; gap: 2px; }
+
+/* Subscribe-to-podcast button */
+.podcast-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 13px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color .15s, transform .15s;
+}
+.podcast-cta:hover { border-color: #58a6ff; transform: translateY(-1px); text-decoration: none; }
+.podcast-cta.primary {
+  background: linear-gradient(135deg, #1f6feb, #bc8cff);
+  border-color: transparent; color: #fff; font-weight: 600;
+  font-size: 14px; padding: 11px 24px;
+}
+.podcast-cta.primary:hover { border-color: transparent; filter: brightness(1.08); }
+.podcast-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.podcast-hint {
+  margin-top: 14px; font-size: 12px; color: var(--text-muted);
+  word-break: break-all;
+}
+.podcast-hint code {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px 6px; color: var(--text-soft);
+}
+.audio-badge { font-size: 13px; margin-left: 6px; }
+
+/* ── Speak (TTS) button ── */
+.speak-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  background: var(--bg);
+  border: 1px solid rgba(88,166,255,.35);
+  border-radius: 999px;
+  color: #58a6ff;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.speak-btn:hover { background: rgba(88,166,255,.1); }
+.speak-btn.playing { border-color: #f85149; color: #f85149; }
+
+/* ── Layout ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #58a6ff, #bc8cff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+.hero p { color: var(--text-muted); font-size: 16px; }
+.hero .stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 24px;
+}
+.hero .stat .num { font-size: 24px; font-weight: 700; color: var(--text); }
+.hero .stat .lbl { font-size: 12px; color: var(--text-muted); }
+
+/* ── Section heading ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin: 48px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Date grid (archive) ── */
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+.date-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color .2s, transform .2s;
+  display: block;
+  color: inherit;
+}
+.date-card:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.date-card .date-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.date-card .weekday { font-size: 12px; color: var(--text-muted); }
+.date-card .latest-badge {
+  display: inline-block;
+  font-size: 11px;
+  background: #1f6feb;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+
+/* ── Day hero ── */
+.day-hero { margin-bottom: 24px; }
+.day-hero .date-str {
+  font-size: 13px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px;
+}
+.day-hero h1 { font-size: 28px; font-weight: 700; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-bar .tab {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .tab:hover { color: var(--text); border-color: #58a6ff; }
+.filter-bar .tab.active { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.filter-bar .star-toggle {
+  margin-left: auto;
+  font-size: 13px;
+  color: #e3b341;
+  padding: 5px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.filter-bar .star-toggle:hover { border-color: #e3b341; }
+.filter-bar .star-toggle.active { background: rgba(227,179,65,.15); border-color: #e3b341; }
+
+/* ── Category section ── */
+.category { margin-bottom: 40px; }
+.category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.category-header h2 { font-size: 18px; font-weight: 700; }
+.cat-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── Item card ── */
+.item-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color .2s;
+}
+.item-card:hover { border-color: var(--border-strong); }
+.item-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.item-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.stars { font-size: 13px; color: #e3b341; letter-spacing: 1px; }
+.item-value {
+  font-size: 13px; color: #7ee787;
+  background: rgba(46,160,67,.1); padding: 2px 10px; border-radius: 999px;
+}
+.item-sources { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+.item-sources a { color: #58a6ff; margin-left: 6px; }
+.item-sources a:first-child { margin-left: 0; }
+
+/* ── Observation box ── */
+.observation {
+  background: linear-gradient(135deg, rgba(31,111,235,.12), rgba(188,140,255,.08));
+  border: 1px solid rgba(88,166,255,.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 40px;
+}
+.observation h2 { font-size: 16px; font-weight: 700; color: #58a6ff; margin-bottom: 12px; }
+.observation p { font-size: 14px; color: var(--text-soft); line-height: 1.8; }
+
+.item-app {
+  font-size: 13px; color: var(--text-soft); line-height: 1.6;
+  border-left: 3px solid #d29922; padding: 4px 10px; margin-bottom: 12px;
+  background: rgba(210,153,34,.08); border-radius: 0 6px 6px 0;
+}
+.insight {
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  padding: 20px 24px; margin-top: 16px; background: var(--card);
+}
+.insight h2 { font-size: 16px; font-weight: 700; color: #d29922; margin-bottom: 10px; }
+.insight ul { padding-left: 20px; }
+.insight li { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin-bottom: 6px; }
+
+.empty-filter { display: none; color: var(--text-muted); font-size: 14px; text-align: center; padding: 32px; }
+
+/* ── Day nav ── */
+.day-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+}
+.nav-btn {
+  font-size: 14px; color: #58a6ff;
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+  transition: background .15s;
+}
+.nav-btn:hover { background: var(--card); text-decoration: none; }
+
+/* ── Back to top ── */
+#backToTop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 120;
+}
+#backToTop.visible { opacity: 1; pointer-events: auto; }
+#backToTop:hover { transform: translateY(-2px); }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center; padding: 24px;
+  color: #484f58; font-size: 13px; border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero h1 { font-size: 28px; }
+  .item-meta { flex-direction: column; align-items: flex-start; }
+  .item-sources { margin-left: 0; }
+  .site-header .logo { font-size: 15px; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 180px; }
+  .filter-bar .star-toggle { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+  
+<div id="progressBar"></div>
+<header class="site-header">
+  <div class="logo"><a href="../index.html">⚡ AI <span>Daily</span> Digest</a></div>
+  <div class="header-tools">
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="搜索全部日报…" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <input id="datePicker" type="date" class="date-picker" aria-label="选择日期">
+    <button id="langToggle" class="lang-toggle" aria-label="切换语言 / Switch language">EN</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="切换主题" title="切换浅色/深色">🌙</button>
+    <nav>
+      <a href="../index.html"><span data-lang-content="zh">归档</span><span data-lang-content="en">Archive</span></a>
+      <a href="https://github.com/alicejacklead-bit/ai-daily" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+  
+    <div class="container">
+      <div class="day-hero">
+        <div class="date-str"><span data-lang-content="zh">周四 · 2026-12-31</span><span data-lang-content="en">Thursday · 2026-12-31</span></div>
+        <h1><span data-lang-content="zh">Andy 的 AI 早报</span><span data-lang-content="en">Andy's AI Daily</span></h1>
+      </div>
+      
+    <div class="audio-player">
+      <div class="ap-text">
+        <span class="ap-label">🎧 <span data-lang-content="zh">语音播报</span><span data-lang-content="en">Listen</span></span>
+        <span class="ap-sub"><span data-lang-content="zh">通勤路上用耳朵看简报</span><span data-lang-content="en">Catch the digest on your commute</span></span>
+      </div>
+      <audio controls preload="none" src="../audio/2026-12-31.mp3" data-date="2026-12-31"></audio>
+    </div>
+      <div data-lang-content="zh">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">全部</span><span class="tab" data-cat="news">新闻</span>
+      <span class="star-toggle">★ 只看重点 (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 AI 行业动态与趋势</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>纽约时报曝 SpaceX 逾一年私用 Anthropic 模型训练 Grok，Anthropic 断供后 SpaceX 转用个人账号与第三方渠道</div>
+      <div class="item-app">💼 如果模型提供方能在怀疑"被用于训练竞品"时单方面断供，企业该怎样在合同里界定训练用途、审计权和断供后的过渡期？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">据 NYT 报道（Reuters、Bloomberg、The Decoder 跟进），SpaceX 在未获授权情况下用 Anthropic 模型训练 Grok 超过一年；Anthropic 切断访问后，SpaceX 工程师改用个人账户和第三方供应商，在 Anthropic 投诉后相关涉及数百人的训练项目才被关停，SpaceX 与 Tesla 据报已失去 Anthropic 访问权。事实层面是媒体调查报道，双方均未公开完整合同细节；推断层面，这意味着前沿模型厂商开始把"禁止蒸馏/训练他用"从服务条款升级为可执行的技术与商业动作，模型访问权本身成为竞争武器。</span>
+        <div class="item-sources"><a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank">Reuters</a> · <a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="5">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Alphabet 称 Gemini 4 代码失窃构成"重大"事件，但拒答模型权重是否同时外流，FBI 已介入调查</div>
+      <div class="item-app">💼 如果连前沿实验室都无法在事后立刻判定"丢了什么"，企业评估模型供应商时该追加哪些安全披露要求？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Google 称攻击者利用员工凭证于 12 月 24–25 日侵入托管 Gemini 4 Hydrogen 与 Carbon 的独立云测试环境，窃取代码，未发现用户数据被访问；但公司未明确模型权重是否被拿走，Helen Toner 等公开批评这一表述含糊，The Verge 称 FBI 正调查。事实是代码失窃已确认；推断是"权重是否外流"的沉默本身正在放大行业对前沿模型资产防护能力的怀疑，也可能推动测试环境与生产凭证的隔离规范。</span>
+        <div class="item-sources"><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank">The Verge</a> · <a href="https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/" target="_blank">The Decoder</a> · <a href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Anthropic 对使用 Claude Opus 5.6 的企业收紧零数据保留：默认留存提示与回复 30 天</div>
+      <div class="item-app">💼 当模型厂商以安全为由压缩 ZDR 空间，企业该把"可验证的数据处理边界"写进采购清单的哪一栏？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">据 The Decoder，即便签有 ZDR 协议的企业客户，Anthropic 也将默认保留 30 天数据，理由是防范定向越狱、国家背景间谍与数据勒索。事实是政策已变更；推断是"安全留痕"与"数据不留存"的承诺正在冲突，受监管行业（医疗、金融、法律）的采购评估将被迫重算合规成本，也可能给主打本地化/私有部署的厂商让出空间。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>The Verge 称 Nvidia 扶持起来的一批 neocloud 正面临 2027 年融资与需求双重考验</div>
+      <div class="item-app">💼 如果算力转售商的融资环境收紧，模型与应用公司该怎样重新设计算力采购的期限与锁定比例？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">报道称 CoreWeave、Crusoe、Lambda、Nebius、Nscale 等买卡出租算力的公司高度依赖 Nvidia 的投资与支持，而这种支持可能收缩。事实是 Nvidia 对这些公司的投资关系已被公开梳理；推断是若上游支持转向，靠债务与长约扩张的算力转售商业模式将首先承压，进而影响模型公司的算力成本曲线。</span>
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>韩国发布紧急指引：公务员可挂断 AI 代理来电；某类代理应用周活两月内涨约 50 倍至 117 万</div>
+      <div class="item-app">💼 当代理大规模代表企业打电话，接听方如何区分"合法代理"与"骚扰自动化"，谁来提供可信身份层？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">据 The Decoder，韩国给出政府雇员对 AI 代理来电的自主处置权，同时披露相关应用用户量在不到两个月内从极小基数增长约 50 倍。事实是用户增速与指引同步出现；推断是语音代理进入公共服务场景后，"接听权"与"身份披露"会成为第一波监管抓手，做外呼与客服代理的团队需提前设计可识别身份与可退出机制。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🎨 AI 产品与应用</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>阿里发布 Qwen-Image-3.5：支持数百轮连续编辑、最多 10 张参考图、原生透明背景输出</div>
+      <div class="item-app">💼 当图像模型能稳定支撑上百轮修改，设计团队的验收标准该从"一次出图质量"转向什么？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">据 The Decoder 与 MarkTechPost，该模型在 Arena 单图编辑榜得 1,481 分，按每 1K 输出约 $0.012 计费，且不开放权重；阿里云百炼模型列表同步以 3.5 替换 3.0-pro。事实是能力与定价已公开；推断是"多轮编辑不崩坏"直指电商素材、游戏资产与设计工作流的痛点，托管且不开权重则意味着能力红利更偏向平台侧而非自建团队。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/" target="_blank">The Decoder</a> · <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank">MarkTechPost</a> · <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank">阿里云百炼</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>阿里发布 Qwen-Audio-4 系列，含实时/非实时 ASR、TTS 与支持双向打断和任务委派的全双工对话模型</div>
+      <div class="item-app">💼 当语音模型能在被打断后继续委派后台任务，语音交互的"会话结束"定义该怎么改？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">量子位称该系列语音合成登顶全球第一，百炼模型列表显示 4 代产品线整体替换 3.1 代，覆盖流式识别、合成与 live 全双工对话，后者明确支持双向打断与后台任务委派。事实是产品线换代与榜单说法来自厂商与媒体；推断是全双工+任务委派把语音从"问答"推向"可打断的工作入口"，对客服、车载与硬件语音交互的产品设计影响直接。</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank">量子位</a> · <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank">阿里云百炼</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Google 确认 Pixel 10/11 的 Camera Coach 功能将于 1 月 31 日从相机应用中移除</div>
+      <div class="item-app">💼 厂商该用什么指标判断一个系统级 AI 功能值得保留，而不是靠发布会的声量？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The Verge 报道 Google 已向用户发邮件通知该功能自动下架。事实是功能被撤；推断是这延续了"发布时高调、后续悄然下线"的模式，对把系统级 AI 功能当作换机理由的用户与渠道话术都是一次信任折损，也提示端侧 AI 功能的留存率需要被当作产品指标而非发布指标。</span>
+        <div class="item-sources"><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Simon Willison 记录用 OpenAI Skydive 语音操控 Bambu Studio，口述建模并直接送入 3D 打印机</div>
+      <div class="item-app">💼 当口述建模能直连打印设备，硬件厂商的软件护城河还剩在哪一层？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">这是一手使用记录而非官方发布：语音描述简单物体→自动建模→发送打印。事实是流程在个人环境中跑通；推断是"语音+建模+硬件"的链路已足够顺滑到可被普通用户复现，3D 打印与创客场景可能先于办公场景感受到多模态代理的实际价值。</span>
+        <div class="item-sources"><a href="https://simonwillison.net/2026/Dec/30/jarvis/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Telegram 将端侧语音识别库 TinyASR 从 GPL-3.0 改为 Apache 2.0，34MB 覆盖 75 种语言</div>
+      <div class="item-app">💼 端侧语音模型选型时，许可证与分语种准确率哪个更该先被量化？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">MarkTechPost 指出每语言包 30–38MiB，但英文场景仍落后 Apple Speech。事实是许可证放宽；推断是宽松许可会显著提升其在离线转写、隐私敏感场景中的嵌入率，而"英文不如系统自带"说明端侧小模型的竞争点已从"能不能用"转向"分语种体验"。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>💼 商业模式与创业实践</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>InfoQ 转述 Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失</div>
+      <div class="item-app">💼 如果下一代模型必然覆盖你的核心功能，你现在能拿出的"不被覆盖"的证据是什么？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">这是观点而非数据，但指向可验证的结构性问题：模型能力上移会吞掉建立在"补模型短板"之上的产品层。推断是 2027 年融资叙事将从"我们做了模型做不到的事"转向"我们掌握了模型拿不到的分发、数据或责任承担"，创业者需要能说清自己站在哪一侧。</span>
+        <div class="item-sources"><a href="https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>InfoQ 讨论"AI 说做完了，客户凭什么付钱"，把 Agent 交付的验收与计费问题摆上台面</div>
+      <div class="item-app">💼 你的 Agent 产品能否输出一份客户可直接拿去内部审批的"完成证据"？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">文章聚焦交付验收而非能力演示。事实是行业讨论已从"能不能做"转向"如何证明做完"；推断是 2027 年 Agent 类产品的定价会更多绑定可核验的完成事件（工单关闭、对账通过），而非席位或调用量，这会倒逼产品内建审计与验收记录。</span>
+        <div class="item-sources"><a href="https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Meta AI 负责人 Alexandr Wang 私下称"人类很蠢"、预言后 AI 社会人类不再工作的录音被 NYT 获取，本人称是思想实验</div>
+      <div class="item-app">💼 当厂商高管公开推演"少数实验室掌控经济"，企业客户在供应商多元化上该做什么准备？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">事实是录音存在且 NYT 已报道，Wang 回应称刻意聚焦最坏情景；BBC 另报道其就使用侮辱性词汇致歉。推断是这类言论会直接波及企业客户与政策沟通，也让"AI 实验室集中掌控经济"的叙事在采购与监管场景中更难被忽视。</span>
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank">The Verge</a> · <a href="https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/" target="_blank">The Decoder</a> · <a href="https://www.bbc.com/news/articles/c6877pgrel7jo" target="_blank">BBC</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agent 与自动化</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Google Cloud 开源 SpannerCG：编码 Agent 通过 MCP 查询代码图，而非逐文件搜索</div>
+      <div class="item-app">💼 代码图检索在什么规模的代码库上才真正省 token，你的团队有可复现的对比数据吗？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">MarkTechPost 称 Google 宣称可减少最多 50% token 消耗，但外部测试结果不一。事实是项目已开源且走 MCP 接口；推断是把"代码检索"从文件系统搬到结构化图上，是降低 Agent 长上下文成本的一条现实路径，但"外部测试不一"提示收益高度依赖代码库结构与查询质量。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>VentureBeat 调查：有生产环境 Agent 的受访者中 78% 表示至少一个 Agent 能在无人工批准下执行敏感动作</div>
+      <div class="item-app">💼 如果把"无需批准即可执行"的动作列成清单，你的组织能接受的最长清单是几条？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">数据来自 VB Intelligence 11 月调研与报道，敏感动作包括对外发消息、变更权限。事实是比例来自自述调研；推断是"人在环上"在很多部署中已是名义存在，权限边界与可回滚设计比模型能力更决定事故规模。</span>
+        <div class="item-sources"><a href="https://venturebeat.com/security/78-of-respondents-with-ai-agents-in-production-say-at-least-one-can-take-a-sensitive-action-without-human-approval" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>Oh My Pi 的 AI 代码审查机器人请求人工确认安全修复，维护者漏看，26 天后漏洞被研究者利用</div>
+      <div class="item-app">💼 当机器人提出的待办无人处理时，系统该升级给谁、多久升级一次？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">事实是时间线与请求记录清晰；推断是自动化审查把"待决策项"生产出来的速度已超过人类处理带宽，Agent 工作流需要的是升级与催办机制，而不只是发现问题的能力。</span>
+        <div class="item-sources"><a href="https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>MarkTechPost 系统拆解 Agent Harness：循环、工具、动作校验与终止条件，以及成本与失效点</div>
+      <div class="item-app">💼 在你的 Agent 里，哪些校验必须由确定性代码完成而不能交给模型自评？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">这是一篇方法论梳理而非新发布。事实是其对 harness 组成与成本的描述可作为工程检查表；推断是与近期"好框架都在删 harness"的讨论形成对照——真正的分歧不在要不要 harness，而在哪些环节必须保留确定性校验。</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🌱 职业发展与个人成长</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>IBM 据报在咨询部门多数岗位停止美国签证担保，12 月 31 日为截止节点</div>
+      <div class="item-app">💼 当大型服务商收缩签证担保，跨国交付团队的能力布局会怎样重新分布？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">事实是相关报道与截止日期明确；推断是 AI 交付模式改变人力结构后，依赖跨国派驻的咨询业务正在收缩用工承诺，对以"签证+派驻"为职业路径的技术从业者是实质性变化，也提示技能组合需向本地不可替代的客户侧能力靠拢。</span>
+        <div class="item-sources"><a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline" target="_blank">Law Commentary</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="2">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>开发者 Amos Wenger：手写代码的乐趣像二十岁时争论数组下标从 0 还是 1 开始，如今更像"升级了能动性"</div>
+      <div class="item-app">💼 当你把实现交给代理，哪些底层能力你仍要求团队必须亲手掌握？</div>
+      <div class="item-meta">
+        <span class="stars">★★☆☆☆</span>
+        <span class="item-value">这是个人观点而非研究。事实是其自述从手写转向 AI 辅助后的心态变化；推断是这类叙述正在重塑"工程师身份"的自我定义——从工艺者转向发明者，但它的代价（对底层细节的掌控感）在讨论中往往被略过。</span>
+        <div class="item-sources"><a href="https://simonwillison.net/2026/Dec/30/amos-wenger/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🔬 底层技术与学术前沿</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>字节发布 SeedWorld"可编程世界模型"，生成带物理、长期记忆与声音的可交互 4D 世界</div>
+      <div class="item-app">💼 世界模型作为训练场，其价值该用"真机迁移提升"还是"数据成本下降"来衡量？</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">据 The Decoder，用户可用鼠标、键盘或语音控制相机、物体与事件，开发者称在其中训练还能提升真机任务成功率；目前 SeedWorld 1.0 Preview 仅限受邀企业伙伴。事实是能力描述与开放范围来自官方；推断是"仿真即训练场"若可复现，将直接影响具身智能的数据成本结构，但"仅限受邀"意味着外部尚无法独立验证。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>NEJM AI 宣布 2027 年起把 AI 辅助编辑检查纳入同行评审标准流程，外部评审从两位减为一位</div>
+      <div class="item-app">💼 AI 只标记不决策的边界，能否同样套用到企业内部的技术评审流程？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The Decoder 报道称 AI 可标记错误但不做推荐，所有决定仍由人类编辑作出，背景是审稿人严重不足。事实是政策与分工已明确；推断是这是"AI 参与评审"在高影响力期刊中的一次制度化落地，其可审计性设计（只标记不决策）值得其他评审体系借鉴。</span>
+        <div class="item-sources"><a href="https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">标题</div>
+      <div class='item-desc'>论文《Hidden in the Picture》测试 VLM 代理能否用图像秘密通信：可自选或指定编码方案在 SVG 中藏短句与随机串</div>
+      <div class="item-app">💼 如果代理能通过图片传话，你的日志体系还能还原它们之间到底说了什么吗？</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">研究关注的是多代理通过生成图像进行隐蔽信道传输的可能性。事实是实验设定与任务已公开；推断是当代理能写图形代码并互相解读图像，内容审核与代理间通信的可观测性会出现盲区，这对多代理系统的审计设计是早期警示。</span>
+        <div class="item-sources"><a href="https://huggingface.co/papers/2612.46990" target="_blank">HuggingFace Papers</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">该筛选条件下没有内容。</div>
+      
+        <div class="observation">
+          <h2>💡 今日观察</h2>
+          <p>🎯 SpaceX 被曝长期私用 Claude 训练 Grok、遭 Anthropic 断供，模型访问权正从商业条款变成可执行的行业红线；同日 Qwen-Image-3.5 与 Qwen-Audio-4 双双换代，多模态"可编辑性"成为新战场。 今天最值得注意的不是某个模型更强，而是"模型访问权"被当成了可执行的资产边界。SpaceX 私用 Claude 训练 Grok 被曝、Anthropic 断供、工程师转用个人账号续训——这条链条把训练数据与模型使用的灰色地带推到了合同与审计层面；与此同构的是 Google 对 Gemini 4 代码失窃的含糊表述，行业对"到底丢了什么"缺乏共同披露语言。产品侧则呈现另一条线：Qwen-Image-3.5 主打数百轮编辑不崩坏、Qwen-Audio-4 主打可打断与任务委派，多模态的竞争点已从"生成质量"转向"可被反复修改、可被中途接管"的工作流属性。Agent 侧的证据也在同向累积：78% 的生产部署存在无审批敏感动作、审查机器人提出的待办无人处理，说明瓶颈正从能力转向权限与响应机制。</p>
+          <button class="speak-btn" data-label="🔊 朗读今日观察" data-stop="⏹ 停止" data-speak-lang="zh-CN" data-text="🎯 SpaceX 被曝长期私用 Claude 训练 Grok、遭 Anthropic 断供，模型访问权正从商业条款变成可执行的行业红线；同日 Qwen-Image-3.5 与 Qwen-Audio-4 双双换代，多模态&quot;可编辑性&quot;成为新战场。 今天最值得注意的不是某个模型更强，而是&quot;模型访问权&quot;被当成了可执行的资产边界。SpaceX 私用 Claude 训练 Grok 被曝、Anthropic 断供、工程师转用个人账号续训——这条链条把训练数据与模型使用的灰色地带推到了合同与审计层面；与此同构的是 Google 对 Gemini 4 代码失窃的含糊表述，行业对&quot;到底丢了什么&quot;缺乏共同披露语言。产品侧则呈现另一条线：Qwen-Image-3.5 主打数百轮编辑不崩坏、Qwen-Audio-4 主打可打断与任务委派，多模态的竞争点已从&quot;生成质量&quot;转向&quot;可被反复修改、可被中途接管&quot;的工作流属性。Agent 侧的证据也在同向累积：78% 的生产部署存在无审批敏感动作、审查机器人提出的待办无人处理，说明瓶颈正从能力转向权限与响应机制。">🔊 朗读今日观察</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 商业机会</h2>
+          <ul><li>模型使用审计与合规层：当厂商以安全为由收紧 ZDR、并以断供回应未授权训练，企业需要可验证的"模型调用用途记录"与断供应急预案，第三方审计与合同技术条款服务存在空间（依据：Anthropic ZDR 变更、SpaceX 断供事件）。</li><li>Agent 待决策项的升级与催办：把"机器人提出但无人处理"的请求做成带 SLA 与升级路径的队列，直接对应 Oh My Pi 的 26 天案例与 78% 无审批敏感动作的现状。</li><li>可核验的 Agent 交付凭证：围绕"AI 说做完了"的验收难题，做完成事件记录、对账与可交付审计包，可能成为 Agent 产品按结果计费的基础设施。</li><li>代码图检索的实证基准：SpannerCG 宣称省 50% token 但外部结果不一，面向不同规模代码库的可复现对比评测与选型服务有需求。</li><li>语音代理的身份与退出机制：韩国给出"可挂断"指引且用户量激增，外呼类代理需要可信身份披露与接听方偏好管理，这既是合规成本也是差异化卖点。</li><li>以上推断基于本期公开报道，尚未经独立验证，不构成结论或建议。</li></ul>
+        </div>
+    </div></div><div data-lang-content="en">
+    <div class="digest-scope">
+      
+    <div class="filter-bar">
+      <span class="tab active" data-cat="all">All</span><span class="tab" data-cat="news">News</span>
+      <span class="star-toggle">★ Top picks (4+)</span>
+    </div>
+      
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🌐 AI Industry & Trends</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>New York Times reports SpaceX used Anthropic models without authorization for over a year to train Grok; after Anthropic cut off access, SpaceX shifted to personal accounts and third-party channels</div>
+      <div class="item-app">💼 If a model provider can unilaterally cut off supply when it suspects "use for training a competitor," how should enterprises define training use, audit rights, and a transition period after cutoff in contracts?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">According to NYT reporting (followed up by Reuters, Bloomberg, and The Decoder), SpaceX used Anthropic models to train Grok for more than a year without authorization; after Anthropic cut off access, SpaceX engineers switched to personal accounts and third-party vendors, and only after Anthropic filed a complaint was the training project—involving hundreds of people—shut down. SpaceX and Tesla are reportedly reported to have lost Anthropic access. At the factual level, this is an investigative media report, and neither side has publicly disclosed full contract details; at the inferential level, this means frontier model vendors are beginning to upgrade "no distillation/training for other uses" from terms of service into enforceable technical and commercial actions, with model access itself becoming a competitive weapon.</span>
+        <div class="item-sources"><a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank">Reuters</a> · <a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Alphabet says the Gemini 4 code theft constitutes a "material" event but declines to say whether model weights also leaked; FBI has joined the investigation</div>
+      <div class="item-app">💼 If even frontier labs cannot immediately determine after the fact "what was lost," what additional security disclosure requirements should enterprises add when evaluating model vendors?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">Google said attackers used employee credentials to breach an isolated cloud test environment hosting Gemini 4 Hydrogen and Carbon on December 24–25 and steal code, with no user data found to have been accessed; however, the company did not clarify whether model weights were taken, and Helen Toner and others publicly criticized the vague wording, while The Verge said the FBI is investigating. The fact is that the code theft has been confirmed; the inference is that the silence on "whether weights leaked" is itself amplifying industry doubts about the ability of frontier model assets to be protected, and may also push forward standards for isolating test environments from production credentials.</span>
+        <div class="item-sources"><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank">The Verge</a> · <a href="https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/" target="_blank">The Decoder</a> · <a href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Anthropic tightens zero data retention for enterprises using Claude Opus 5.6: prompts and responses retained by default for 30 days</div>
+      <div class="item-app">💼 When model vendors cite security to narrow the space for ZDR, in which section of the procurement checklist should enterprises write "verifiable data processing boundaries"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">According to The Decoder, even for enterprise customers with ZDR agreements, Anthropic will retain data for 30 days by default, citing prevention of targeted jailbreaks, state-backed espionage, and data extortion. The fact is that the policy has changed; the inference is that "security logging" and "no data retention" commitments are now in conflict, procurement assessments in regulated industries (healthcare, finance, legal) will be forced to recalculate compliance costs, and this may also open space for vendors focused on localization/private deployment.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>The Verge says a group of neoclouds backed by Nvidia faces a dual test of financing and demand in 2027</div>
+      <div class="item-app">💼 If the financing environment for compute resellers tightens, how should model and application companies redesign the term and lock-in ratio of compute procurement?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The report says companies such as CoreWeave, Crusoe, Lambda, Nebius, and Nscale that buy GPUs and rent out compute rely heavily on Nvidia's investment and support, and that this support may shrink. The fact is that Nvidia's investment relationships with these companies have been publicly mapped out; the inference is that if upstream support turns, the compute-resale business model built on debt and long-term contracts will come under pressure first, which in turn will affect the compute cost curve for model companies.</span>
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>South Korea issues emergency guidance: civil servants may hang up on AI agent calls; weekly active users of a certain type of agent app rose about 50x in two months to 1.17 million</div>
+      <div class="item-app">💼 When agents make calls on behalf of enterprises at scale, how can recipients distinguish "legitimate agents" from "harassment automation," and who should provide the trusted identity layer?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">According to The Decoder, South Korea gave government employees the discretion to handle calls from AI agents, while disclosing that users of the relevant app grew about 50x from a very small base in less than two months. The fact is that user growth and the guidance appeared at the same time; the inference is that once voice agents enter public service scenarios, "the right to answer" and "identity disclosure" will become the first wave of regulatory levers, and teams building outbound and customer service agents need to design identifiable identity and opt-out mechanisms in advance.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🎨 AI Products & Applications</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="5">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Alibaba releases Qwen-Image-3.5: supports hundreds of consecutive edits, up to 10 reference images, and native transparent-background output</div>
+      <div class="item-app">💼 When an image model can reliably sustain hundreds of rounds of revision, what should design teams' acceptance criteria shift to from "one-shot output quality"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★★</span>
+        <span class="item-value">According to The Decoder and MarkTechPost, the model scores 1,481 on the Arena single-image editing leaderboard, is billed at about $0.012 per 1K output, and does not release its weights; the Alibaba Cloud Model Studio model list has also replaced 3.0-pro with 3.5. The fact is that the capabilities and pricing are public; the inference is that "multi-turn editing without degradation" directly targets the pain points of e-commerce assets, game assets, and design workflows, while being hosted and closed-weight means the capability dividend skews toward the platform side rather than in-house teams.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/" target="_blank">The Decoder</a> · <a href="https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/" target="_blank">MarkTechPost</a> · <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank">Alibaba Cloud Model Studio</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Alibaba releases the Qwen-Audio-4 series, including real-time/non-real-time ASR, TTS, and a full-duplex dialogue model supporting bidirectional interruption and task delegation</div>
+      <div class="item-app">💼 When a voice model can keep delegating background tasks after being interrupted, how should the definition of "session end" in voice interaction change?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">QbitAI says the series' speech synthesis ranks first globally, and the Model Studio model list shows the 4th-generation product line wholesale replacing the 3.1 generation, covering streaming recognition, synthesis, and live full-duplex dialogue, the latter explicitly supporting bidirectional interruption and background task delegation. The fact is that the product-line generational change and the leaderboard claim come from the vendor and media; the inference is that full-duplex plus task delegation pushes voice from "Q&A" toward an "interruptible work entry point," with a direct impact on product design for customer service, in-car, and hardware voice interaction.</span>
+        <div class="item-sources"><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank">QbitAI</a> · <a href="https://help.aliyun.com/zh/model-studio/models" target="_blank">Alibaba Cloud Model Studio</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Google confirms that the Pixel 10/11 Camera Coach feature will be removed from the camera app on January 31</div>
+      <div class="item-app">💼 What metric should vendors use to judge whether a system-level AI feature is worth keeping, rather than relying on launch-event buzz?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The Verge reports that Google has emailed users to notify them the feature is being automatically retired. The fact is that the feature is being withdrawn; the inference is that this continues the pattern of "loud at launch, quietly taken down later," which is a trust hit for both users who treat system-level AI features as a reason to upgrade and for channel messaging, and also suggests that retention of on-device AI features needs to be treated as a product metric rather than a launch metric.</span>
+        <div class="item-sources"><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank">The Verge</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Simon Willison documents using OpenAI Skydive voice control with Bambu Studio, dictating a model and sending it straight to a 3D printer</div>
+      <div class="item-app">💼 When dictated modeling can connect directly to printing devices, which layer of hardware vendors' software moat remains?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">This is a first-hand usage record rather than an official release: describe a simple object by voice → automatic modeling → send to print. The fact is that the workflow ran end-to-end in a personal environment; the inference is that the "voice + modeling + hardware" chain is now smooth enough for ordinary users to reproduce, and 3D printing and maker scenarios may feel the practical value of multimodal agents before office scenarios do.</span>
+        <div class="item-sources"><a href="https://simonwillison.net/2026/Dec/30/jarvis/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Telegram changes the license of its on-device speech recognition library TinyASR from GPL-3.0 to Apache 2.0, with 34MB covering 75 languages</div>
+      <div class="item-app">💼 When selecting an on-device speech model, which should be quantified first: the license or per-language accuracy?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">MarkTechPost notes each language pack is 30–38MiB, but English still trails Apple Speech. The fact is that the license has been relaxed; the inference is that the permissive license will significantly boost its embedding rate in offline transcription and privacy-sensitive scenarios, while "English worse than the built-in system" shows that competition among small on-device models has shifted from "whether it works" to "per-language experience."</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>💼 Business Models & Startup Practice</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>InfoQ relays Anthropic engineering lead's warning: every time a large model gets upgraded, a batch of startups disappears</div>
+      <div class="item-app">💼 If the next-generation model inevitably covers your core functionality, what evidence can you produce right now that you "won't be covered"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">This is an opinion rather than data, but it points to a verifiable structural problem: as model capabilities move upward, they swallow the product layer built on "patching the model's shortcomings." The inference is that by 2027, fundraising narratives will shift from "we did what the model can't" to "we control distribution, data, or liability that the model can't get"—and founders need to be able to say clearly which side they stand on.</span>
+        <div class="item-sources"><a href="https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>InfoQ discusses "the AI says it's done—why should the client pay?", putting Agent delivery acceptance and billing on the table</div>
+      <div class="item-app">💼 Can your Agent product output "proof of completion" that a client can take directly into internal approval?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The article focuses on delivery acceptance rather than capability demos. The fact is that industry discussion has shifted from "can it do it" to "how do you prove it's done"; the inference is that by 2027, pricing for Agent-type products will be tied more to verifiable completion events (tickets closed, reconciliations passed) rather than seats or call volume, which will force products to build in audit and acceptance records.</span>
+        <div class="item-sources"><a href="https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j" target="_blank">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Recording obtained by NYT captures Meta AI chief Alexandr Wang privately saying "humans are stupid" and predicting humans will no longer work in a post-AI society; he calls it a thought experiment</div>
+      <div class="item-app">💼 When a vendor executive publicly speculates about "a handful of labs controlling the economy," what should enterprise customers do to prepare for supplier diversification?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The fact is that the recording exists and NYT has reported it; Wang responded that he deliberately focused on the worst-case scenario; BBC separately reported that he apologized for using derogatory language. The inference is that remarks like these will directly affect enterprise customers and policy communications, and will also make the narrative of "AI labs centrally controlling the economy" harder to ignore in procurement and regulatory contexts.</span>
+        <div class="item-sources"><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank">The Verge</a> · <a href="https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/" target="_blank">The Decoder</a> · <a href="https://www.bbc.com/news/articles/c6877pgrel7jo" target="_blank">BBC</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="news">
+          <div class="category-header">
+            <h2>🤖 Agents & Automation</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Google Cloud open-sources SpannerCG: coding agents query the code graph via MCP instead of searching file by file</div>
+      <div class="item-app">💼 At what codebase scale does code-graph retrieval actually save tokens, and does your team have reproducible comparison data?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">MarkTechPost reports that Google claims up to 50% reduction in token consumption, but external test results vary. The fact is that the project is open-sourced and uses the MCP interface; the inference is that moving "code retrieval" from the file system to a structured graph is a realistic path to lowering agents' long-context costs, but "external test results vary" suggests the gains depend heavily on codebase structure and query quality.</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>VentureBeat survey: 78% of respondents with production agents say at least one agent can take sensitive actions without human approval</div>
+      <div class="item-app">💼 If you listed the actions that can be executed "without approval," how many items would your organization accept at most?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">The data comes from VB Intelligence's November survey and reporting; sensitive actions include sending external messages and changing permissions. The fact is that the proportion comes from a self-reported survey; the inference is that "human in the loop" is already nominal in many deployments, and permission boundaries and rollback-friendly design determine incident scale more than model capability does.</span>
+        <div class="item-sources"><a href="https://venturebeat.com/security/78-of-respondents-with-ai-agents-in-production-say-at-least-one-can-take-a-sensitive-action-without-human-approval" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Oh My Pi's AI code-review bot requested human confirmation of a security fix; maintainers missed it, and 26 days later researchers exploited the vulnerability</div>
+      <div class="item-app">💼 When no one handles an item raised by a bot, to whom should the system escalate, and how often?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The fact is that the timeline and request records are clear; the inference is that automated review now produces "items awaiting decision" faster than humans can process them, and agent workflows need escalation and follow-up mechanisms, not just the ability to find problems.</span>
+        <div class="item-sources"><a href="https://venturebeat.com/security/oh-my-pi-maintainers-missed-their-ai-bots-request-to-review-a-security-fix-a-researcher-exploited-the-flaw-26-days-later" target="_blank">VentureBeat</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>MarkTechPost systematically breaks down the agent harness: loops, tools, action validation, and termination conditions, plus costs and failure points</div>
+      <div class="item-app">💼 In your agent, which validations must be done by deterministic code and cannot be left to the model's self-assessment?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">This is a methodology review rather than a new release. The fact is that its description of harness components and costs can serve as an engineering checklist; the inference is that it contrasts with recent discussion that "good frameworks are all deleting the harness"—the real disagreement is not whether to have a harness, but which steps must retain deterministic validation.</span>
+        <div class="item-sources"><a href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank">MarkTechPost</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🌱 Careers & Personal Growth</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>IBM reportedly stops U.S. visa sponsorship for most roles in its consulting division, with December 31 as the cutoff</div>
+      <div class="item-app">💼 When large service providers scale back visa sponsorship, how will the capability layout of cross-border delivery teams be redistributed?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The fact is that the relevant reports and the deadline are clear; the inference is that after AI delivery models change the workforce structure, consulting businesses that rely on cross-border assignments are scaling back their employment commitments, which is a substantive change for tech professionals whose career path is built on "visa + overseas assignment," and also signals that skill sets need to move toward locally irreplaceable client-side capabilities.</span>
+        <div class="item-sources"><a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline" target="_blank">Law Commentary</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="2">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Developer Amos Wenger: the joy of hand-writing code is like arguing at twenty about whether array indices start at 0 or 1; now it feels more like "upgraded agency"</div>
+      <div class="item-app">💼 When you hand implementation over to agents, which low-level capabilities do you still require your team to master hands-on?</div>
+      <div class="item-meta">
+        <span class="stars">★★☆☆☆</span>
+        <span class="item-value">This is a personal opinion rather than research. The fact is his self-described shift in mindset after moving from hand-writing to AI assistance; the inference is that this kind of narrative is reshaping the self-definition of "engineer identity"—from craftsman to inventor—but its cost (a sense of control over low-level details) is often glossed over in the discussion.</span>
+        <div class="item-sources"><a href="https://simonwillison.net/2026/Dec/30/amos-wenger/" target="_blank">Simon Willison</a></div>
+      </div>
+    </div>
+        </div>
+        <div class="category" data-cat="other">
+          <div class="category-header">
+            <h2>🔬 Foundational Tech & Research</h2>
+            <div class="cat-line"></div>
+          </div>
+          
+    <div class="item-card" data-stars="4">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>ByteDance releases SeedWorld "programmable world model," generating interactive 4D worlds with physics, long-term memory, and sound</div>
+      <div class="item-app">💼 When a world model serves as a training ground, should its value be measured by "real-machine transfer improvement" or by "data cost reduction"?</div>
+      <div class="item-meta">
+        <span class="stars">★★★★☆</span>
+        <span class="item-value">According to The Decoder, users can control the camera, objects, and events with a mouse, keyboard, or voice, and the developers say that training within it can also improve success rates on real-machine tasks; currently SeedWorld 1.0 Preview is limited to invited enterprise partners. The fact is that the capability description and the scope of availability come from the official source; the inference is that if "simulation as training ground" can be reproduced, it will directly affect the data cost structure of embodied intelligence, but "invite-only" means outsiders cannot yet independently verify it.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>NEJM AI announces that starting in 2027 it will make AI-assisted editorial checks a standard part of the peer review process, reducing external reviewers from two to one</div>
+      <div class="item-app">💼 Can the boundary of "AI flags but does not decide" be applied equally to internal technical review processes within companies?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The Decoder reports that AI can flag errors but does not make recommendations, and all decisions are still made by human editors, against a backdrop of a severe shortage of reviewers. The fact is that the policy and division of labor are already clear; the inference is that this is an institutionalized implementation of "AI participating in review" at a high-impact journal, and its auditability design (flag only, do not decide) is worth borrowing by other review systems.</span>
+        <div class="item-sources"><a href="https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/" target="_blank">The Decoder</a></div>
+      </div>
+    </div>
+    <div class="item-card" data-stars="3">
+      <div class="item-title">Title</div>
+      <div class='item-desc'>Paper "Hidden in the Picture" tests whether VLM agents can communicate secretly through images: they can choose their own or a specified encoding scheme to hide short sentences and random strings in SVG</div>
+      <div class="item-app">💼 If agents can pass messages through images, can your logging system still reconstruct what they actually said to each other?</div>
+      <div class="item-meta">
+        <span class="stars">★★★☆☆</span>
+        <span class="item-value">The research focuses on the possibility of multi-agent covert channel transmission through generated images. The fact is that the experimental setup and tasks are public; the inference is that when agents can write graphics code and interpret each other's images, blind spots will appear in content moderation and in the observability of inter-agent communication, which is an early warning for the audit design of multi-agent systems.</span>
+        <div class="item-sources"><a href="https://huggingface.co/papers/2612.46990" target="_blank">HuggingFace Papers</a></div>
+      </div>
+    </div>
+        </div>
+      <div class="empty-filter">No items match this filter.</div>
+      
+        <div class="observation">
+          <h2>💡 Today's Take</h2>
+          <p>🎯 SpaceX has been exposed for long-term private use of Claude to train Grok and was cut off by Anthropic—model access rights are turning from commercial terms into an enforceable industry red line; on the same day, Qwen-Image-3.5 and Qwen-Audio-4 both got generational upgrades, making multimodal "editability" the new battleground. What is most noteworthy today is not that some model is stronger, but that "model access rights" have been treated as an enforceable asset boundary. SpaceX's private use of Claude to train Grok was exposed, Anthropic cut off supply, and engineers switched to personal accounts to continue training—this chain pushes the gray area of training data and model usage to the level of contracts and auditing; isomorphic to this is Google's vague statement about the theft of Gemini 4 code, as the industry lacks a common disclosure language for "what exactly was lost." On the product side, another line emerges: Qwen-Image-3.5 emphasizes not breaking down after hundreds of rounds of editing, and Qwen-Audio-4 emphasizes interruptibility and task delegation; the competitive focus of multimodality has shifted from "generation quality" to workflow properties of "being repeatedly modifiable and able to be taken over mid-task." Evidence on the agent side is accumulating in the same direction: 78% of production deployments have sensitive actions without approval, and to-dos raised by review bots go unhandled, showing that the bottleneck is shifting from capability to permissions and response mechanisms.</p>
+          <button class="speak-btn" data-label="🔊 Read aloud" data-stop="⏹ Stop" data-speak-lang="en-US" data-text="🎯 SpaceX has been exposed for long-term private use of Claude to train Grok and was cut off by Anthropic—model access rights are turning from commercial terms into an enforceable industry red line; on the same day, Qwen-Image-3.5 and Qwen-Audio-4 both got generational upgrades, making multimodal &quot;editability&quot; the new battleground. What is most noteworthy today is not that some model is stronger, but that &quot;model access rights&quot; have been treated as an enforceable asset boundary. SpaceX's private use of Claude to train Grok was exposed, Anthropic cut off supply, and engineers switched to personal accounts to continue training—this chain pushes the gray area of training data and model usage to the level of contracts and auditing; isomorphic to this is Google's vague statement about the theft of Gemini 4 code, as the industry lacks a common disclosure language for &quot;what exactly was lost.&quot; On the product side, another line emerges: Qwen-Image-3.5 emphasizes not breaking down after hundreds of rounds of editing, and Qwen-Audio-4 emphasizes interruptibility and task delegation; the competitive focus of multimodality has shifted from &quot;generation quality&quot; to workflow properties of &quot;being repeatedly modifiable and able to be taken over mid-task.&quot; Evidence on the agent side is accumulating in the same direction: 78% of production deployments have sensitive actions without approval, and to-dos raised by review bots go unhandled, showing that the bottleneck is shifting from capability to permissions and response mechanisms.">🔊 Read aloud</button>
+        </div>
+      
+        <div class="insight">
+          <h2>💰 Opportunities</h2>
+          <ul><li>Model usage auditing and compliance layer: As vendors tighten ZDR on security grounds and respond to unauthorized training with supply cutoffs, enterprises need verifiable "model invocation purpose records" and contingency plans for supply cutoffs, leaving room for third-party auditing and contractual technical clause services (basis: Anthropic ZDR changes, SpaceX supply cutoff incident).</li><li>Escalation and follow-up for agent pending decisions: Turn "requests raised by bots but left unhandled" into a queue with SLAs and escalation paths, directly corresponding to the 26-day Oh My Pi case and the current situation of 78% sensitive actions without approval.</li><li>Verifiable agent delivery credentials: Around the acceptance problem of "AI says it's done," build completion event records, reconciliation, and deliverable audit packages, which could become the infrastructure for outcome-based billing of agent products.</li><li>Empirical benchmarks for code graph retrieval: SpannerCG claims to save 50% of tokens but external results vary, so there is demand for reproducible comparative evaluations and selection services for codebases of different sizes.</li><li>Identity and exit mechanisms for voice agents: South Korea has issued guidance on "being able to hang up" and usage has surged, so outbound-call agents need credible identity disclosure and callee preference management, which is both a compliance cost and a differentiating selling point.</li><li>The above inferences are based on public reports in this issue, have not been independently verified, and do not constitute conclusions or recommendations.</li></ul>
+        </div>
+    </div></div>
+      <div class="day-nav">
+        <a class="nav-btn" href="2026-12-30.html">← 2026-12-30</a>
+        <span></span>
+      </div>
+    </div>
+  
+<button id="backToTop" aria-label="回到顶部">↑</button>
+<footer class="site-footer">
+  <span data-lang-content="zh">© Andy 的 AI 早报 · 全自动采集 · DeepSeek 智能筛选 · 每日更新</span>
+  <span data-lang-content="en">© Andy's AI Daily · Auto-collected · Curated by DeepSeek · Updated daily</span>
+</footer>
+
+  <script>window.SITE_BASE="../";window.AVAILABLE_DATES=["2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"];window.CURRENT_DATE="2026-12-31";window.PREV_DATE="2026-12-30";</script>
+  <script>
+(function () {
+  var BASE = window.SITE_BASE || "";
+  var DATES = window.AVAILABLE_DATES || [];
+
+  function esc(s) {
+    return (s || "").replace(/[&<>"]/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  // ── Date picker ──
+  var dp = document.getElementById('datePicker');
+  if (dp && DATES.length) {
+    dp.min = DATES[0];
+    dp.max = DATES[DATES.length - 1];
+    dp.value = window.CURRENT_DATE || DATES[DATES.length - 1];
+    dp.addEventListener('change', function () {
+      var v = dp.value;
+      if (DATES.indexOf(v) === -1) {
+        var earlier = DATES.filter(function (d) { return d <= v; });
+        v = earlier.length ? earlier[earlier.length - 1] : DATES[0];
+      }
+      window.location.href = BASE + 'daily/' + v + '.html';
+    });
+  }
+
+  // ── Search ──
+  var si = document.getElementById('searchInput');
+  var sr = document.getElementById('searchResults');
+  var INDEX = null;
+  function loadIndex() {
+    if (INDEX) return Promise.resolve(INDEX);
+    return fetch(BASE + 'search-index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) { INDEX = data; return data; });
+  }
+  if (si && sr) {
+    si.addEventListener('input', function () {
+      var q = si.value.trim().toLowerCase();
+      if (q.length < 2) { sr.classList.remove('active'); sr.innerHTML = ''; return; }
+      loadIndex().then(function (idx) {
+        var en = window.CUR_LANG === 'en';
+        function fTitle(h) { return (en && h.title_en) ? h.title_en : h.title; }
+        function fDesc(h) { return (en && h.desc_en) ? h.desc_en : h.desc; }
+        function fCat(h) { return (en && h.cat_en) ? h.cat_en : h.cat; }
+        var hits = idx.filter(function (it) {
+          return (fTitle(it) + ' ' + fDesc(it) + ' ' + it.title + ' ' + it.desc)
+            .toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 25);
+        if (!hits.length) {
+          sr.innerHTML = '<div class="sr-empty">' +
+            (en ? 'No matches' : '没有匹配结果') + '</div>';
+        } else {
+          sr.innerHTML = hits.map(function (h) {
+            return '<a class="sr-item" href="' + BASE + 'daily/' + h.date + '.html">' +
+                   '<span class="sr-date">' + h.date + ' · ' + esc(fCat(h)) + '</span>' +
+                   '<span class="sr-title">' + esc(fTitle(h)) + '</span></a>';
+          }).join('');
+        }
+        sr.classList.add('active');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box')) sr.classList.remove('active');
+    });
+  }
+
+  // ── Filters (category tabs + star toggle), scoped per digest ──
+  document.querySelectorAll('.filter-bar').forEach(function (bar) {
+    var scope = bar.closest('.digest-scope') || document;
+    var tabs = bar.querySelectorAll('.tab');
+    var starToggle = bar.querySelector('.star-toggle');
+    var curCat = 'all', starsOnly = false;
+
+    function apply() {
+      scope.querySelectorAll('.category').forEach(function (catEl) {
+        var ct = catEl.getAttribute('data-cat');
+        var catMatch = (curCat === 'all') || (ct === curCat);
+        var visible = 0;
+        catEl.querySelectorAll('.item-card').forEach(function (it) {
+          var stars = parseInt(it.getAttribute('data-stars') || '0', 10);
+          var show = catMatch && (!starsOnly || stars >= 4);
+          it.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        catEl.style.display = (catMatch && visible > 0) ? '' : 'none';
+      });
+      var anyVisible = Array.prototype.some.call(
+        scope.querySelectorAll('.category'),
+        function (c) { return c.style.display !== 'none'; }
+      );
+      var emptyMsg = scope.querySelector('.empty-filter');
+      if (emptyMsg) emptyMsg.style.display = anyVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.remove('active'); });
+        t.classList.add('active');
+        curCat = t.getAttribute('data-cat');
+        apply();
+      });
+    });
+    if (starToggle) {
+      starToggle.addEventListener('click', function () {
+        starsOnly = !starsOnly;
+        starToggle.classList.toggle('active', starsOnly);
+        apply();
+      });
+    }
+  });
+
+  // ── Keyboard navigation (day pages) ──
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowLeft' && window.PREV_DATE) {
+      window.location.href = window.PREV_DATE + '.html';
+    } else if (e.key === 'ArrowRight' && window.NEXT_DATE) {
+      window.location.href = window.NEXT_DATE + '.html';
+    }
+  });
+
+  // ── Back to top ──
+  var btt = document.getElementById('backToTop');
+  if (btt) {
+    window.addEventListener('scroll', function () {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    });
+    btt.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ── Reading progress ──
+  var pb = document.getElementById('progressBar');
+  if (pb) {
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+  }
+
+  // ── Theme toggle ──
+  var tt = document.getElementById('themeToggle');
+  function curTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function paintToggle() { if (tt) tt.textContent = curTheme() === 'light' ? '☀️' : '🌙'; }
+  paintToggle();
+  if (tt) {
+    tt.addEventListener('click', function () {
+      var next = curTheme() === 'light' ? 'dark' : 'light';
+      if (next === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  // ── Language toggle ──
+  var PH = { zh: '搜索全部日报…', en: 'Search all digests…' };
+  function curLang() {
+    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+  window.CUR_LANG = curLang();
+  var lt = document.getElementById('langToggle');
+  function applyLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hans');
+    window.CUR_LANG = lang;
+    if (lt) lt.textContent = lang === 'en' ? '中' : 'EN';
+    if (si) si.setAttribute('placeholder', PH[lang]);
+  }
+  applyLang(curLang());
+  if (lt) {
+    lt.addEventListener('click', function () {
+      var next = curLang() === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
+    });
+  }
+
+  // ── Hot-word tags → search ──
+  document.querySelectorAll('.trend-tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      var term = tag.getAttribute('data-term');
+      if (si) {
+        si.value = term;
+        si.focus();
+        si.dispatchEvent(new Event('input', { bubbles: true }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── Voice readout (Web Speech API) ──
+  var synth = window.speechSynthesis;
+  document.querySelectorAll('.speak-btn').forEach(function (btn) {
+    if (!synth) { btn.style.display = 'none'; return; }
+    var label = btn.getAttribute('data-label') || '🔊 朗读';
+    var stop = btn.getAttribute('data-stop') || '⏹ 停止';
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) {
+        synth.cancel();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(btn.getAttribute('data-text') || '');
+      u.lang = btn.getAttribute('data-speak-lang') || 'zh-CN';
+      u.rate = 1.0;
+      u.onend = u.onerror = function () {
+        btn.classList.remove('playing');
+        btn.textContent = label;
+      };
+      btn.classList.add('playing');
+      btn.textContent = stop;
+      synth.speak(u);
+    });
+  });
+  window.addEventListener('beforeunload', function () { if (synth) synth.cancel(); });
+
+  // ── Audio player: lock-screen / car metadata via MediaSession ──
+  document.querySelectorAll('.audio-player audio').forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      if (!('mediaSession' in navigator)) return;
+      var date = audio.getAttribute('data-date') || '';
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: 'Andy 的 AI 早报 · ' + date,
+          artist: 'Andy 的 AI 早报',
+          album: 'Andy 的 AI 早报',
+          artwork: [{ src: BASE + 'podcast-cover.png', sizes: '1400x1400', type: 'image/png' }]
+        });
+      } catch (e) {}
+    });
+  });
+
+  // ── Copy podcast feed URL ──
+  document.querySelectorAll('[data-copy-feed]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = el.getAttribute('data-copy-feed');
+      var done = function () {
+        var old = el.textContent;
+        el.textContent = (window.CUR_LANG === 'en' ? '✓ Copied!' : '✓ 已复制订阅链接');
+        setTimeout(function () { el.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, done); }
+      else { done(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
